@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAGMAL // Global Leaderboards</title>
+
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- PIXI.js for Rain Effect -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.2.4/pixi.min.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Space+Grotesk:wght@300;700&family=Bangers&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+<style>
+body{
+font-family:'Outfit',sans-serif;
+background:#050b18;
+color:#f8fafc;
+}
+
+.hero-title{
+font-family:'Bangers',cursive;
+letter-spacing:4px;
+background:linear-gradient(to bottom,#fff 40%,#ff9900);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.nav-glass{
+background:rgba(15,23,42,.65);
+backdrop-filter:blur(12px);
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav-glass sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+<!-- Logo -->
+<div class="flex items-center gap-3">
+<i class="fa-solid fa-fire text-orange-400 text-xl"></i>
+<span class="font-black text-lg tracking-widest">MAGMAL</span>
+</div>
+
+<!-- Center Links -->
+<div class="hidden md:flex items-center gap-10 text-sm font-semibold uppercase tracking-wider text-slate-300">
+
+<a href="/" class="hover:text-white transition">
+Home
+</a>
+
+<a href="/leaderboards" class="hover:text-white transition">
+Leaderboards
+</a>
+
+<a href="/race" class="hover:text-white transition">
+Race
+</a>
+
+<a href="/stats" class="hover:text-white transition">
+Stats
+</a>
+
+</div>
+
+<!-- Right Buttons -->
+<div class="flex items-center gap-4">
+
+<a href="/login"
+class="px-5 py-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 transition font-semibold text-sm uppercase tracking-wide">
+Login
+</a>
+
+<a href="/signup"
+class="px-5 py-2 rounded-lg bg-gradient-to-r from-cyan-400 to-purple-500 hover:scale-105 transition font-black text-sm uppercase tracking-wide">
+Sign Up
+</a>
+
+</div>
+
+</div>
+</nav>
+
+
+<div class="cyber-grid"></div>
+
+<main class="max-w-7xl mx-auto px-6 py-16">
+	<!-- Rain Effect Canvas Container -->
+	<div id="rain-effect-container" style="position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1;"></div>
+        
+<header class="text-center mb-24 relative">
+
+<div class="inline-block mb-6 bg-white/5 border border-white/10 px-6 py-2 rounded-full backdrop-blur-md">
+<span class="text-xs font-black tracking-[0.3em] text-slate-400 uppercase">
+Season Active // System Online
+</span>
+</div>
+            
+<h1 class="hero-title text-8xl md:text-[10rem] leading-none mb-4">
+MAGMAL
+</h1>
+            
+<div class="flex flex-col md:flex-row items-center justify-center gap-8 mt-8">
+
+<div class="text-center md:text-left">
+<p class="text-xl font-bold italic uppercase tracking-widest text-orange-400">
+Nitro Type Intelligence Hub
+</p>
+
+<p class="text-slate-500 text-sm mt-1 uppercase font-semibold">
+Track. Analyze. Dominate.
+</p>
+</div>
+
+</div>
+
+<div class="mt-12 flex flex-wrap justify-center gap-6">
+
+
+<a href="https://discord.com/api/oauth2/authorize?client_id=1162868251081060422&permissions=2483079168&scope=bot"
+class="px-10 py-4 rounded-xl bg-white/5 border border-white/10 font-black italic uppercase tracking-wider transition transform hover:bg-white/10 hover:scale-105 hover:brightness-110 flex items-center gap-3 justify-center">
+	<i class="fa-brands fa-discord text-xl text-indigo-400"></i>
+	Invite to server
+</a>
+
+<a href="/leaderboards"
+class="px-10 py-4 rounded-xl bg-white/5 border border-white/10 font-black italic uppercase tracking-wider hover:bg-white/10 transition transform hover:scale-105 hover:brightness-110 flex items-center gap-3 justify-center">
+	<i class="fa-solid fa-trophy text-lg text-orange-400"></i>
+	View Rankings
+</a>
+
+</div>
+
+</header>
+
+<section id="features" class="relative">
+
+<div class="flex items-center gap-4 mb-12">
+
+<h2 class="text-3xl font-black italic uppercase tracking-tighter">
+System <span class="text-orange-400">Features</span>
+</h2>
+
+<div class="h-px flex-1 bg-gradient-to-r from-orange-400/30 to-transparent"></div>
+
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+<div class="magmal-card p-8 group hover:border-orange-500/50">
+	<div class="feature-icon-container bg-orange-500/10 text-orange-400">
+		<i class="fa-solid fa-trophy text-xl group-hover:scale-110 transition"></i>
+	</div>
+	<h3 class="text-xl font-black italic uppercase mb-3">
+		Global Leaderboards
+	</h3>
+	<p class="text-slate-400 text-sm leading-relaxed">
+		Track and compare teams and racers with real-time stats: races, WPM, accuracy, points, and last activity. Persistent tab state and animated overlays for a seamless experience.
+	</p>
+</div>
+
+<div class="magmal-card p-8 group hover:border-yellow-500/50">
+	<div class="feature-icon-container bg-yellow-500/10 text-yellow-400">
+		<i class="fa-solid fa-stopwatch text-xl group-hover:scale-110 transition"></i>
+	</div>
+	<h3 class="text-xl font-black italic uppercase mb-3">
+		Live Tracker & Countdown
+	</h3>
+	<p class="text-slate-400 text-sm leading-relaxed">
+		Dynamic tracker stats update automatically. Includes robust error handling, loading spinners, and live countdowns for each tracking period. Manual sync and auto-start supported.
+	</p>
+</div>
+
+<div class="magmal-card p-8 group hover:border-purple-500/50">
+	<div class="feature-icon-container bg-purple-500/10 text-purple-400">
+		<i class="fa-brands fa-discord text-xl group-hover:scale-110 transition"></i>
+	</div>
+	<h3 class="text-xl font-black italic uppercase mb-3">
+		Discord Integration
+	</h3>
+	<p class="text-slate-400 text-sm leading-relaxed">
+		Invite the MAGMAL bot to your server for automated stat syncing and notifications. Stay connected with your team and competitions.
+	</p>
+</div>
+
+</div>
+
+</section>
+
+<footer class="mt-32 text-center text-slate-600 text-[10px] font-black tracking-[0.4em] uppercase">
+
+© 2026 MAGMAL Intelligence Systems // All Rights Reserved
+
+</footer>
+
+</main>
+
+
+<!-- Rain Effect Script (ESM) -->
+<script type="module">
+import RainEffect from "{{ url_for('static', filename='js/rain-effect.js') }}";
+
+// Dummy track and animator objects for demonstration
+const dummyTrack = {
+	on: () => {},
+	state: {}
+};
+const dummyAnimator = {
+	addTexture: () => {}
+};
+
+document.addEventListener('DOMContentLoaded', async () => {
+	const container = document.getElementById('rain-effect-container');
+	if (!container) return;
+	const rain = new RainEffect(dummyTrack, container, dummyAnimator);
+	await rain.init();
+	// Optionally call setup if needed
+	// await rain.setup();
+});
+</script>
+
+</body>
+</html>

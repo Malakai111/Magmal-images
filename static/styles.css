@@ -1,0 +1,100 @@
+/* Dropdown hover and icon animation fix */
+.group.dropdown-active > .absolute {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+}
+.group.dropdown-active > a > .fa-chevron-down {
+    transform: rotate(180deg) scale(1.25);
+    transition: transform 0.3s;
+}
+/* styles.css: Custom styles for Magmal Website */
+:root {
+    --accent-primary: #00f2ff;
+    --accent-secondary: #8c44ff;
+    --bg-dark: #050b18;
+    --card-glass: rgba(15, 23, 42, 0.65);
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: #f8fafc;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(0, 242, 255, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(140, 68, 255, 0.08) 0%, transparent 40%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Cyber UI Elements */
+.cyber-grid {
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), 
+                      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -1;
+    mask-image: radial-gradient(ellipse at center, black, transparent 90%);
+}
+
+.magmal-card {
+    background: var(--card-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+.hero-title {
+    font-family: 'Bangers', cursive;
+    letter-spacing: 4px;
+    text-shadow: 0 0 30px rgba(255, 140, 0, 0.3);
+    background: linear-gradient(to bottom, #fff 40%, #ff9900);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.countdown-timer {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: #ff4d00;
+    text-shadow: 0 0 15px rgba(255, 77, 0, 0.4);
+}
+
+.nitro-glow-btn {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    box-shadow: 0 4px 15px rgba(0, 242, 255, 0.2);
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: 1px;
+    font-style: italic;
+}
+
+.nitro-glow-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 0 30px rgba(0, 242, 255, 0.4);
+    filter: brightness(1.2);
+}
+
+.feature-icon-container {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.feature-icon-container::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
