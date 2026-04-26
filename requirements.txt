@@ -1,3 +1,9 @@
 gunicorn
 Flask
-python-dateutil 
+requests
+websocket-client
+bs4
+python-dateutil
+pymongo
+pyppeteer
+schedule
