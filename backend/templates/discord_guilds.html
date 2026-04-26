@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAGMAL // Server Manager</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Space+Grotesk:wght@300;700&family=Bangers&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        :root {
+            --accent-primary: #00f2ff;
+            --accent-secondary: #8c44ff;
+            --bg-dark: #050b18;
+            --card-glass: rgba(15, 23, 42, 0.65);
+            --magma-orange: #ff9900;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 242, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(140, 68, 255, 0.08) 0%, transparent 40%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .cyber-grid {
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), 
+                              linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            -webkit-mask-image: radial-gradient(ellipse at center, black, transparent 90%);
+            mask-image: radial-gradient(ellipse at center, black, transparent 90%);
+        }
+
+        .magmal-card {
+            background: var(--card-glass);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            transition: transform 0.2s ease, border-color 0.2s;
+        }
+
+        .guild-card {
+            background: rgba(10, 20, 35, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            cursor: pointer;
+        }
+
+        .guild-card:hover {
+            border-color: var(--magma-orange);
+            transform: translateX(8px);
+            background: rgba(20, 30, 50, 0.8);
+        }
+
+        .guild-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2c3e66, #141c2c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            box-shadow: 0 0 0 2px rgba(255,153,0,0.2);
+            overflow: hidden;
+        }
+
+        .server-id-badge {
+            font-family: 'Space Grotesk', monospace;
+            background: rgba(0,0,0,0.5);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .settings-modal {
+            background: linear-gradient(145deg, #0f172a, #0a0f1c);
+            border: 1px solid rgba(255, 153, 0, 0.3);
+            border-radius: 24px;
+            width: 90%;
+            max-width: 650px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .settings-modal::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .settings-modal::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+
+        .settings-modal::-webkit-scrollbar-thumb {
+            background: var(--magma-orange);
+            border-radius: 10px;
+        }
+
+        .setting-group {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            transition: all 0.2s;
+        }
+
+        .setting-group:hover {
+            border-color: rgba(255, 153, 0, 0.3);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .help-icon {
+            cursor: help;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .help-icon:hover {
+            color: var(--magma-orange);
+            transform: scale(1.1);
+        }
+
+        .tooltip-content {
+            position: absolute;
+            background: #1e293b;
+            color: #f1f5f9;
+            font-size: 0.75rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 12px;
+            max-width: 260px;
+            z-index: 1100;
+            border: 1px solid var(--magma-orange);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            pointer-events: none;
+            white-space: normal;
+            line-height: 1.4;
+        }
+
+        .input-dark {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 12px;
+            padding: 0.6rem 1rem;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .input-dark:focus {
+            outline: none;
+            border-color: var(--magma-orange);
+            box-shadow: 0 0 0 2px rgba(255, 153, 0, 0.2);
+        }
+
+        .channel-select {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 0.6rem 1rem;
+            color: white;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .channel-select option {
+            background: #0f172a;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 100px;
+            border-radius: 12px;
+            margin-top: 0.5rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #94a3b8;
+        }
+
+        .hero-title-sm {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 2px;
+            background: linear-gradient(to bottom, #fff 40%, #ff9900);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #334155;
+            transition: 0.3s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--magma-orange);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+
+        .status-badge {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #2ecc71;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .toast.error {
+            background: #e74c3c;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.6s linear infinite;
+            margin-right: 8px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .debug-console {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.8);
+            color: #0f0;
+            font-family: monospace;
+            font-size: 10px;
+            padding: 5px;
+            border-radius: 4px;
+            z-index: 9999;
+            max-width: 300px;
+            max-height: 150px;
+            overflow-y: auto;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="cyber-grid"></div>
+
+    <nav class="border-b border-white/10 bg-black/30 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fa-brands fa-discord text-2xl text-[#5865F2]"></i>
+                <span class="hero-title-sm text-2xl tracking-wider">MAGMAL//SERVER HUB</span>
+            </div>
+            <div class="flex gap-4 items-center">
+                <div id="user-greeting" class="text-sm font-mono text-slate-300">
+                    <i class="fa-regular fa-circle-user mr-1"></i>
+                    <span id="username-display">Loading...</span>
+                </div>
+                <a href="/logout" class="text-xs uppercase tracking-wider bg-white/5 hover:bg-red-500/20 transition px-4 py-2 rounded-full border border-white/10">
+                    <i class="fa-solid fa-sign-out-alt mr-1"></i> Exit
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        <header class="mb-12">
+            <div class="inline-block mb-3 bg-orange-500/10 border border-orange-500/20 px-4 py-1 rounded-md">
+                <span class="text-[10px] font-black tracking-[0.2em] text-orange-400 uppercase">Guild Management Console</span>
+            </div>
+            <h1 class="hero-title-sm text-5xl md:text-6xl uppercase">YOUR <span class="text-orange-400">COMMAND STATIONS</span></h1>
+            <p class="text-slate-400 text-sm mt-3 max-w-xl">Click any server to configure Auto-Updates, Welcome/Goodbye messages, and embed styling.</p>
+        </header>
+
+        <div class="magmal-card p-6 md:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5 mb-6">
+                <h2 class="text-xl font-black italic uppercase tracking-wider flex items-center gap-2">
+                    <i class="fa-brands fa-discord text-[#5865F2]"></i>
+                    Registered Guilds
+                    <span class="text-xs bg-white/10 px-2 py-0.5 rounded-full font-mono" id="server-counter">0</span>
+                </h2>
+                <button id="refresh-guilds" class="text-xs bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 rounded-full px-4 py-1.5 transition">
+                    <i class="fa-solid fa-rotate-right"></i> Sync
+                </button>
+            </div>
+
+            <div id="guilds-container" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="col-span-full flex justify-center py-16">
+                    <div class="flex flex-col items-center gap-3">
+                        <i class="fa-solid fa-spinner fa-pulse text-orange-400 text-3xl"></i>
+                        <span class="text-slate-400">Loading guilds...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="empty-state" class="hidden flex flex-col items-center justify-center py-16 text-center">
+                <div class="w-24 h-24 rounded-full bg-slate-800/50 flex items-center justify-center mb-5">
+                    <i class="fa-solid fa-robot text-5xl text-slate-500"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">No guilds detected</h3>
+                <p class="text-slate-400 max-w-md">The MAGMAL bot hasn't been added to any of your Discord servers yet. Invite the bot to start managing auto-updates.</p>
+                <a href="#" id="invite-bot-link" class="mt-4 inline-flex items-center gap-2 bg-[#5865F2] hover:bg-[#4752c4] transition px-6 py-2.5 rounded-full font-bold shadow-lg">
+                    <i class="fa-brands fa-discord"></i> Invite MAGMAL Bot
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-overlay">
+        <div class="settings-modal p-6">
+            <div class="flex justify-between items-center border-b border-white/10 pb-4 mb-5">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-sliders-h text-orange-400 text-2xl"></i>
+                    <h2 class="text-2xl font-black uppercase tracking-wider" id="modal-guild-name">Server Settings</h2>
+                </div>
+                <button id="close-modal" class="text-slate-400 hover:text-white text-2xl">&times;</button>
+            </div>
+
+            <form id="server-settings-form">
+                <input type="hidden" id="guild-id-input" value="">
+                
+                <!-- Auto Update Toggle Section -->
+                <div class="setting-group p-5 mb-5">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right text-cyan-400"></i>
+                            <h3 class="font-bold text-lg">Auto Update Channel</h3>
+                            <div class="relative inline-block tooltip-trigger" data-tooltip="When enabled, MAGMAL will automatically post leaderboard updates, competition results, and member achievements to the selected channel every hour or after significant events.">
+                                <i class="fa-regular fa-circle-question text-slate-400 help-icon"></i>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="auto-update-enabled">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div id="auto-update-fields" class="space-y-4">
+                        <div>
+                            <label class="stat-label block mb-2">SELECT TEXT CHANNEL</label>
+                            <select id="auto-channel-select" class="channel-select">
+                                <option value="">-- Select a channel --</option>
+                            </select>
+                        </div>
+                        <div class="text-xs text-slate-400 flex items-center gap-1 mt-1">
+                            <i class="fa-regular fa-clock"></i> Updates every hour or when rankings change significantly
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Welcome Message Section -->
+                <div class="setting-group p-5 mb-5">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-door-open text-green-400"></i>
+                            <h3 class="font-bold text-lg">Welcome Message</h3>
+                            <div class="relative inline-block tooltip-trigger" data-tooltip="Sent when a new member joins the server. Use {member} for username, {member.name} for username, {member.id} for Discord ID, {join_position} for join number, {server.name} for server name, {server.member_count} for member count, {current_date} for current date, and NitroType stats if available: {nt_username}, {nt_displayname}, {nt_tag}, {nt_races}, {nt_wpm}, {nt_highest_speed}">
+                                <i class="fa-regular fa-circle-question text-slate-400 help-icon"></i>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="welcome-enabled">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div id="welcome-fields" class="space-y-3">
+                        <div>
+                            <label class="stat-label block mb-2">WELCOME MESSAGE CONTENT</label>
+                            <textarea id="welcome-message" rows="3" class="input-dark" placeholder="Welcome {member} to {server.name}! We're now {server.member_count} members strong. 🔥"></textarea>
+                        </div>
+                        <div>
+                            <label class="stat-label block mb-2">WELCOME CHANNEL</label>
+                            <select id="welcome-channel" class="channel-select">
+                                <option value="">-- Select a channel --</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Goodbye Message Section -->
+                <div class="setting-group p-5 mb-5">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-door-closed text-red-400"></i>
+                            <h3 class="font-bold text-lg">Goodbye Message</h3>
+                            <div class="relative inline-block tooltip-trigger" data-tooltip="Sent when a member leaves the server. Use {member} for username, {member.name} for username, {member.id} for Discord ID, {server.name} for server name, {server.member_count} for member count, {current_date} for current date.">
+                                <i class="fa-regular fa-circle-question text-slate-400 help-icon"></i>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="goodbye-enabled">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div id="goodbye-fields" class="space-y-3">
+                        <div>
+                            <label class="stat-label block mb-2">GOODBYE MESSAGE CONTENT</label>
+                            <textarea id="goodbye-message" rows="2" class="input-dark" placeholder="Sad to see you go {member}. We'll miss you! 👋"></textarea>
+                        </div>
+                        <div>
+                            <label class="stat-label block mb-2">GOODBYE CHANNEL</label>
+                            <select id="goodbye-channel" class="channel-select">
+                                <option value="">-- Select a channel --</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Embed & Image Configuration -->
+                <div class="setting-group p-5 mb-5">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-image text-purple-400"></i>
+                        <h3 class="font-bold text-lg">Embed Customization</h3>
+                        <div class="relative inline-block tooltip-trigger" data-tooltip="Customize how welcome messages appear. Images support PNG/JPG/GIF URLs from Discord CDN or any direct image link.">
+                            <i class="fa-regular fa-circle-question text-slate-400 help-icon"></i>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="stat-label block mb-2">AUTHOR IMAGE URL (Icon)</label>
+                            <input type="text" id="author-image" class="input-dark" placeholder="https://cdn.discordapp.com/icons/... or custom URL">
+                            <div id="author-preview" class="preview-image hidden"></div>
+                        </div>
+                        <div>
+                            <label class="stat-label block mb-2">EMBED IMAGE (Banner)</label>
+                            <input type="text" id="embed-image-url" class="input-dark" placeholder="https://example.com/banner.png">
+                            <div id="embed-preview" class="preview-image hidden"></div>
+                        </div>
+                        <div>
+                            <label class="stat-label block mb-2">EMBED COLOR (Hex)</label>
+                            <input type="color" id="embed-color" class="input-dark w-20 h-10 cursor-pointer" value="#ff9900">
+                            <span class="text-xs text-slate-400 ml-2">#ff9900 default</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex gap-3 justify-end pt-4 border-t border-white/10 mt-4">
+                    <button type="button" id="cancel-settings" class="px-5 py-2 bg-white/5 hover:bg-white/10 rounded-full text-sm">Cancel</button>
+                    <button type="submit" id="save-settings-btn" class="px-5 py-2 bg-orange-500 hover:bg-orange-600 rounded-full text-sm font-bold transition shadow-lg">Save Configuration</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Store settings per guild
+        let guildSettings = {};
+        let guildChannelsCache = {};
+        let currentUser = null;
+        let currentGuilds = [];
+
+        // Show toast notification
+        function showToast(message, isError = false) {
+            const toast = document.createElement('div');
+            toast.className = `toast ${isError ? 'error' : ''}`;
+            toast.innerHTML = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Helper functions
+        function getGuildIconUrl(guild) {
+            if (guild.icon) return `https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.png?size=128`;
+            return null;
+        }
+
+        function getFallbackInitial(name) {
+            return name ? name.charAt(0).toUpperCase() : '#';
+        }
+
+        // Fetch user's guilds (only those with bot) from backend
+        async function fetchUserAndGuilds() {
+            const container = document.getElementById('guilds-container');
+            container.innerHTML = `<div class="col-span-full flex justify-center py-16"><div class="flex flex-col items-center gap-3"><i class="fa-solid fa-spinner fa-pulse text-orange-400 text-3xl"></i><span class="text-slate-400">Loading guilds...</span></div></div>`;
+            
+            try {
+                const res = await fetch('/api/discord/user_guilds');
+                if (!res.ok) {
+                    if (res.status === 401) {
+                        window.location.href = '/discord/login';
+                        return;
+                    }
+                    throw new Error('Failed to fetch guilds');
+                }
+                const data = await res.json();
+                currentUser = data.user;
+                currentGuilds = data.guilds || [];
+                
+                // Update username display
+                const usernameSpan = document.getElementById('username-display');
+                if (usernameSpan) {
+                    usernameSpan.innerText = currentUser.global_name || currentUser.username || 'User';
+                }
+                
+                // Load settings for each guild from backend
+                await loadAllGuildSettings();
+                renderGuilds(currentGuilds);
+            } catch (error) {
+                console.error('Error fetching guilds:', error);
+                document.getElementById('guilds-container').innerHTML = `<div class="col-span-full text-center text-red-400 py-8">Failed to load guilds. Please make sure you're logged in.</div>`;
+            }
+        }
+
+        // Load settings for all guilds from backend
+        async function loadAllGuildSettings() {
+            for (const guild of currentGuilds) {
+                try {
+                    const res = await fetch(`/api/discord/guild/${guild.id}/settings`);
+                    if (res.ok) {
+                        const settings = await res.json();
+                        guildSettings[guild.id] = settings;
+                    }
+                } catch (error) {
+                    console.error(`Error loading settings for guild ${guild.id}:`, error);
+                }
+            }
+        }
+
+        // Fetch channels for a specific guild (uses bot token)
+        async function fetchChannelsForGuild(guildId) {
+            if (guildChannelsCache[guildId]) return guildChannelsCache[guildId];
+            
+            try {
+                const res = await fetch(`/api/discord/guild/${guildId}/channels`);
+                if (!res.ok) return [];
+                const data = await res.json();
+                guildChannelsCache[guildId] = data.channels || [];
+                console.log(`Fetched ${guildChannelsCache[guildId].length} channels for guild ${guildId}`);
+                return guildChannelsCache[guildId];
+            } catch (error) {
+                console.error('Error fetching channels:', error);
+                return [];
+            }
+        }
+
+        // Render guild cards
+        function renderGuilds(guilds) {
+            const container = document.getElementById('guilds-container');
+            const emptyDiv = document.getElementById('empty-state');
+            const counterSpan = document.getElementById('server-counter');
+            
+            if (!guilds || guilds.length === 0) {
+                container.classList.add('hidden');
+                emptyDiv.classList.remove('hidden');
+                if (counterSpan) counterSpan.innerText = '0';
+                return;
+            }
+            
+            container.classList.remove('hidden');
+            emptyDiv.classList.add('hidden');
+            if (counterSpan) counterSpan.innerText = guilds.length;
+            container.innerHTML = '';
+            
+            guilds.forEach(guild => {
+                const card = document.createElement('div');
+                card.className = 'guild-card rounded-2xl p-5 flex items-center gap-5 cursor-pointer';
+                card.setAttribute('data-guild-id', guild.id);
+                
+                const iconDiv = document.createElement('div');
+                iconDiv.className = 'guild-icon flex-shrink-0';
+                const iconUrl = getGuildIconUrl(guild);
+                if (iconUrl) {
+                    iconDiv.innerHTML = `<img src="${iconUrl}" class="w-14 h-14 rounded-full object-cover">`;
+                } else {
+                    iconDiv.innerHTML = `<span class="text-white text-2xl font-black">${getFallbackInitial(guild.name)}</span>`;
+                }
+                
+                const settings = guildSettings[guild.id] || {};
+                const welcomeStatus = settings.welcomeEnabled ? 'ON' : 'OFF';
+                const goodbyeStatus = settings.goodbyeEnabled ? 'ON' : 'OFF';
+                
+                const infoDiv = document.createElement('div');
+                infoDiv.className = 'flex-1';
+                infoDiv.innerHTML = `
+                    <h3 class="text-lg font-bold truncate">${escapeHtml(guild.name)}</h3>
+                    <div class="flex items-center gap-2 mt-1 flex-wrap">
+                        <span class="server-id-badge text-slate-300">ID: ${guild.id}</span>
+                        ${guild.owner ? '<span class="bg-yellow-500/20 text-yellow-400 text-[9px] px-2 py-0.5 rounded-full">OWNER</span>' : ''}
+                        <span class="status-badge ${settings.welcomeEnabled ? 'bg-green-500/20 text-green-400' : 'bg-slate-500/20 text-slate-400'} text-[9px] px-2 py-0.5 rounded-full">
+                            <i class="fa-solid fa-door-open text-[8px] mr-1"></i> Welcome: ${welcomeStatus}
+                        </span>
+                        <span class="status-badge ${settings.goodbyeEnabled ? 'bg-green-500/20 text-green-400' : 'bg-slate-500/20 text-slate-400'} text-[9px] px-2 py-0.5 rounded-full">
+                            <i class="fa-solid fa-door-closed text-[8px] mr-1"></i> Goodbye: ${goodbyeStatus}
+                        </span>
+                    </div>
+                `;
+                
+                const actionIcon = document.createElement('div');
+                actionIcon.className = 'text-orange-400 text-xl';
+                actionIcon.innerHTML = '<i class="fa-solid fa-gear"></i>';
+                
+                card.appendChild(iconDiv);
+                card.appendChild(infoDiv);
+                card.appendChild(actionIcon);
+                
+                card.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openSettingsModal(guild.id, guild.name);
+                });
+                container.appendChild(card);
+            });
+        }
+
+        // Escape HTML to prevent XSS
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        // Populate channel dropdowns for a specific guild
+        async function populateChannelDropdowns(guildId) {
+            const channels = await fetchChannelsForGuild(guildId);
+            const textChannels = channels.filter(ch => ch.type === 0); // type 0 = GUILD_TEXT
+            
+            console.log(`Found ${textChannels.length} text channels for guild ${guildId}`);
+            console.log('Channels:', textChannels.map(ch => ({name: ch.name, id: ch.id})));
+            
+            const selects = ['auto-channel-select', 'welcome-channel', 'goodbye-channel'];
+            selects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                if (select) {
+                    const currentValue = select.value;
+                    select.innerHTML = '<option value="">-- Select a channel --</option>';
+                    textChannels.forEach(ch => {
+                        const option = document.createElement('option');
+                        option.value = ch.id;  // Store the ID as the value
+                        option.textContent = `#${ch.name}`;
+                        select.appendChild(option);
+                    });
+                    if (currentValue && textChannels.some(ch => ch.id === currentValue)) {
+                        select.value = currentValue;
+                        console.log(`Set ${selectId} to ${currentValue}`);
+                    } else if (currentValue) {
+                        console.log(`Warning: Saved channel ID ${currentValue} not found in channel list for ${selectId}`);
+                    }
+                }
+            });
+        }
+
+        // Open settings modal with saved config
+        async function openSettingsModal(guildId, guildName) {
+            document.getElementById('guild-id-input').value = guildId;
+            document.getElementById('modal-guild-name').innerText = guildName;
+            
+            await populateChannelDropdowns(guildId);
+            
+            // Fetch latest settings from backend
+            try {
+                const res = await fetch(`/api/discord/guild/${guildId}/settings`);
+                if (res.ok) {
+                    const settings = await res.json();
+                    guildSettings[guildId] = settings;
+                    
+                    console.log('Loaded settings for guild:', guildId);
+                    console.log('Welcome channel ID from DB:', settings.welcomeChannel);
+                    console.log('Goodbye channel ID from DB:', settings.goodbyeChannel);
+                    
+                    // Set form values
+                    document.getElementById('auto-update-enabled').checked = settings.autoEnabled || false;
+                    document.getElementById('auto-channel-select').value = settings.autoChannel || '';
+                    document.getElementById('welcome-enabled').checked = settings.welcomeEnabled || false;
+                    document.getElementById('welcome-message').value = settings.welcomeMessage || 'Welcome {member} to {server.name}! We are now {server.member_count} members strong. 🚀';
+                    document.getElementById('welcome-channel').value = settings.welcomeChannel || '';
+                    document.getElementById('goodbye-enabled').checked = settings.goodbyeEnabled || false;
+                    document.getElementById('goodbye-message').value = settings.goodbyeMessage || 'Goodbye {member}, we will miss you! 👋';
+                    document.getElementById('goodbye-channel').value = settings.goodbyeChannel || '';
+                    document.getElementById('author-image').value = settings.authorImage || '';
+                    document.getElementById('embed-image-url').value = settings.embedImage || '';
+                    document.getElementById('embed-color').value = settings.embedColor ? '#' + settings.embedColor.toString(16).padStart(6, '0') : '#ff9900';
+                    
+                    console.log('Welcome channel dropdown value after load:', document.getElementById('welcome-channel').value);
+                    console.log('Goodbye channel dropdown value after load:', document.getElementById('goodbye-channel').value);
+                }
+            } catch (error) {
+                console.error('Error loading settings:', error);
+            }
+            
+            toggleAutoUpdateFields();
+            toggleWelcomeFields();
+            toggleGoodbyeFields();
+            updateImagePreviews();
+            
+            document.getElementById('settings-modal').classList.add('active');
+        }
+
+        // Toggle field visibility
+        function toggleAutoUpdateFields() {
+            const enabled = document.getElementById('auto-update-enabled').checked;
+            const fields = document.getElementById('auto-update-fields');
+            fields.style.opacity = enabled ? '1' : '0.5';
+            fields.style.pointerEvents = enabled ? 'auto' : 'none';
+        }
+        
+        function toggleWelcomeFields() {
+            const enabled = document.getElementById('welcome-enabled').checked;
+            const fields = document.getElementById('welcome-fields');
+            fields.style.opacity = enabled ? '1' : '0.5';
+            fields.style.pointerEvents = enabled ? 'auto' : 'none';
+        }
+        
+        function toggleGoodbyeFields() {
+            const enabled = document.getElementById('goodbye-enabled').checked;
+            const fields = document.getElementById('goodbye-fields');
+            fields.style.opacity = enabled ? '1' : '0.5';
+            fields.style.pointerEvents = enabled ? 'auto' : 'none';
+        }
+        
+        function updateImagePreviews() {
+            const authorUrl = document.getElementById('author-image').value;
+            const embedUrl = document.getElementById('embed-image-url').value;
+            const authorPreview = document.getElementById('author-preview');
+            const embedPreview = document.getElementById('embed-preview');
+            
+            if (authorUrl && (authorUrl.startsWith('http://') || authorUrl.startsWith('https://'))) {
+                authorPreview.innerHTML = `<img src="${authorUrl}" class="w-10 h-10 rounded-full border border-orange-400 object-cover">`;
+                authorPreview.classList.remove('hidden');
+            } else {
+                authorPreview.classList.add('hidden');
+                authorPreview.innerHTML = '';
+            }
+            
+            if (embedUrl && (embedUrl.startsWith('http://') || embedUrl.startsWith('https://'))) {
+                embedPreview.innerHTML = `<img src="${embedUrl}" class="max-h-20 rounded-lg object-cover">`;
+                embedPreview.classList.remove('hidden');
+            } else {
+                embedPreview.classList.add('hidden');
+                embedPreview.innerHTML = '';
+            }
+        }
+        
+        // Save settings to backend API
+        async function saveSettings(e) {
+            e.preventDefault();
+            const guildId = document.getElementById('guild-id-input').value;
+            const saveBtn = document.getElementById('save-settings-btn');
+            const originalText = saveBtn.innerHTML;
+            
+            // Get the selected channel IDs - make sure we're getting the VALUE (ID) not the text
+            const autoChannelSelect = document.getElementById('auto-channel-select');
+            const welcomeChannelSelect = document.getElementById('welcome-channel');
+            const goodbyeChannelSelect = document.getElementById('goodbye-channel');
+            
+            const settings = {
+                autoEnabled: document.getElementById('auto-update-enabled').checked,
+                autoChannel: autoChannelSelect.value || null,
+                welcomeEnabled: document.getElementById('welcome-enabled').checked,
+                welcomeMessage: document.getElementById('welcome-message').value,
+                welcomeChannel: welcomeChannelSelect.value || null,
+                goodbyeEnabled: document.getElementById('goodbye-enabled').checked,
+                goodbyeMessage: document.getElementById('goodbye-message').value,
+                goodbyeChannel: goodbyeChannelSelect.value || null,
+                authorImage: document.getElementById('author-image').value,
+                embedImage: document.getElementById('embed-image-url').value,
+                embedColor: parseInt(document.getElementById('embed-color').value.slice(1), 16),
+                embed_title: "Welcome to the server!",
+                embed_color: parseInt(document.getElementById('embed-color').value.slice(1), 16)
+            };
+            
+            // Debug: Log what we're sending
+            console.log('Saving settings for guild:', guildId);
+            console.log('Welcome channel ID:', settings.welcomeChannel);
+            console.log('Goodbye channel ID:', settings.goodbyeChannel);
+            console.log('Full settings:', settings);
+            
+            // Validate channel selection
+            if (settings.welcomeEnabled && !settings.welcomeChannel) {
+                showToast('⚠️ Please select a welcome channel before enabling welcome messages.', true);
+                return;
+            }
+            
+            if (settings.goodbyeEnabled && !settings.goodbyeChannel) {
+                showToast('⚠️ Please select a goodbye channel before enabling goodbye messages.', true);
+                return;
+            }
+            
+            // Show loading state
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<span class="loading-spinner"></span> Saving...';
+            
+            try {
+                const res = await fetch(`/api/discord/guild/${guildId}/settings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(settings)
+                });
+                
+                if (res.ok) {
+                    const data = await res.json();
+                    showToast('✅ Settings saved successfully! The bot will now use these settings.');
+                    
+                    // Update local cache with the new settings
+                    guildSettings[guildId] = settings;
+                    
+                    // Refresh guild display to show updated status
+                    renderGuilds(currentGuilds);
+                    
+                    // Close modal after short delay
+                    setTimeout(() => {
+                        document.getElementById('settings-modal').classList.remove('active');
+                    }, 1500);
+                } else {
+                    const errorData = await res.json();
+                    throw new Error(errorData.message || 'Failed to save settings');
+                }
+            } catch (error) {
+                console.error('Error saving settings:', error);
+                showToast(`❌ Failed to save settings: ${error.message}`, true);
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = originalText;
+            }
+        }
+        
+        // Initialize tooltips
+        function initTooltips() {
+            document.querySelectorAll('.tooltip-trigger').forEach(trigger => {
+                let activeTooltip = null;
+                trigger.addEventListener('mouseenter', (e) => {
+                    if (activeTooltip) activeTooltip.remove();
+                    const tooltipText = trigger.getAttribute('data-tooltip');
+                    const tooltipDiv = document.createElement('div');
+                    tooltipDiv.className = 'tooltip-content';
+                    tooltipDiv.innerText = tooltipText;
+                    document.body.appendChild(tooltipDiv);
+                    const rect = trigger.getBoundingClientRect();
+                    tooltipDiv.style.position = 'fixed';
+                    tooltipDiv.style.top = (rect.bottom + 8) + 'px';
+                    tooltipDiv.style.left = Math.min(rect.left, window.innerWidth - 260) + 'px';
+                    activeTooltip = tooltipDiv;
+                });
+                trigger.addEventListener('mouseleave', () => {
+                    if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+                });
+            });
+        }
+
+        // Set invite link (replace with actual bot invite URL)
+        function setupInviteLink() {
+            const inviteBtn = document.getElementById('invite-bot-link');
+            if (inviteBtn) {
+                // You can get this from your discord_config.py
+                const clientId = 'YOUR_CLIENT_ID'; // Replace with actual bot client ID
+                inviteBtn.href = `https://discord.com/oauth2/authorize?client_id=${clientId}&permissions=268446782&scope=bot%20applications.commands`;
+            }
+        }
+        
+        // Event listeners
+        document.getElementById('auto-update-enabled')?.addEventListener('change', toggleAutoUpdateFields);
+        document.getElementById('welcome-enabled')?.addEventListener('change', toggleWelcomeFields);
+        document.getElementById('goodbye-enabled')?.addEventListener('change', toggleGoodbyeFields);
+        document.getElementById('author-image')?.addEventListener('input', updateImagePreviews);
+        document.getElementById('embed-image-url')?.addEventListener('input', updateImagePreviews);
+        document.getElementById('server-settings-form')?.addEventListener('submit', saveSettings);
+        document.getElementById('close-modal')?.addEventListener('click', () => document.getElementById('settings-modal').classList.remove('active'));
+        document.getElementById('cancel-settings')?.addEventListener('click', () => document.getElementById('settings-modal').classList.remove('active'));
+        document.getElementById('refresh-guilds')?.addEventListener('click', () => fetchUserAndGuilds());
+        
+        // Initialize
+        fetchUserAndGuilds();
+        initTooltips();
+        setupInviteLink();
+        
+        // Enable console debugging
+        console.log('MAGMAL Dashboard loaded - Open console to see debug logs');
+    </script>
+</body>
+</html>

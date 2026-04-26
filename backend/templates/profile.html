@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile // MAGMAL</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #050b18;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(100, 116, 139, 0.3);
+            box-shadow: 0 0 20px rgba(100, 116, 139, 0.1);
+        }
+
+        .tab-button {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tab-button.active {
+            background: rgba(51, 65, 85, 0.7);
+            color: #cbd5e1;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #64748b, #334155);
+            height: 100%;
+            border-radius: 1rem;
+            transition: width 0.5s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #64748b, #334155);
+            box-shadow: 0 4px 14px 0 rgba(100,116,139,0.4);
+        }
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(100,116,139,0.5);
+        }
+        
+        .btn-save {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 4px 14px 0 rgba(16,185,129,0.4);
+        }
+        .btn-save:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(16,185,129,0.5);
+        }
+        .btn-save:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            min-height: 400px;
+            margin: 0 auto;
+        }
+        
+        canvas {
+            max-height: 400px;
+            width: 100% !important;
+        }
+        
+        .metric-pill {
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .metric-pill:hover, .metric-pill.active-metric {
+            background: rgba(51, 65, 85, 0.7);
+            border-color: #334155;
+            color: #cbd5e1;
+        }
+        
+        .stat-card {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(100, 116, 139, 0.3);
+            background: rgba(15, 23, 42, 0.6);
+        }
+        
+        /* Font preview dropdowns */
+        .font-option {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .font-option:hover {
+            background: rgba(100, 116, 139, 0.2);
+        }
+        
+        /* Color preview */
+        .color-preview {
+            width: 40px;
+            height: 40px;
+            border-radius: 0.5rem;
+            border: 2px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .color-preview:hover {
+            transform: scale(1.05);
+            border-color: rgba(100, 116, 139, 0.5);
+        }
+
+        /* Loading spinner */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Data stale badge */
+        .stale-badge {
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: #fbbf24;
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+    
+    <div class="cyber-grid"></div>
+
+    <main class="max-w-7xl mx-auto px-6 py-12 relative z-10">
+
+        {% if session.discord_user %}
+        
+        <!-- Data Status Indicator -->
+        {% if user_data.loading %}
+        <div class="glass-card p-3 mb-6 text-center stale-badge flex items-center justify-center gap-2">
+            <div class="loading-spinner"></div>
+            <span class="text-sm">Fetching your latest Nitro Type data... This may take a moment.</span>
+        </div>
+        {% elif user_data.racer_stats and user_data.racer_stats.cached %}
+        <div class="glass-card p-3 mb-6 text-center stale-badge flex items-center justify-center gap-2">
+            <i class="fa-solid fa-database"></i>
+            <span class="text-sm">Data loaded from cache. Last updated: {{ user_data.last_updated or 'recently' }}</span>
+        </div>
+        {% endif %}
+        
+        <!-- Profile Header -->
+        <div class="glass-card p-8 mb-6 relative overflow-hidden" id="profile-header">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-6 flex-wrap justify-center md:justify-start">
+                    <div class="relative">
+                        <div class="w-28 h-28 rounded-full border-4 border-slate-500/50 overflow-hidden shadow-2xl">
+                            <img src="https://cdn.discordapp.com/avatars/{{ session.discord_user.id }}/{{ session.discord_user.avatar }}.png?size=128" 
+                                 alt="Avatar" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 text-center md:text-left">
+                        <div class="flex items-center gap-1 flex-wrap justify-center md:justify-start" style="margin-bottom: -0.25rem;">
+                            {% if user_data.racer_stats and user_data.racer_stats.tag and user_data.racer_stats.tag != 'N/A' and user_data.racer_stats.tag|length > 0 %}
+                                {% if user_data.racer_stats.membership and user_data.racer_stats.membership|lower == 'gold' %}
+                                    <img src="/static/nt_gold_image_1.webp" alt="Gold" class="inline w-8 h-6 mr-0.5 align-middle" style="vertical-align:middle;">
+                                {% endif %}
+                                <div class="px-2 py-0.5 rounded text-3xl font-black" style="margin-right:2px;{% if user_data.racer_stats.tagColor and user_data.racer_stats.tagColor != 'N/A' %}color: #{{ user_data.racer_stats.tagColor.lstrip('#') }};{% endif %}">[{{ user_data.racer_stats.tag }}]</div>
+                            {% endif %}
+                            <h1 class="text-3xl font-black tracking-tight flex items-center gap-1" id="display-name" style="margin-bottom:0;">
+                                {% if user_data.racer_stats and user_data.racer_stats.displayName %}
+                                    {{ user_data.racer_stats.displayName }}
+                                    {% if user_data.racer_stats.leagueTier is not none and user_data.racer_stats.leagueTier != 'N/A' %}
+                                        <img src="/static/images/leagues_users/{{ user_data.racer_stats.leagueTier }}.webp" alt="League" class="inline ml-1 align-middle" style="vertical-align:middle; height: 2rem; width: 2rem;">
+                                    {% endif %}
+                                {% else %}
+                                    {{ session.discord_user.username }}<span class="text-slate-400 text-2xl">#{{ session.discord_user.discriminator }}</span>
+                                {% endif %}
+                                {% if is_developer %}
+                                    <img src="/static/staff.png" alt="DEV" title="Staff" style="width:2rem;height:2rem;display:inline-block;vertical-align:middle;">
+                                {% endif %}
+                            </h1>
+                        </div>
+                        <p class="text-lg italic font-semibold" id="user-title">
+                            {% if user_data.racer_stats and user_data.racer_stats.title %}
+                                "{{ user_data.racer_stats.title }}"
+                            {% else %}
+                                "{{ user_data.motto or 'Nitro Type Master' }}"
+                            {% endif %}
+                        </p>
+                        <div class="text-slate-500 text-sm">
+                            <i class="fa-regular fa-calendar-alt mr-1"></i> Member since {{ user_data.join_date or 'Unknown' }}
+                        </div>
+                        <div class="flex gap-3 pt-2 justify-center md:justify-start">
+                            <a href="https://www.nitrotype.com/racer/{{ user_data.nt_username or session.discord_user.username }}" target="_blank" 
+                               class="px-5 py-2.5 rounded-lg bg-indigo-500/20 border border-indigo-500/30 hover:bg-indigo-500/30 transition flex items-center gap-2 font-bold text-sm">
+                                <i class="fa-solid fa-arrow-up-right-from-marker"></i> Nitro Type Profile
+                            </a>
+                            <a href="/logout" 
+                               class="px-5 py-2.5 rounded-lg bg-red-500/20 border border-red-500/30 hover:bg-red-500/30 transition flex items-center gap-2 font-bold text-sm">
+                                <i class="fa-solid fa-right-from-bracket"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Car -->
+                <div class="flex flex-col items-center">
+                    {% set car_id = user_data.current_car_id or 0 %}
+                    {% if car_id and car_id != 0 %}
+                        <img src="/static/images/cars/{{ car_id }}.png" 
+                             alt="Current Car" 
+                             class="w-56 drop-shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+                    {% else %}
+                        <img src="/static/images/cars/1.png" alt="Current Car" class="w-56 drop-shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+                    {% endif %}
+
+                    {% set car_name = None %}
+                    {% if user_data.current_car_id and cars_data %}
+                        {% for car in cars_data if car.carID == user_data.current_car_id %}
+                            {% set car_name = car.name %}
+                        {% endfor %}
+                    {% endif %}
+                    {% if car_name %}
+                        <p class="text-white font-black italic text-lg tracking-wider mt-2">{{ car_name }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="flex bg-slate-900/50 w-fit p-1.5 rounded-xl border border-white/5 mb-6">
+            <button class="tab-button active px-6 py-2 rounded-lg font-bold text-sm transition flex items-center gap-2" data-tab="general">
+                <i class="fa-solid fa-user"></i> General
+            </button>
+            <button class="tab-button px-6 py-2 rounded-lg font-bold text-sm transition flex items-center gap-2" data-tab="performance">
+                <i class="fa-solid fa-chart-line"></i> Performance
+            </button>
+            <button class="tab-button px-6 py-2 rounded-lg font-bold text-sm transition flex items-center gap-2" data-tab="garage">
+                <i class="fa-solid fa-car"></i> Garage
+            </button>
+            <button class="tab-button px-6 py-2 rounded-lg font-bold text-sm transition flex items-center gap-2" data-tab="connections">
+                <i class="fa-solid fa-link"></i> Connections
+            </button>
+            <button class="tab-button px-6 py-2 rounded-lg font-bold text-sm transition flex items-center gap-2" data-tab="settings">
+                <i class="fa-solid fa-gear"></i> Settings
+            </button>
+        </div>
+
+        <!-- Tab: General -->
+        <div id="tab-general" class="tab-content active">
+            <!-- Key Stats Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                <div class="stat-card text-center">
+                    <div class="text-blue-400 text-sm font-semibold mb-2 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-flag-checkered mr-1"></i> RACES
+                    </div>
+                    <div class="text-3xl font-black">
+                        {{ "{:,}".format(user_data.racer_stats.racesPlayed|int) if user_data.racer_stats and not user_data.racer_stats.loading else 'Loading...' }}
+                    </div>
+                </div>
+
+                <div class="stat-card text-center">
+                    <div class="text-emerald-400 text-sm font-semibold mb-2">
+                        <i class="fa-solid fa-gauge-high mr-1"></i> AVG WPM
+                    </div>
+                    <div class="text-3xl font-black">
+                        {{ user_data.racer_stats.avgSpeed if user_data.racer_stats and not user_data.racer_stats.loading else 'Loading...' }}
+                    </div>
+                </div>
+
+                <div class="stat-card text-center">
+                    <div class="text-yellow-400 text-sm font-semibold mb-2">
+                        <i class="fa-solid fa-bolt mr-1"></i> PEAK WPM
+                    </div>
+                    <div class="text-3xl font-black">
+                        {{ user_data.racer_stats.highestSpeed if user_data.racer_stats and not user_data.racer_stats.loading else 'Loading...' }}
+                    </div>
+                </div>
+
+                <div class="stat-card text-center">
+                    <div class="text-purple-400 text-sm font-semibold mb-2">
+                        <i class="fa-solid fa-crown mr-1"></i> LEVEL
+                    </div>
+                    <div class="text-3xl font-black">
+                        {{ user_data.racer_stats.level if user_data.racer_stats and not user_data.racer_stats.loading else 'Loading...' }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Stats -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <div class="glass-card p-6">
+                    <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-simple text-slate-400"></i> Performance Stats
+                    </h3>
+                    {% if user_data.racer_stats and not user_data.racer_stats.loading %}
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <span class="text-slate-400">Username</span>
+                            <span class="font-bold text-white">{{ user_data.racer_stats.username or 'N/A' }}</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <span class="text-slate-400">Display Name</span>
+                            <span class="font-bold text-white">{{ user_data.racer_stats.displayName or 'N/A' }}</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <span class="text-slate-400">Title</span>
+                            <span class="font-bold text-purple-400">"{{ user_data.racer_stats.title or 'N/A' }}"</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <span class="text-slate-400">Membership</span>
+                            <span class="font-bold {% if user_data.racer_stats.membership == 'Gold' %}text-yellow-400{% else %}text-slate-300{% endif %}">
+                                {{ user_data.racer_stats.membership or 'Basic' }}
+                            </span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <span class="text-slate-400">Profile Views</span>
+                            <span class="font-bold text-blue-400">{{ "{:,}".format(user_data.racer_stats.profileViews|int) if user_data.racer_stats.profileViews else 'N/A' }}</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <span class="text-slate-400">Nitros Used</span>
+                            <span class="font-bold text-orange-400">{{ "{:,}".format(user_data.racer_stats.nitrosUsed|int) if user_data.racer_stats.nitrosUsed else 'N/A' }}</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <span class="text-slate-400">Longest Session</span>
+                            <span class="font-bold text-cyan-400">{{ "{:,}".format(user_data.racer_stats.longestSession|int) if user_data.racer_stats.longestSession else 'N/A' }}</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-slate-400">Team Tag</span>
+                            <span class="font-bold text-indigo-400">{{ user_data.racer_stats.tag if user_data.racer_stats.tag and user_data.racer_stats.tag != 'N/A' else 'No Team' }}</span>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-8">
+                        <div class="loading-spinner mx-auto mb-3"></div>
+                        <p class="text-slate-400">Loading stats...</p>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="glass-card p-6">
+                    <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-line text-slate-400"></i> Additional Stats
+                    </h3>
+                    {% if user_data.racer_stats and not user_data.racer_stats.loading %}
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <span class="text-slate-400">Allow Friend Requests</span>
+                            <span class="font-bold" style="color: {{ 'lime' if user_data.racer_stats.allowFriendRequests else 'red' }};">
+                                {{ 'Yes' if user_data.racer_stats.allowFriendRequests else 'No' }}
+                            </span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <span class="text-slate-400">Looking For Team</span>
+                            <span class="font-bold" style="color: {{ 'lime' if user_data.racer_stats.lookingForTeam else 'red' }};">
+                                {{ 'Yes' if user_data.racer_stats.lookingForTeam else 'No' }}
+                            </span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <span class="text-slate-400">Cars Owned</span>
+                            <span class="font-bold text-pink-400">{{ user_data.racer_stats.carsOwned or 'N/A' }}</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-slate-400">User ID</span>
+                            <span class="font-bold text-slate-300">{{ user_data.racer_stats.userID or 'N/A' }}</span>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-8">
+                        <div class="loading-spinner mx-auto mb-3"></div>
+                        <p class="text-slate-400">Loading stats...</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Level Progress -->
+            <div class="glass-card p-6">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-sm font-bold uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-star-of-life text-yellow-400"></i> Level Progress
+                    </span>
+                    <span class="text-slate-400 font-bold">Level {{ user_data.racer_stats.level if user_data.racer_stats and not user_data.racer_stats.loading else 0 }} → {{ (user_data.racer_stats.level|int if user_data.racer_stats and not user_data.racer_stats.loading else 0) + 1 }}</span>
+                </div>
+                <div class="progress-bar h-3">
+                    <div class="progress-fill h-full" style="width: {{ user_data.level_progress or 65 }}%"></div>
+                </div>
+                <div class="flex justify-between mt-2 text-xs text-slate-500">
+                    <span>{{ "{:,}".format(user_data.current_xp or 0) }} XP</span>
+                    <span>{{ "{:,}".format(user_data.next_level_xp or 200000) }} XP</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Performance -->
+        <div id="tab-performance" class="tab-content">
+            <div class="glass-card p-6 md:p-8">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+                    <div>
+                        <h3 class="text-2xl font-black flex items-center gap-3">
+                            <i class="fa-solid fa-chart-line text-slate-400"></i> 
+                            Performance Analytics
+                        </h3>
+                        <p class="text-slate-400 text-sm mt-1">Track your WPM, Accuracy & Races over time</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2" id="metric-selector">
+                        <button data-metric="wpm" class="metric-pill active-metric px-4 py-2 rounded-full text-sm font-bold transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-gauge-high"></i> WPM Progress
+                        </button>
+                        <button data-metric="accuracy" class="metric-pill px-4 py-2 rounded-full text-sm font-bold transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-bullseye"></i> Accuracy %
+                        </button>
+                        <button data-metric="races" class="metric-pill px-4 py-2 rounded-full text-sm font-bold transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-flag-checkered"></i> Races Completed
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="performanceChart" width="800" height="400" style="max-width:100%; height:auto; background: rgba(0,0,0,0.2); border-radius: 1rem;"></canvas>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8 pt-4 border-t border-white/10">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-700/20 flex items-center justify-center">
+                            <i class="fa-solid fa-chart-simple text-slate-400"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase tracking-wide">Current WPM Trend</p>
+                            <p class="font-bold text-green-400" id="trend-text">+5.2% vs last month</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center">
+                            <i class="fa-solid fa-calendar-week text-blue-400"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase tracking-wide">Best Performance</p>
+                            <p class="font-bold text-white" id="best-performance">Week of Mar 10, 2025</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                            <i class="fa-solid fa-chart-line text-emerald-400"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase tracking-wide">Consistency Score</p>
+                            <p class="font-bold text-emerald-400">94% (Excellent)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Garage -->
+        <div id="tab-garage" class="tab-content">
+            <div class="flex items-center mb-4 justify-between">
+                <div class="flex items-center gap-2">
+                    <label for="garage-sort" class="font-bold text-slate-300">Sort by:</label>
+                    <div class="relative">
+                        <select id="garage-sort" class="appearance-none bg-slate-800 border border-slate-600 rounded px-3 py-2 pr-8 text-slate-200 font-semibold focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all shadow-md">
+                            <option value="id">ID (Default)</option>
+                            <option value="name">Name</option>
+                            <option value="rarity">Rarity</option>
+                            <option value="price">Price</option>
+                            <option value="missing">Missing</option>
+                        </select>
+                        <span class="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                </div>
+                <div class="ml-auto font-bold text-slate-300 text-right">
+                    Garage Value: <span id="garage-value" class="text-green-400">$0</span>
+                </div>
+            </div>
+            <div id="garage-cars" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <!-- Garage cars will be rendered here by JS -->
+            </div>
+            <script>
+                // Prepare car data for sorting
+                const ownedCars = [
+                    {% for image_url, car_id in owned_cars %}
+                        { car_id: {{ car_id }}, image_url: "{{ image_url }}" },
+                    {% endfor %}
+                ];
+                const carsData = {
+                    {% for car in cars_data %}
+                        {{ car.carID }}: {
+                            id: {{ car.carID }},
+                            name: "{{ car.name|e }}",
+                            rarity: "{{ car.options.rarity|e }}",
+                            price: {{ car.price|default(0) }},
+                            image_url: "/static/images/cars/{{ car.carID }}.png"
+                        },
+                    {% endfor %}
+                };
+
+                function getCarInfo(car_id) {
+                    return carsData[car_id] || { id: car_id, name: 'Unknown', rarity: 'unknown', price: 0, image_url: '' };
+                }
+
+                function renderGarage(sortBy = 'id') {
+                    let cars = ownedCars.map(car => {
+                        const info = getCarInfo(car.car_id);
+                        return { ...car, ...info, owned: true };
+                    });
+                    let garageValue = 0;
+                    for (const car of cars) garageValue += car.price;
+
+                    if (sortBy === 'missing') {
+                        // Show cars not owned
+                        const ownedIds = new Set(ownedCars.map(c => c.car_id));
+                        cars = Object.values(carsData)
+                            .filter(car => !ownedIds.has(car.id))
+                            .map(car => ({ ...car, owned: false }));
+                    } else {
+                        if (sortBy === 'id') {
+                            cars.sort((a, b) => a.id - b.id);
+                        } else if (sortBy === 'name') {
+                            cars.sort((a, b) => a.name.localeCompare(b.name));
+                        } else if (sortBy === 'rarity') {
+                            const rarityOrder = { 'common': 1, 'uncommon': 2, 'rare': 3, 'epic': 4, 'legendary': 5, 'exotic': 6, 'unknown': 99 };
+                            cars.sort((a, b) => (rarityOrder[a.rarity] || 99) - (rarityOrder[b.rarity] || 99));
+                        } else if (sortBy === 'price') {
+                            cars.sort((a, b) => b.price - a.price);
+                        }
+                    }
+                    const container = document.getElementById('garage-cars');
+                    container.innerHTML = '';
+                    if (cars.length === 0) {
+                        container.innerHTML = `<div class="glass-card p-8 text-center col-span-full"><i class='fa-solid fa-car-side text-4xl text-slate-600 mb-3'></i><p class='text-slate-400'>No cars in garage yet.</p></div>`;
+                        document.getElementById('garage-value').textContent = '$0';
+                        return;
+                    }
+                    const equippedCarId = {{ user_data.current_car_id|default('null') }};
+                    for (const car of cars) {
+                        const isEquipped = equippedCarId && car.id == equippedCarId;
+                        container.innerHTML += `
+                            <div class="glass-card p-3 text-center cursor-pointer hover:border-slate-500 transition ${car.owned ? '' : 'opacity-50'} ${isEquipped ? 'relative equipped-tooltip' : ''}" 
+                                ${isEquipped ? `data-tooltip='${car.name}'` : ''}>
+                                <img src="${car.image_url}" alt="Car ${car.id}" class="w-full h-auto mb-2">
+                                <p class="text-xs font-bold">${car.name} <span class="block text-slate-400 text-[10px]">ID: ${car.id}</span></p>
+                                <p class="text-xs text-slate-400 capitalize">${car.rarity} | $${car.price.toLocaleString()}</p>
+                                ${car.owned ? '' : '<span class="text-red-400 text-xs font-bold">MISSING</span>'}
+                                ${isEquipped ? `<span class="absolute left-1/2 -translate-x-1/2 -top-2 bg-indigo-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">EQUIPPED</span>` : ''}
+                            </div>
+                        `;
+                    }
+                    // Tooltip logic for equipped car
+                    setTimeout(() => {
+                        document.querySelectorAll('.equipped-tooltip').forEach(el => {
+                            el.addEventListener('mouseenter', function(e) {
+                                let tooltip = document.createElement('div');
+                                tooltip.className = 'car-tooltip';
+                                tooltip.innerText = el.getAttribute('data-tooltip');
+                                tooltip.style.position = 'absolute';
+                                tooltip.style.left = '50%';
+                                tooltip.style.bottom = '-36px';
+                                tooltip.style.transform = 'translateX(-50%)';
+                                tooltip.style.background = 'rgba(30,41,59,0.95)';
+                                tooltip.style.color = '#fff';
+                                tooltip.style.padding = '4px 12px';
+                                tooltip.style.borderRadius = '8px';
+                                tooltip.style.fontSize = '12px';
+                                tooltip.style.whiteSpace = 'nowrap';
+                                tooltip.style.boxShadow = '0 2px 8px rgba(0,0,0,0.15)';
+                                tooltip.style.zIndex = '100';
+                                el.appendChild(tooltip);
+                            });
+                            el.addEventListener('mouseleave', function(e) {
+                                const tooltip = el.querySelector('.car-tooltip');
+                                if (tooltip) tooltip.remove();
+                            });
+                        });
+                    }, 0);
+                    // Update garage value (only for owned cars)
+                    if (sortBy === 'missing') {
+                        document.getElementById('garage-value').textContent = '$0';
+                    } else {
+                        document.getElementById('garage-value').textContent = '$' + garageValue.toLocaleString();
+                    }
+                }
+                document.getElementById('garage-sort').addEventListener('change', function() {
+                    renderGarage(this.value);
+                });
+                // Initial render
+                renderGarage();
+            </script>
+        </div>
+
+        <!-- Tab: Connections -->
+        <div id="tab-connections" class="tab-content">
+            <div class="glass-card p-8 w-full">
+                <h3 class="text-xl font-black mb-4 flex items-center gap-2"><i class="fa-solid fa-link"></i> Connections</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400 font-bold">Discord ID:</span>
+                        <span class="text-slate-400">{{ session.discord_user.id }}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400 font-bold">Discord Username:</span>
+                        <span class="text-slate-400">{{ session.discord_user.username }}#{{ session.discord_user.discriminator }}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400 font-bold">Nitro Type Profile:</span>
+                        {% if user_data.nt_username %}
+                        <a href="https://www.nitrotype.com/racer/{{ user_data.nt_username }}" target="_blank" class="flex items-center gap-2 text-indigo-400 hover:underline font-bold">
+                            View Profile <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                        {% else %}
+                        <span class="text-red-400 font-bold">Not Connected</span>
+                        {% endif %}
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400 font-bold">Bot Connected:</span>
+                        {% if user_data.nt_username %}
+                            <span class="text-green-500 font-bold">Connected</span>
+                        {% else %}
+                            <span class="text-red-400 font-bold">Not Connected</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Settings -->
+        <div id="tab-settings" class="tab-content">
+            <div class="glass-card p-8 w-full">
+                <h3 class="text-2xl font-black mb-6 flex items-center gap-3">
+                    <i class="fa-solid fa-gear text-slate-400"></i> 
+                    Customize Appearance
+                </h3>
+                <div class="space-y-8">
+                    <!-- Accent and Title Color Pickers Side by Side -->
+                    <div class="flex flex-col md:flex-row gap-8">
+                        <!-- Accent Color Picker -->
+                        <div class="flex-1">
+                            <label class="block text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">
+                                <i class="fa-solid fa-palette mr-2"></i> Accent Color
+                            </label>
+                            <div class="flex items-center gap-4">
+                                <input type="color" id="accent-color" value="#64748b" class="w-16 h-16 rounded-xl cursor-pointer border-2 border-white/20 bg-transparent">
+                                <div class="flex-1">
+                                    <p class="text-slate-400 text-sm">Choose a color for your display name and other accents</p>
+                                    <div class="mt-2 flex gap-2">
+                                        <div class="color-preview" style="background-color: #64748b" onclick="setColor('#64748b')"></div>
+                                        <div class="color-preview" style="background-color: #f97316" onclick="setColor('#f97316')"></div>
+                                        <div class="color-preview" style="background-color: #10b981" onclick="setColor('#10b981')"></div>
+                                        <div class="color-preview" style="background-color: #3b82f6" onclick="setColor('#3b82f6')"></div>
+                                        <div class="color-preview" style="background-color: #8b5cf6" onclick="setColor('#8b5cf6')"></div>
+                                        <div class="color-preview" style="background-color: #ec4899" onclick="setColor('#ec4899')"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Title Color Picker -->
+                        <div class="flex-1">
+                            <label class="block text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">
+                                <i class="fa-solid fa-palette mr-2"></i> Title Color
+                            </label>
+                            <div class="flex items-center gap-4">
+                                <input type="color" id="title-color" value="#f97316" class="w-16 h-16 rounded-xl cursor-pointer border-2 border-white/20 bg-transparent">
+                                <div class="flex-1">
+                                    <p class="text-slate-400 text-sm">Choose a color for your title</p>
+                                    <div class="mt-2 flex gap-2">
+                                        <div class="color-preview" style="background-color: #f97316" onclick="setTitleColor('#f97316')"></div>
+                                        <div class="color-preview" style="background-color: #10b981" onclick="setTitleColor('#10b981')"></div>
+                                        <div class="color-preview" style="background-color: #3b82f6" onclick="setTitleColor('#3b82f6')"></div>
+                                        <div class="color-preview" style="background-color: #8b5cf6" onclick="setTitleColor('#8b5cf6')"></div>
+                                        <div class="color-preview" style="background-color: #ec4899" onclick="setTitleColor('#ec4899')"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Font Selection (Scrollable) -->
+                    <div>
+                        <label class="block text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">
+                            <i class="fa-solid fa-font mr-2"></i> Display Font
+                        </label>
+                        <div class="max-h-64 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-3 pr-2">
+                            <div class="font-option p-3 rounded-lg border border-white/10 hover:border-slate-500 transition cursor-pointer" onclick="selectFont('Inter')" data-font="Inter">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold" style="font-family: 'Inter'">Inter (Default)</span>
+                                    <span class="text-xs text-slate-500">Clean & Modern</span>
+                                </div>
+                                <p class="text-sm text-slate-400 mt-1" style="font-family: 'Inter'">The quick brown fox jumps over the lazy dog.</p>
+                            </div>
+                            <div class="font-option p-3 rounded-lg border border-white/10 hover:border-slate-500 transition cursor-pointer" onclick="selectFont('Poppins')" data-font="Poppins">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold" style="font-family: 'Poppins'">Poppins</span>
+                                    <span class="text-xs text-slate-500">Geometric & Stylish</span>
+                                </div>
+                                <p class="text-sm text-slate-400 mt-1" style="font-family: 'Poppins'">The quick brown fox jumps over the lazy dog.</p>
+                            </div>
+                            <div class="font-option p-3 rounded-lg border border-white/10 hover:border-slate-500 transition cursor-pointer" onclick="selectFont('Montserrat')" data-font="Montserrat">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold" style="font-family: 'Montserrat'">Montserrat</span>
+                                    <span class="text-xs text-slate-500">Urban & Bold</span>
+                                </div>
+                                <p class="text-sm text-slate-400 mt-1" style="font-family: 'Montserrat'">The quick brown fox jumps over the lazy dog.</p>
+                            </div>
+                            <div class="font-option p-3 rounded-lg border border-white/10 hover:border-slate-500 transition cursor-pointer" onclick="selectFont('Orbitron')" data-font="Orbitron">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold" style="font-family: 'Orbitron'">Orbitron</span>
+                                    <span class="text-xs text-slate-500">Futuristic & Tech</span>
+                                </div>
+                                <p class="text-sm text-slate-400 mt-1" style="font-family: 'Orbitron'">The quick brown fox jumps over the lazy dog.</p>
+                            </div>
+                            <div class="font-option p-3 rounded-lg border border-white/10 hover:border-slate-500 transition cursor-pointer" onclick="selectFont('Space Grotesk')" data-font="Space Grotesk">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold" style="font-family: 'Space Grotesk'">Space Grotesk</span>
+                                    <span class="text-xs text-slate-500">Modern & Distinct</span>
+                                </div>
+                                <p class="text-sm text-slate-400 mt-1" style="font-family: 'Space Grotesk'">The quick brown fox jumps over the lazy dog.</p>
+                            </div>
+                            <div class="font-option p-3 rounded-lg border border-white/10 hover:border-slate-500 transition cursor-pointer" onclick="selectFont('Press Start 2P')" data-font="Press Start 2P">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold" style="font-family: 'Press Start 2P'; font-size: 10px">Press Start 2P</span>
+                                    <span class="text-xs text-slate-500">Pixel/Gaming</span>
+                                </div>
+                                <p class="text-[10px] text-slate-400 mt-1" style="font-family: 'Press Start 2P'">The quick brown fox jumps...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Save Button inside container -->
+                    <div class="pt-4 border-t border-white/10">
+                        <button id="save-settings" class="px-6 py-3 rounded-xl font-black text-lg uppercase tracking-wider flex items-center gap-2 transition-all btn-save w-full md:w-auto justify-center" disabled>
+                            <i class="fa-solid fa-floppy-disk"></i> Save Changes
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-8 text-slate-400 text-xs italic">
+                    <strong>Suggestions for more configurations:</strong> Profile background, stat card style, league icon size, show/hide stats, custom profile banner, animation effects, sound effects, privacy settings, and more!
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+        <!-- Not Logged In -->
+        <div class="glass-card max-w-md mx-auto p-10 flex flex-col items-center text-center">
+            <i class="fa-solid fa-circle-exclamation text-5xl text-slate-500 mb-4"></i>
+            <h2 class="text-2xl font-black mb-2">Not Logged In</h2>
+            <p class="text-slate-400 mb-6">You must be logged in with Discord to view your profile.</p>
+            <a href="/discord/login" class="btn-primary px-6 py-3 rounded-xl font-black text-lg uppercase tracking-wider flex items-center gap-2">
+                <i class="fa-brands fa-discord"></i> Login with Discord
+            </a>
+        </div>
+        {% endif %}
+
+    </main>
+
+    <script>
+        // Load saved settings from database API
+        let originalSettings = {};
+        let currentSettings = {};
+        let hasChanges = false;
+        
+        async function loadSavedSettings() {
+            try {
+                const response = await fetch('/api/profile/customization');
+                const data = await response.json();
+                
+                if (data.status === 'OK') {
+                    const savedColor = data.customization.accent_color || '#64748b';
+                    const savedFont = data.customization.font || 'Inter';
+                    const savedTitleColor = data.customization.title_color || '#f97316';
+                    
+                    originalSettings = {
+                        color: savedColor,
+                        font: savedFont,
+                        titleColor: savedTitleColor
+                    };
+                    currentSettings = { ...originalSettings };
+                    
+                    // Apply settings
+                    applyColor(savedColor);
+                    applyFont(savedFont);
+                    applyTitleColor(savedTitleColor);
+                    
+                    // Set input values
+                    document.getElementById('accent-color').value = savedColor;
+                    document.getElementById('title-color').value = savedTitleColor;
+                    
+                    // Highlight selected font
+                    document.querySelectorAll('.font-option').forEach(opt => {
+                        if (opt.getAttribute('data-font') === savedFont) {
+                            opt.style.borderColor = '#64748b';
+                            opt.style.background = 'rgba(100, 116, 139, 0.2)';
+                        } else {
+                            opt.style.borderColor = 'rgba(255,255,255,0.1)';
+                            opt.style.background = 'transparent';
+                        }
+                    });
+                } else {
+                    // Fallback to localStorage if API fails
+                    fallbackLoadSettings();
+                }
+            } catch (error) {
+                console.error('Error loading settings from API:', error);
+                fallbackLoadSettings();
+            }
+        }
+        
+        function fallbackLoadSettings() {
+            const savedColor = localStorage.getItem('profile_accent_color') || '#64748b';
+            const savedFont = localStorage.getItem('profile_font') || 'Inter';
+            const savedTitleColor = localStorage.getItem('profile_title_color') || '#f97316';
+            originalSettings = {
+                color: savedColor,
+                font: savedFont,
+                titleColor: savedTitleColor
+            };
+            currentSettings = { ...originalSettings };
+            
+            applyColor(savedColor);
+            applyFont(savedFont);
+            applyTitleColor(savedTitleColor);
+            document.getElementById('accent-color').value = savedColor;
+            document.getElementById('title-color').value = savedTitleColor;
+            
+            document.querySelectorAll('.font-option').forEach(opt => {
+                if (opt.getAttribute('data-font') === savedFont) {
+                    opt.style.borderColor = '#64748b';
+                    opt.style.background = 'rgba(100, 116, 139, 0.2)';
+                } else {
+                    opt.style.borderColor = 'rgba(255,255,255,0.1)';
+                    opt.style.background = 'transparent';
+                }
+            });
+        }
+        
+        function applyColor(color) {
+            const displayName = document.getElementById('display-name');
+            if (displayName) {
+                displayName.style.color = color;
+            }
+            document.querySelectorAll('.metric-pill.active-metric').forEach(el => {
+                el.style.borderColor = color;
+            });
+        }
+        
+        function applyFont(font) {
+            const elementsToChange = [
+                document.getElementById('display-name'),
+                document.getElementById('user-title')
+            ];
+            
+            elementsToChange.forEach(el => {
+                if (el) el.style.fontFamily = `'${font}', 'Inter', sans-serif`;
+            });
+        }
+        
+        function applyTitleColor(color) {
+            const titleElement = document.getElementById('user-title');
+            if (titleElement) {
+                titleElement.style.color = color;
+            }
+        }
+        
+        function setColor(color) {
+            document.getElementById('accent-color').value = color;
+            currentSettings.color = color;
+            applyColor(color);
+            checkForChanges();
+        }
+        
+        function setTitleColor(color) {
+            document.getElementById('title-color').value = color;
+            currentSettings.titleColor = color;
+            applyTitleColor(color);
+            checkForChanges();
+        }
+        
+        function selectFont(font) {
+            currentSettings.font = font;
+            applyFont(font);
+            
+            document.querySelectorAll('.font-option').forEach(opt => {
+                if (opt.getAttribute('data-font') === font) {
+                    opt.style.borderColor = '#64748b';
+                    opt.style.background = 'rgba(100, 116, 139, 0.2)';
+                } else {
+                    opt.style.borderColor = 'rgba(255,255,255,0.1)';
+                    opt.style.background = 'transparent';
+                }
+            });
+            
+            checkForChanges();
+        }
+        
+        function checkForChanges() {
+            const hasColorChange = currentSettings.color !== originalSettings.color;
+            const hasFontChange = currentSettings.font !== originalSettings.font;
+            const hasTitleColorChange = currentSettings.titleColor !== originalSettings.titleColor;
+            hasChanges = hasColorChange || hasFontChange || hasTitleColorChange;
+            const saveBtn = document.getElementById('save-settings');
+            if (saveBtn) {
+                if (hasChanges) {
+                    saveBtn.disabled = false;
+                    saveBtn.classList.add('btn-save');
+                    saveBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                } else {
+                    saveBtn.disabled = true;
+                    saveBtn.classList.remove('btn-save');
+                    saveBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+            }
+        }
+        
+        // Event listeners
+        document.getElementById('accent-color').addEventListener('input', (e) => {
+            currentSettings.color = e.target.value;
+            applyColor(e.target.value);
+            checkForChanges();
+        });
+        
+        document.getElementById('title-color').addEventListener('input', (e) => {
+            setTitleColor(e.target.value);
+        });
+        
+        document.getElementById('save-settings').addEventListener('click', async () => {
+            const saveBtn = document.getElementById('save-settings');
+            const originalText = saveBtn.innerHTML;
+            saveBtn.innerHTML = '<div class="loading-spinner"></div> Saving...';
+            saveBtn.disabled = true;
+            
+            try {
+                const response = await fetch('/api/profile/customization', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        accent_color: currentSettings.color,
+                        title_color: currentSettings.titleColor,
+                        font: currentSettings.font
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'OK') {
+                    originalSettings = { ...currentSettings };
+                    
+                    saveBtn.disabled = true;
+                    saveBtn.classList.remove('btn-save');
+                    saveBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                    
+                    // Also save to localStorage as backup
+                    localStorage.setItem('profile_accent_color', currentSettings.color);
+                    localStorage.setItem('profile_font', currentSettings.font);
+                    localStorage.setItem('profile_title_color', currentSettings.titleColor);
+                    
+                    const toast = document.createElement('div');
+                    toast.className = 'fixed bottom-6 right-6 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg z-50';
+                    toast.innerHTML = '<i class="fa-solid fa-check mr-2"></i> Settings saved to database!';
+                    document.body.appendChild(toast);
+                    setTimeout(() => toast.remove(), 3000);
+                } else {
+                    throw new Error(data.error || 'Unknown error');
+                }
+            } catch (error) {
+                console.error('Error saving settings:', error);
+                const toast = document.createElement('div');
+                toast.className = 'fixed bottom-6 right-6 bg-red-500 text-white px-4 py-2 rounded-lg shadow-lg z-50';
+                toast.innerHTML = '<i class="fa-solid fa-exclamation-triangle mr-2"></i> Failed to save settings!';
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 3000);
+            } finally {
+                saveBtn.innerHTML = originalText;
+                saveBtn.disabled = !hasChanges;
+                if (!hasChanges) {
+                    saveBtn.classList.remove('btn-save');
+                    saveBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+            }
+        });
+        
+        // Tab switching
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tabId = button.getAttribute('data-tab');
+                
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                tabContents.forEach(content => content.classList.remove('active'));
+                document.getElementById(`tab-${tabId}`).classList.add('active');
+                
+                if (tabId === 'performance' && window.performanceChart) {
+                    setTimeout(() => window.performanceChart.resize(), 100);
+                }
+            });
+        });
+
+        function selectCar(carId) {
+            fetch('/api/user/select-car', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ car_id: carId })
+            }).then(response => {
+                if (response.ok) {
+                    location.reload();
+                }
+            }).catch(error => {
+                console.error('Error:', error);
+            });
+        }
+        
+        // Load Google Fonts for the font options
+        function loadGoogleFonts() {
+            const fonts = ['Poppins', 'Montserrat', 'Orbitron', 'Space+Grotesk', 'Press+Start+2P'];
+            const link = document.createElement('link');
+            link.href = `https://fonts.googleapis.com/css2?family=${fonts.join('&family=')}&display=swap`;
+            link.rel = 'stylesheet';
+            document.head.appendChild(link);
+        }
+        
+        // Performance Chart
+        const months = ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'];
+        const wpmData = [112, 115, 118, 122, 125, 128, 131, 134, 138, 142, 145, 148];
+        const accuracyData = [94.2, 94.8, 95.3, 95.7, 96.1, 96.4, 96.8, 97.2, 97.6, 97.9, 98.2, 98.5];
+        const racesData = [12500, 14200, 15800, 17900, 19500, 21800, 23900, 26400, 28900, 31200, 33400, 34280];
+        
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        let currentMetric = 'wpm';
+        
+        const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+        gradient.addColorStop(0, 'rgba(100, 116, 139, 0.4)');
+        gradient.addColorStop(1, 'rgba(100, 116, 139, 0.02)');
+        
+        const accuracyGradient = ctx.createLinearGradient(0, 0, 0, 400);
+        accuracyGradient.addColorStop(0, 'rgba(56, 189, 248, 0.4)');
+        accuracyGradient.addColorStop(1, 'rgba(56, 189, 248, 0.02)');
+        
+        const racesGradient = ctx.createLinearGradient(0, 0, 0, 400);
+        racesGradient.addColorStop(0, 'rgba(16, 185, 129, 0.4)');
+        racesGradient.addColorStop(1, 'rgba(16, 185, 129, 0.02)');
+        
+        let performanceChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: months,
+                datasets: [{
+                    label: 'Average WPM',
+                    data: wpmData,
+                    borderColor: '#64748b',
+                    backgroundColor: gradient,
+                    borderWidth: 3,
+                    pointRadius: 5,
+                    pointHoverRadius: 8,
+                    pointBackgroundColor: '#64748b',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2,
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    tooltip: {
+                        backgroundColor: 'rgba(0,0,0,0.85)',
+                        titleColor: '#cbd5e1',
+                        bodyColor: '#f1f5f9',
+                        borderColor: '#64748b',
+                        borderWidth: 1,
+                        cornerRadius: 8,
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                let value = context.raw;
+                                if (currentMetric === 'accuracy') return `${label}: ${value.toFixed(1)}%`;
+                                if (currentMetric === 'races') return `${label}: ${value.toLocaleString()} races`;
+                                return `${label}: ${value} WPM`;
+                            }
+                        }
+                    },
+                    legend: {
+                        labels: {
+                            color: '#cbd5e1',
+                            font: { family: 'Inter', size: 12, weight: 'bold' }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        ticks: { color: '#94a3b8', callback: function(value) {
+                            if (currentMetric === 'accuracy') return value + '%';
+                            if (currentMetric === 'races') return value.toLocaleString();
+                            return value;
+                        }},
+                        title: {
+                            display: true,
+                            text: 'Performance Metric',
+                            color: '#64748b',
+                            font: { weight: 'bold', family: 'Inter' }
+                        }
+                    },
+                    x: {
+                        grid: { color: 'rgba(255,255,255,0.03)' },
+                        ticks: { color: '#94a3b8' },
+                        title: {
+                            display: true,
+                            text: 'Timeline (Last 12 Months)',
+                            color: '#94a3b8',
+                            font: { family: 'Inter' }
+                        }
+                    }
+                },
+                interaction: { mode: 'index', intersect: false },
+                hover: { mode: 'nearest', intersect: true }
+            }
+        });
+        
+        function updateChart(metric) {
+            currentMetric = metric;
+            let newData, newLabel, newColor, newGradient;
+            
+            if (metric === 'wpm') {
+                newData = wpmData;
+                newLabel = 'Average WPM';
+                newColor = '#64748b';
+                newGradient = gradient;
+                document.getElementById('trend-text').innerHTML = '<i class="fa-solid fa-arrow-up text-green-400 mr-1"></i> +5.2% vs last month';
+                document.getElementById('best-performance').innerHTML = 'Peak 148 WPM (Sep 2025)';
+            } else if (metric === 'accuracy') {
+                newData = accuracyData;
+                newLabel = 'Accuracy (%)';
+                newColor = '#38bdf8';
+                newGradient = accuracyGradient;
+                document.getElementById('trend-text').innerHTML = '<i class="fa-solid fa-arrow-up text-green-400 mr-1"></i> +1.3% vs last month';
+                document.getElementById('best-performance').innerHTML = '98.5% Accuracy (Current)';
+            } else {
+                newData = racesData;
+                newLabel = 'Races Completed';
+                newColor = '#10b981';
+                newGradient = racesGradient;
+                document.getElementById('trend-text').innerHTML = '<i class="fa-solid fa-chart-line text-green-400 mr-1"></i> +2,880 races this quarter';
+                document.getElementById('best-performance').innerHTML = '34,280 Total Races';
+            }
+            
+            performanceChart.data.datasets[0].data = newData;
+            performanceChart.data.datasets[0].label = newLabel;
+            performanceChart.data.datasets[0].borderColor = newColor;
+            performanceChart.data.datasets[0].backgroundColor = newGradient;
+            performanceChart.data.datasets[0].pointBackgroundColor = newColor;
+            performanceChart.update();
+        }
+        
+        document.querySelectorAll('.metric-pill').forEach(pill => {
+            pill.addEventListener('click', (e) => {
+                document.querySelectorAll('.metric-pill').forEach(p => p.classList.remove('active-metric'));
+                pill.classList.add('active-metric');
+                const metric = pill.getAttribute('data-metric');
+                updateChart(metric);
+            });
+        });
+        
+        if (performanceChart) {
+            setTimeout(() => performanceChart.resize(), 200);
+        }
+        
+        // Initialize settings and load fonts
+        loadGoogleFonts();
+        loadSavedSettings();
+    </script>
+
+</body>
+</html>

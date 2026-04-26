@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Competition // MAGMAL</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #050b18;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(51, 65, 85, 0.3); /* slate-700 */
+            box-shadow: 0 0 20px rgba(51, 65, 85, 0.1);
+        }
+
+        .input-field {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: white;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #6366f1; /* indigo-500 */
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
+        }
+
+        .input-field:hover:not(:disabled) {
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+
+        .input-field:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-create {
+            background: linear-gradient(135deg, #6366f1, #3b82f6); /* indigo-500 to blue-500 */
+            transition: all 0.3s ease;
+        }
+
+        .btn-create:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-create:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .duration-btn {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .duration-btn:hover {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: #6366f1;
+        }
+
+        .duration-btn.active {
+            background: rgba(99, 102, 241, 0.3);
+            border-color: #6366f1;
+            color: #6366f1;
+        }
+
+        .preview-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(0, 0, 0, 0.4));
+            border-radius: 1rem;
+            padding: 1rem;
+        }
+
+        /* Custom datetime-local styling */
+        input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+
+    {% if not session.discord_user %}
+<div class="max-w-6xl mx-auto px-6 py-12 relative z-10">
+    <div class="glass-card p-8 text-center">
+        <i class="fa-solid fa-lock text-5xl text-orange-400 mb-4"></i>
+        <h2 class="text-2xl font-bold mb-2">Authentication Required</h2>
+        <p class="text-slate-400 mb-6">Please log in with Discord to create competitions.</p>
+        <a href="/discord/login" class="btn-create px-6 py-3 rounded-xl font-bold inline-flex items-center gap-2">
+            <i class="fa-brands fa-discord"></i> Login with Discord
+        </a>
+    </div>
+</div>
+{% else %}
+    
+    <div class="cyber-grid"></div>
+
+    <main class="max-w-6xl mx-auto px-6 py-12 relative z-10">
+
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="inline-block mb-3 bg-orange-500/10 border border-orange-500/20 px-4 py-1 rounded-full backdrop-blur-md">
+                <span class="text-xs font-black tracking-[0.2em] text-orange-400 uppercase">
+                    <i class="fa-regular fa-calendar-plus mr-1"></i> Create New Event
+                </span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-black uppercase tracking-tighter bg-gradient-to-r from-white to-orange-300 bg-clip-text text-transparent">
+                Create Competition
+            </h1>
+            <p class="text-slate-400 mt-3">Set up a new competition for your team members</p>
+        </div>
+
+        <!-- Main Form -->
+        <div class="glass-card p-6 md:p-8">
+            <form id="competition-form" class="space-y-6">
+                <!-- Team Selection -->
+                <div>
+                    <label class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-2">
+                        <i class="fa-solid fa-users mr-2 text-orange-400"></i> Team Tag
+                    </label>
+                    <input type="text" 
+                           id="team-tag" 
+                           class="input-field" 
+                           placeholder="e.g., MAGMAL, SPEED, RACERS"
+                           required>
+                    <p class="text-xs text-slate-500 mt-1">Enter your team's tag as shown on Nitro Type</p>
+                </div>
+
+                <!-- Competition ID -->
+                <div>
+                    <label class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-2">
+                        <i class="fa-solid fa-hashtag mr-2 text-orange-400"></i> Competition ID (Optional)
+                    </label>
+                    <input type="text" 
+                           id="comp-id" 
+                           class="input-field" 
+                           placeholder="e.g., weekly-challenge-001, speed-marathon">
+                    <p class="text-xs text-slate-500 mt-1">Leave blank for auto-generated ID</p>
+                </div>
+
+                <!-- Duration Selection -->
+                <div>
+                    <label class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-2">
+                        <i class="fa-regular fa-clock mr-2 text-orange-400"></i> Duration
+                    </label>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-2 mb-3">
+                        <button type="button" class="duration-btn px-4 py-2 rounded-lg text-sm font-bold" data-hours="1">1 Hour</button>
+                        <button type="button" class="duration-btn px-4 py-2 rounded-lg text-sm font-bold" data-hours="6">6 Hours</button>
+                        <button type="button" class="duration-btn px-4 py-2 rounded-lg text-sm font-bold" data-hours="12">12 Hours</button>
+                        <button type="button" class="duration-btn px-4 py-2 rounded-lg text-sm font-bold" data-hours="24">24 Hours</button>
+                        <button type="button" class="duration-btn px-4 py-2 rounded-lg text-sm font-bold" data-hours="48">48 Hours</button>
+                        <button type="button" class="duration-btn px-4 py-2 rounded-lg text-sm font-bold" data-hours="72">3 Days</button>
+                        <button type="button" class="duration-btn px-4 py-2 rounded-lg text-sm font-bold" data-hours="168">7 Days</button>
+                        <button type="button" class="duration-btn px-4 py-2 rounded-lg text-sm font-bold" data-hours="336">14 Days</button>
+                        <button type="button" class="duration-btn px-4 py-2 rounded-lg text-sm font-bold" data-hours="720">30 Days</button>
+                        <button type="button" class="duration-btn px-4 py-2 rounded-lg text-sm font-bold" data-hours="custom">Custom</button>
+                    </div>
+                    <div id="custom-duration-container" class="hidden">
+                        <div class="flex gap-3">
+                            <input type="number" 
+                                   id="custom-hours" 
+                                   class="input-field" 
+                                   placeholder="Enter hours (1-720)"
+                                   min="1"
+                                   max="720">
+                            <span class="text-slate-400 flex items-center">hours</span>
+                        </div>
+                    </div>
+                    <input type="hidden" id="duration-hours" value="48">
+                </div>
+
+                <!-- Start Time -->
+                <div>
+                    <label class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-2">
+                        <i class="fa-regular fa-calendar-alt mr-2 text-orange-400"></i> Start Time (Optional)
+                    </label>
+                    <input type="datetime-local" 
+                           id="start-time" 
+                           class="input-field">
+                    <p class="text-xs text-slate-500 mt-1">Leave blank to start immediately</p>
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <label class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-2">
+                        <i class="fa-regular fa-file-lines mr-2 text-orange-400"></i> Description
+                    </label>
+                    <textarea id="description" 
+                              rows="3" 
+                              class="input-field resize-none" 
+                              placeholder="Describe your competition... (max 256 characters)"></textarea>
+                    <div class="flex justify-between text-xs text-slate-500 mt-1">
+                        <span><i class="fa-regular fa-message"></i> Optional</span>
+                        <span id="char-count">0 / 256</span>
+                    </div>
+                </div>
+
+                <!-- Privacy Setting -->
+                <div>
+                    <label class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-2">
+                        <i class="fa-solid fa-lock mr-2 text-orange-400"></i> Privacy
+                    </label>
+                    <div class="flex gap-4">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="privacy" value="public" checked class="w-4 h-4 text-orange-500">
+                            <span><i class="fa-solid fa-globe"></i> Public</span>
+                            <span class="text-xs text-slate-500">- Anyone can view</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="privacy" value="private" class="w-4 h-4 text-orange-500">
+                            <span><i class="fa-solid fa-lock"></i> Private</span>
+                            <span class="text-xs text-slate-500">- Invite only</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Preview Section -->
+                <div class="preview-card">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-eye"></i> Competition Preview
+                    </h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Team:</span>
+                            <span id="preview-team" class="font-bold text-orange-400">—</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Duration:</span>
+                            <span id="preview-duration" class="font-bold text-white">48 hours</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Start:</span>
+                            <span id="preview-start" class="font-bold text-white">Immediate</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Ends:</span>
+                            <span id="preview-end" class="font-bold text-white">—</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Privacy:</span>
+                            <span id="preview-privacy" class="font-bold text-green-400">Public</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <button type="submit" id="submit-btn" class="btn-create flex-1 px-6 py-3 rounded-xl font-black text-lg uppercase tracking-wider flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus-circle"></i> Create Competition
+                    </button>
+                    <a href="/competitions" class="flex-1 px-6 py-3 rounded-xl border border-white/20 text-center font-bold uppercase tracking-wider hover:bg-white/5 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Info Note -->
+        <div class="mt-6 text-center text-xs text-slate-500">
+            <i class="fa-solid fa-info-circle mr-1"></i>
+            Competitions will automatically track member stats from start to end. Results are calculated based on races completed, WPM, and accuracy.
+        </div>
+
+<!-- Live Updates Info Box -->
+<div class="mt-6 p-4 glass-card">
+    <div class="flex items-start gap-3">
+        <i class="fa-solid fa-chart-line text-indigo-400 text-xl mt-1"></i>
+        <div>
+            <h4 class="font-bold text-sm uppercase tracking-wider">Live Updates</h4>
+            <p class="text-xs text-slate-400 mt-1">
+                Competitions automatically update every 5 minutes with live data from NitroType. 
+                Member stats are calculated based on races completed, WPM, and accuracy during the competition period.
+            </p>
+        </div>
+    </div>
+
+    </main>
+
+    <script>
+        // Duration preset handling
+        const durationBtns = document.querySelectorAll('.duration-btn');
+        const customDurationContainer = document.getElementById('custom-duration-container');
+        const customHoursInput = document.getElementById('custom-hours');
+        const durationHidden = document.getElementById('duration-hours');
+        let selectedHours = 48;
+
+        durationBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const hours = btn.getAttribute('data-hours');
+                
+                // Remove active class from all
+                durationBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                if (hours === 'custom') {
+                    customDurationContainer.classList.remove('hidden');
+                    durationHidden.value = customHoursInput.value || 48;
+                    selectedHours = parseInt(customHoursInput.value) || 48;
+                } else {
+                    customDurationContainer.classList.add('hidden');
+                    selectedHours = parseInt(hours);
+                    durationHidden.value = selectedHours;
+                }
+                
+                updatePreview();
+            });
+        });
+
+        customHoursInput.addEventListener('input', () => {
+            let hours = parseInt(customHoursInput.value);
+            if (isNaN(hours)) hours = 48;
+            if (hours < 1) hours = 1;
+            if (hours > 720) hours = 720;
+            selectedHours = hours;
+            durationHidden.value = hours;
+            updatePreview();
+        });
+
+        // Form inputs
+        const teamInput = document.getElementById('team-tag');
+        const compIdInput = document.getElementById('comp-id');
+        const startTimeInput = document.getElementById('start-time');
+        const descriptionInput = document.getElementById('description');
+        const privacyRadios = document.querySelectorAll('input[name="privacy"]');
+        
+        // Preview elements
+        const previewTeam = document.getElementById('preview-team');
+        const previewDuration = document.getElementById('preview-duration');
+        const previewStart = document.getElementById('preview-start');
+        const previewEnd = document.getElementById('preview-end');
+        const previewPrivacy = document.getElementById('preview-privacy');
+        const charCountSpan = document.getElementById('char-count');
+
+        // Character count for description
+        descriptionInput.addEventListener('input', () => {
+            const len = descriptionInput.value.length;
+            charCountSpan.textContent = `${len} / 256`;
+            if (len > 256) {
+                charCountSpan.classList.add('text-red-400');
+                descriptionInput.value = descriptionInput.value.substring(0, 256);
+                charCountSpan.textContent = `256 / 256`;
+            } else {
+                charCountSpan.classList.remove('text-red-400');
+            }
+        });
+
+        // Update preview
+        function updatePreview() {
+            // Team
+            const team = teamInput.value.trim().toUpperCase();
+            previewTeam.textContent = team || '—';
+            
+            // Duration
+            previewDuration.textContent = formatDuration(selectedHours);
+            
+            // Start time
+            const startTime = startTimeInput.value;
+            let startDate = null;
+            if (startTime) {
+                startDate = new Date(startTime);
+                previewStart.textContent = startDate.toLocaleString();
+            } else {
+                previewStart.textContent = 'Immediate';
+                startDate = new Date();
+            }
+            
+            // End time
+            if (startDate) {
+                const endDate = new Date(startDate.getTime() + (selectedHours * 60 * 60 * 1000));
+                previewEnd.textContent = endDate.toLocaleString();
+            } else {
+                previewEnd.textContent = '—';
+            }
+            
+            // Privacy
+            const selectedPrivacy = document.querySelector('input[name="privacy"]:checked').value;
+            previewPrivacy.textContent = selectedPrivacy === 'public' ? 'Public' : 'Private';
+            previewPrivacy.className = selectedPrivacy === 'public' ? 'font-bold text-green-400' : 'font-bold text-yellow-400';
+        }
+
+        function formatDuration(hours) {
+            if (hours < 24) {
+                return `${hours} hour${hours !== 1 ? 's' : ''}`;
+            } else if (hours === 24) {
+                return '1 day';
+            } else if (hours < 168) {
+                const days = Math.floor(hours / 24);
+                const remainingHours = hours % 24;
+                if (remainingHours === 0) {
+                    return `${days} day${days !== 1 ? 's' : ''}`;
+                } else {
+                    return `${days} day${days !== 1 ? 's' : ''}, ${remainingHours} hour${remainingHours !== 1 ? 's' : ''}`;
+                }
+            } else {
+                const weeks = Math.floor(hours / 168);
+                const remainingDays = Math.floor((hours % 168) / 24);
+                if (remainingDays === 0) {
+                    return `${weeks} week${weeks !== 1 ? 's' : ''}`;
+                } else {
+                    return `${weeks} week${weeks !== 1 ? 's' : ''}, ${remainingDays} day${remainingDays !== 1 ? 's' : ''}`;
+                }
+            }
+        }
+
+        // Update preview on input changes
+        teamInput.addEventListener('input', updatePreview);
+        startTimeInput.addEventListener('change', updatePreview);
+        privacyRadios.forEach(radio => radio.addEventListener('change', updatePreview));
+
+        // Form submission
+        const form = document.getElementById('competition-form');
+        const submitBtn = document.getElementById('submit-btn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Validate team tag
+            const teamTag = teamInput.value.trim().toUpperCase();
+            if (!teamTag) {
+                showError('Please enter a team tag');
+                return;
+            }
+            
+            // Validate duration
+            let duration = selectedHours;
+            if (duration < 1 || duration > 720) {
+                showError('Duration must be between 1 and 720 hours');
+                return;
+            }
+            
+            // Prepare data
+            const data = {
+                team_tag: teamTag,
+                duration_hours: duration,
+                comp_id: compIdInput.value.trim() || null,
+                description: descriptionInput.value.trim() || null,
+                public: document.querySelector('input[name="privacy"]:checked').value === 'public',
+                start_time: startTimeInput.value ? new Date(startTimeInput.value).getTime() / 1000 : null,
+                author: '{{ session.discord_user.username if session.discord_user else "anonymous" }}'
+            };
+            
+            // Disable button and show loading
+            submitBtn.disabled = true;
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating...';
+            
+            try {
+                const response = await fetch('/api/competition/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'OK') {
+                    showSuccess('Competition created successfully!');
+                    setTimeout(() => {
+                        window.location.href = `/competitions/${result.competition.comp_id}`;
+                    }, 1500);
+                } else {
+                    showError(result.error || 'Failed to create competition');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showError('An error occurred. Please try again.');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+        });
+
+        function showError(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-6 right-6 bg-red-500 text-white px-4 py-2 rounded-lg shadow-lg z-50';
+            toast.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-2"></i> ${message}`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function showSuccess(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-6 right-6 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg z-50';
+            toast.innerHTML = `<i class="fa-solid fa-check-circle mr-2"></i> ${message}`;
+            document.body.appendChild(toast);
+        }
+
+        // Set default active duration (48 hours)
+        document.querySelector('.duration-btn[data-hours="48"]').classList.add('active');
+        
+        // Initial preview update
+        updatePreview();
+        
+        // Set min datetime to now
+        const now = new Date();
+        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+        startTimeInput.min = now.toISOString().slice(0, 16);
+    </script>
+
+</body>
+{% endif %}
+</html>

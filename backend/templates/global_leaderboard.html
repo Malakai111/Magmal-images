@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAGMAL // Global Leaderboards - Teams & Racers</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Space+Grotesk:wght@300;700&family=Bangers&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://omnipotent.net/jquery.sparkline/2.1.2/jquery.sparkline.min.js"></script>
+
+    <style>
+        :root {
+            --accent-primary: #00f2ff;
+            --accent-secondary: #8c44ff;
+            --bg-dark: #050b18;
+            --card-glass: rgba(15, 23, 42, 0.65);
+            --magma-orange: #ff9900;
+            --team-blue: #3b82f6;
+            --racer-green: #10b981;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 242, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(140, 68, 255, 0.08) 0%, transparent 40%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .cyber-grid {
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), 
+                              linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            -webkit-mask-image: radial-gradient(ellipse at center, black, transparent 90%);
+            mask-image: radial-gradient(ellipse at center, black, transparent 90%);
+        }
+
+        .magmal-card {
+            background: var(--card-glass);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 7px;
+        }
+
+        .leaderboard-table {
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+
+        .rank-row {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .rank-row:hover {
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--magma-orange);
+        }
+
+        .podium-card {
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .podium-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .gold-glow { box-shadow: 0 0 40px rgba(255, 215, 0, 0.15); border: 1px solid rgba(255, 215, 0, 0.3); }
+        .silver-glow { box-shadow: 0 0 40px rgba(192, 192, 192, 0.1); border: 1px solid rgba(192, 192, 192, 0.2); }
+        .bronze-glow { box-shadow: 0 0 40px rgba(205, 127, 50, 0.1); border: 1px solid rgba(205, 127, 50, 0.2); }
+
+        .stat-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+
+        .hero-title {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 2px;
+            background: linear-gradient(to bottom, #fff 40%, var(--magma-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .main-tab-button {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-tab-button.active {
+            background: rgba(255, 153, 0, 0.15);
+            color: white;
+            border-color: var(--magma-orange) !important;
+        }
+
+        .main-tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 2px;
+            background: var(--magma-orange);
+        }
+
+        .team-tab-button.active {
+            background: rgba(59, 130, 246, 0.15);
+            color: white;
+            border-color: var(--team-blue) !important;
+        }
+
+        .racer-tab-button.active {
+            background: rgba(16, 185, 129, 0.15);
+            color: white;
+            border-color: var(--racer-green) !important;
+        }
+
+        .tab-content {
+            transition: opacity 0.3s ease;
+        }
+
+        .tab-content.hidden {
+            display: none;
+        }
+
+        .team-badge {
+            background: linear-gradient(135deg, var(--team-blue), #1e40af);
+        }
+
+        .racer-badge {
+            background: linear-gradient(135deg, var(--racer-green), #047857);
+        }
+
+        .filter-dropdown {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .filter-dropdown:hover,
+        .filter-dropdown:focus {
+            border-color: var(--magma-orange);
+        }
+
+        .team-rank-1 { color: #ffd700; }
+        .team-rank-2 { color: #c0c0c0; }
+        .team-rank-3 { color: #cd7f32; }
+
+        .activity-sparkline {
+            display: inline-block;
+            width: 60px;
+            height: 24px;
+        }
+
+        .enrollment-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.6rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .enrollment-open {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .enrollment-closed {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .enrollment-limited {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .trend-up { color: #10b981; }
+        .trend-down { color: #ef4444; }
+    </style>
+</head>
+<body>
+    <div class="cyber-grid"></div>
+
+    <!-- Navigation (include your navbar here) -->
+    <nav class="border-b border-white/5 bg-black/20 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-8">
+                    <h1 class="text-2xl font-black tracking-tighter">
+                        <span class="text-orange-500">MAGMAL</span>
+                        <span class="text-xs text-slate-500 ml-2">GLOBAL</span>
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        
+        <header class="mb-12">
+            <div class="flex flex-col md:flex-row justify-between items-end gap-6">
+                <div>
+                    <div class="inline-block mb-3 bg-orange-500/10 border border-orange-500/20 px-4 py-1 rounded-md">
+                        <span class="text-[10px] font-black tracking-[0.2em] uppercase text-orange-400">
+                            LIVE GLOBAL RANKINGS
+                        </span>
+                    </div>
+                    <h1 class="hero-title text-6xl uppercase mb-2">The Elite</h1>
+                    <p class="text-slate-400 text-sm">Top performers across all teams and individual racers</p>
+                </div>
+                
+                <div class="flex gap-3">
+                    <div class="magmal-card px-4 py-2 flex items-center gap-2">
+                        <i class="fa-solid fa-users text-blue-400"></i>
+                        <span class="text-sm font-bold" id="total-teams">0</span>
+                        <span class="text-[10px] text-slate-500">TEAMS</span>
+                    </div>
+                    <div class="magmal-card px-4 py-2 flex items-center gap-2">
+                        <i class="fa-solid fa-user text-green-400"></i>
+                        <span class="text-sm font-bold" id="total-racers">0</span>
+                        <span class="text-[10px] text-slate-500">RACERS</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Tabs: Teams vs Racers -->
+        <div class="flex justify-center mb-8">
+            <div class="flex bg-black/40 rounded-lg p-1 border border-white/5">
+                <button class="main-tab-button px-8 py-3 rounded-md text-sm font-bold uppercase transition-all text-slate-400 border border-transparent" data-main-tab="teams" id="tab-teams">
+                    <i class="fa-solid fa-users mr-2"></i>Teams
+                </button>
+                <button class="main-tab-button px-8 py-3 rounded-md text-sm font-bold uppercase transition-all text-slate-400 border border-transparent" data-main-tab="racers" id="tab-racers">
+                    <i class="fa-solid fa-user mr-2"></i>Racers
+                </button>
+            </div>
+        </div>
+
+        <!-- Teams Tab Content -->
+        <div id="main-content-teams" class="main-tab-content">
+            <!-- Teams Filter Bar -->
+            <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+                <div class="flex gap-2">
+                    <select id="team-sort" class="filter-dropdown" title="Sort teams">
+                        <option value="rank">Sort by: Rank</option>
+                        <option value="members">Sort by: Members</option>
+                        <option value="avgWpm">Sort by: Avg WPM</option>
+                        <option value="totalRaces">Sort by: Total Races</option>
+                        <option value="points">Sort by: Total Points</option>
+                    </select>
+                    
+                    <select id="team-category-filter" class="filter-dropdown" title="Filter teams by category">
+                        <option value="all"></option>
+                        <option value="season">Season</option>
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                    </select>
+                </div>
+                
+                <div class="flex gap-2">
+                    <input type="text" id="team-search" placeholder="Search teams..." class="filter-dropdown w-64">
+                    <button id="refresh-teams" class="filter-dropdown" title="Refresh teams">
+                        <i class="fa-solid fa-rotate"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Teams Podium -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8" id="teams-podium">
+                <!-- Will be populated by JS -->
+            </div>
+
+            <!-- Teams Leaderboard Table -->
+            <div class="magmal-card overflow-hidden">
+                <div class="p-6 border-b border-white/5 flex justify-between items-center">
+                    <h2 class="text-xl font-black italic uppercase tracking-wider">
+                        <i class="fa-solid fa-trophy text-yellow-400 mr-2"></i>
+                        Team Rankings
+                    </h2>
+                    <span class="text-xs text-slate-500">Last updated: <span id="teams-last-updated">just now</span></span>
+                </div>
+                
+                <div class="overflow-x-auto p-6">
+                    <table class="w-full leaderboard-table text-left">
+                        <thead>
+                            <tr class="text-slate-500 uppercase text-[10px] font-black tracking-[0.2em]">
+                                <th class="pb-4 pl-4">Rank</th>
+                                <th class="pb-4">Team</th>
+                                <th class="pb-4">Tag</th>
+                                <th class="pb-4">Members</th>
+                                <th class="pb-4">Avg WPM</th>
+                                <th class="pb-4">Peak WPM</th>
+                                <th class="pb-4">Total Races</th>
+                                <th class="pb-4">Points</th>
+                                <th class="pb-4">Enrollment</th>
+                                <th class="pb-4 text-right pr-4">Trend</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teams-tbody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="p-6 bg-white/5 border-t border-white/5 text-center">
+                    <button id="load-more-teams" class="text-sm font-black italic uppercase tracking-widest text-slate-400 hover:text-white transition">
+                        Load More Teams <i class="fa-solid fa-chevron-down ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Racers Tab Content -->
+        <div id="main-content-racers" class="main-tab-content hidden">
+            <!-- Racers Filter Bar -->
+            <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+                <div class="flex gap-2">
+                    <select id="racer-sort" class="filter-dropdown" title="Sort racers">
+                        <option value="rank">Sort by: Rank</option>
+                        <option value="wpm">Sort by: WPM</option>
+                        <option value="accuracy">Sort by: Accuracy</option>
+                        <option value="races">Sort by: Races</option>
+                        <option value="points">Sort by: Points</option>
+                        <option value="level">Sort by: Level</option>
+                    </select>
+                    
+                    <select id="racer-membership-filter" class="filter-dropdown" title="Filter racers by membership">
+                        <option value="all">All Racers</option>
+                        <option value="gold">Gold Members</option>
+                        <option value="platinum">Platinum</option>
+                        <option value="diamond">Diamond</option>
+                    </select>
+                    
+                    <select id="racer-team-filter" class="filter-dropdown" title="Filter racers by team">
+                        <option value="all">All Teams</option>
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+                
+                <div class="flex gap-2">
+                    <input type="text" id="racer-search" placeholder="Search racers..." class="filter-dropdown w-64">
+                    <button id="refresh-racers" class="filter-dropdown" title="Refresh racers">
+                        <i class="fa-solid fa-rotate"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Racers Podium -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8" id="racers-podium">
+                <!-- Will be populated by JS -->
+            </div>
+
+            <!-- Racers Leaderboard Table -->
+            <div class="magmal-card overflow-hidden">
+                <div class="p-6 border-b border-white/5 flex justify-between items-center">
+                    <h2 class="text-xl font-black italic uppercase tracking-wider">
+                        <i class="fa-solid fa-crown text-yellow-400 mr-2"></i>
+                        Individual Racer Rankings
+                    </h2>
+                    <div class="flex items-center gap-4">
+                        <span class="text-xs text-slate-500">Last updated: <span id="racers-last-updated">just now</span></span>
+                    </div>
+                </div>
+                
+                <div class="overflow-x-auto p-6">
+                    <table class="w-full leaderboard-table text-left">
+                        <thead>
+                            <tr class="text-slate-500 uppercase text-[10px] font-black tracking-[0.2em]">
+                                <th class="pb-4 pl-4">Rank</th>
+                                <th class="pb-4">Racer</th>
+                                <th class="pb-4">Team</th>
+                                <th class="pb-4">WPM</th>
+                                <th class="pb-4">Accuracy</th>
+                                <th class="pb-4">Races</th>
+                                <th class="pb-4">Points</th>
+                                <th class="pb-4">Level</th>
+                                <th class="pb-4">Membership</th>
+                                <th class="pb-4 text-right pr-4">Activity</th>
+                            </tr>
+                        </thead>
+                        <tbody id="racers-tbody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="p-6 bg-white/5 border-t border-white/5 text-center">
+                    <button id="load-more-racers" class="text-sm font-black italic uppercase tracking-widest text-slate-400 hover:text-white transition">
+                        Load More Racers <i class="fa-solid fa-chevron-down ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-24 text-center">
+            <p class="text-slate-600 text-[10px] font-black tracking-[0.4em] uppercase">
+                © 2026 MAGMAL Intelligence Systems // Global Leaderboard Module v5.0
+            </p>
+        </footer>
+    </main>
+
+    <script>
+    // Global state
+    let currentMainTab = 'teams';
+    let teamsData = [];
+    let racersData = [];
+    let teamsPage = 1;
+    let racersPage = 1;
+    const pageSize = 20;
+
+    // DOM Elements
+    const mainTabs = ['teams', 'racers'];
+    const mainTabButtons = {
+        teams: document.getElementById('tab-teams'),
+        racers: document.getElementById('tab-racers')
+    };
+    const mainContents = {
+        teams: document.getElementById('main-content-teams'),
+        racers: document.getElementById('main-content-racers')
+    };
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', function() {
+        // Load initial data
+        fetchStats();
+        fetchTeamsData();
+        fetchRacersData();
+
+        // Setup main tab switching
+        setupMainTabs();
+
+        // Setup event listeners
+        setupEventListeners();
+
+        // Animation observer
+        setupAnimations();
+
+        // Get saved tab from localStorage
+        const savedTab = localStorage.getItem('magmal_global_tab') || 'teams';
+        switchMainTab(savedTab);
+    });
+
+    // Main tab switching
+    function setupMainTabs() {
+        mainTabs.forEach(tabId => {
+            if (mainTabButtons[tabId]) {
+                mainTabButtons[tabId].addEventListener('click', function(e) {
+                    e.preventDefault();
+                    switchMainTab(tabId);
+                });
+            }
+        });
+    }
+
+    function switchMainTab(tabId) {
+        // Hide all main contents
+        mainTabs.forEach(t => {
+            if (mainContents[t]) {
+                mainContents[t].classList.add('hidden');
+            }
+        });
+
+        // Remove active class from all main tab buttons
+        mainTabs.forEach(t => {
+            if (mainTabButtons[t]) {
+                mainTabButtons[t].classList.remove('active', 'bg-orange-500/15', 'text-white', 'border-orange-500');
+                mainTabButtons[t].classList.add('text-slate-400', 'border-transparent');
+            }
+        });
+
+        // Show selected content
+        if (mainContents[tabId]) {
+            mainContents[tabId].classList.remove('hidden');
+        }
+
+        // Add active class to selected button
+        if (mainTabButtons[tabId]) {
+            mainTabButtons[tabId].classList.add('active', 'bg-orange-500/15', 'text-white', 'border-orange-500');
+            mainTabButtons[tabId].classList.remove('text-slate-400', 'border-transparent');
+        }
+
+        currentMainTab = tabId;
+        localStorage.setItem('magmal_global_tab', tabId);
+
+        // Refresh data if needed
+        if (tabId === 'teams') {
+            fetchTeamsData(true);
+        } else {
+            fetchRacersData(true);
+        }
+    }
+
+    // Fetch global stats
+    async function fetchStats() {
+        try {
+            const response = await fetch('/api/global/stats');
+            const data = await response.json();
+            
+            document.getElementById('total-teams').textContent = data.totalTeams || 0;
+            document.getElementById('total-racers').textContent = data.totalRacers || 0;
+        } catch (err) {
+            console.error('Error fetching stats:', err);
+            document.getElementById('total-teams').textContent = '0';
+            document.getElementById('total-racers').textContent = '0';
+        }
+    }
+
+    // Fetch teams data
+    async function fetchTeamsData(reset = true) {
+        if (reset) {
+            teamsPage = 1;
+            teamsData = [];
+        }
+
+        showTeamsLoading();
+
+        try {
+            const category = document.getElementById('team-category-filter')?.value || 'all';
+            const sortBy = document.getElementById('team-sort')?.value || 'points';
+            const search = document.getElementById('team-search')?.value || '';
+
+            const params = new URLSearchParams({
+                page: teamsPage,
+                limit: pageSize,
+                sort: sortBy,
+                category: category,
+                search: search
+            });
+
+            const response = await fetch(`/api/global/teams?${params}`);
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            if (data.status === 'OK') {
+                if (reset) {
+                    teamsData = data.teams || [];
+                } else {
+                    teamsData = [...teamsData, ...(data.teams || [])];
+                }
+                
+                renderTeamsTable();
+                renderTeamsPodium();
+                
+                const loadMoreBtn = document.getElementById('load-more-teams');
+                if (loadMoreBtn) {
+                    if (data.hasMore) {
+                        loadMoreBtn.style.display = 'block';
+                    } else {
+                        loadMoreBtn.style.display = 'none';
+                    }
+                }
+                
+                document.getElementById('teams-last-updated').textContent = getCurrentTime();
+            }
+        } catch (error) {
+            console.error('Error fetching teams:', error);
+            // Show empty state
+            const tbody = document.getElementById('teams-tbody');
+            if (tbody) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="10" class="py-8 text-center text-slate-500">
+                            No teams found. Make sure teams are being tracked.
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+    }
+
+    // Fetch racers data
+    async function fetchRacersData(reset = true) {
+        if (reset) {
+            racersPage = 1;
+            racersData = [];
+        }
+
+        showRacersLoading();
+
+        try {
+            const category = 'all'; // Default for now, you can add a category filter for racers if needed
+            const sortBy = document.getElementById('racer-sort')?.value || 'points';
+            const membership = document.getElementById('racer-membership-filter')?.value || 'all';
+            const team = document.getElementById('racer-team-filter')?.value || 'all';
+            const search = document.getElementById('racer-search')?.value || '';
+
+            const params = new URLSearchParams({
+                page: racersPage,
+                limit: pageSize,
+                sort: sortBy,
+                category: category,
+                membership: membership,
+                team: team,
+                search: search
+            });
+
+            const response = await fetch(`/api/global/racers?${params}`);
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            if (data.status === 'OK') {
+                if (reset) {
+                    racersData = data.racers || [];
+                } else {
+                    racersData = [...racersData, ...(data.racers || [])];
+                }
+                
+                renderRacersTable();
+                renderRacersPodium();
+                populateTeamFilter(data.uniqueTeams || []);
+                
+                const loadMoreBtn = document.getElementById('load-more-racers');
+                if (loadMoreBtn) {
+                    if (data.hasMore) {
+                        loadMoreBtn.style.display = 'block';
+                    } else {
+                        loadMoreBtn.style.display = 'none';
+                    }
+                }
+                
+                document.getElementById('racers-last-updated').textContent = getCurrentTime();
+                
+                // Initialize sparklines
+                setTimeout(initSparklines, 100);
+            }
+        } catch (error) {
+            console.error('Error fetching racers:', error);
+            const tbody = document.getElementById('racers-tbody');
+            if (tbody) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="10" class="py-8 text-center text-slate-500">
+                            No racers found. Make sure teams are being tracked.
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+    }
+
+    // Render teams podium
+    function renderTeamsPodium() {
+        const podium = document.getElementById('teams-podium');
+        if (!podium || teamsData.length < 3) {
+            podium.innerHTML = ''; // Clear podium if not enough teams
+            return;
+        }
+
+        const top3 = teamsData.slice(0, 3);
+        
+        podium.innerHTML = `
+            <!-- 2nd Place -->
+            <div class="podium-card magmal-card p-6 silver-glow order-1 md:order-1">
+                <div class="text-center">
+                    <span class="text-4xl mb-2 block">${top3[1]?.logo || '🥈'}</span>
+                    <div class="text-slate-400 text-xs mb-1">2ND PLACE</div>
+                    <div class="font-black text-xl" style="color: #${top3[1]?.tagColor || 'c0c0c0'}">${top3[1]?.tag || ''}</div>
+                    <div class="text-sm font-bold mb-3">${top3[1]?.name || ''}</div>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div><span class="stat-label">WPM</span><br><span class="font-bold">${top3[1]?.avg_wpm?.toFixed(1) || 0}</span></div>
+                        <div><span class="stat-label">MEMBERS</span><br><span class="font-bold">${top3[1]?.member_count || 0}</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 1st Place -->
+            <div class="podium-card magmal-card p-8 gold-glow order-0 md:order-2 scale-110 z-10">
+                <div class="text-center">
+                    <span class="text-5xl mb-2 block">${top3[0]?.logo || '🥇'}</span>
+                    <div class="text-yellow-400 text-xs mb-1">1ST PLACE</div>
+                    <div class="font-black text-2xl" style="color: #${top3[0]?.tagColor || 'ffd700'}">${top3[0]?.tag || ''}</div>
+                    <div class="text-base font-bold mb-3">${top3[0]?.name || ''}</div>
+                    <div class="grid grid-cols-2 gap-3 text-sm">
+                        <div><span class="stat-label">WPM</span><br><span class="font-black">${top3[0]?.avg_wpm?.toFixed(1) || 0}</span></div>
+                        <div><span class="stat-label">MEMBERS</span><br><span class="font-black">${top3[0]?.member_count || 0}</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 3rd Place -->
+            <div class="podium-card magmal-card p-6 bronze-glow order-2 md:order-3">
+                <div class="text-center">
+                    <span class="text-4xl mb-2 block">${top3[2]?.logo || '🥉'}</span>
+                    <div class="text-amber-600 text-xs mb-1">3RD PLACE</div>
+                    <div class="font-black text-xl" style="color: #${top3[2]?.tagColor || 'cd7f32'}">${top3[2]?.tag || ''}</div>
+                    <div class="text-sm font-bold mb-3">${top3[2]?.name || ''}</div>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div><span class="stat-label">WPM</span><br><span class="font-bold">${top3[2]?.avg_wpm?.toFixed(1) || 0}</span></div>
+                        <div><span class="stat-label">MEMBERS</span><br><span class="font-bold">${top3[2]?.member_count || 0}</span></div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    // Render racers podium
+    function renderRacersPodium() {
+        const podium = document.getElementById('racers-podium');
+        if (!podium || racersData.length < 3) {
+            podium.innerHTML = ''; // Clear podium if not enough racers
+            return;
+        }
+
+        const top3 = racersData.slice(0, 3);
+        
+        podium.innerHTML = `
+            <!-- 2nd Place -->
+            <div class="podium-card magmal-card p-6 silver-glow order-1 md:order-1">
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-gradient-to-br from-slate-400 to-slate-600 flex items-center justify-center">
+                        <i class="fa-solid fa-user text-2xl"></i>
+                    </div>
+                    <div class="text-slate-400 text-xs mb-1">2ND PLACE</div>
+                    <div class="font-black text-lg">${top3[1]?.displayName || ''}</div>
+                    <div class="text-xs text-slate-400 mb-2">${top3[1]?.team_tag || ''}</div>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div><span class="stat-label">WPM</span><br><span class="font-bold">${top3[1]?.wpm?.toFixed(1) || 0}</span></div>
+                        <div><span class="stat-label">RACES</span><br><span class="font-bold">${top3[1]?.races?.toLocaleString() || 0}</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 1st Place -->
+            <div class="podium-card magmal-card p-8 gold-glow order-0 md:order-2 scale-110 z-10">
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-3 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center border-2 border-yellow-300">
+                        <i class="fa-solid fa-crown text-3xl text-yellow-900"></i>
+                    </div>
+                    <div class="text-yellow-400 text-xs mb-1">1ST PLACE</div>
+                    <div class="font-black text-xl">${top3[0]?.displayName || ''}</div>
+                    <div class="text-xs text-yellow-400 mb-2">${top3[0]?.team_tag || ''}</div>
+                    <div class="grid grid-cols-2 gap-3 text-sm">
+                        <div><span class="stat-label">WPM</span><br><span class="font-black">${top3[0]?.wpm?.toFixed(1) || 0}</span></div>
+                        <div><span class="stat-label">RACES</span><br><span class="font-black">${top3[0]?.races?.toLocaleString() || 0}</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 3rd Place -->
+            <div class="podium-card magmal-card p-6 bronze-glow order-2 md:order-3">
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-gradient-to-br from-amber-600 to-amber-800 flex items-center justify-center">
+                        <i class="fa-solid fa-user text-2xl"></i>
+                    </div>
+                    <div class="text-amber-600 text-xs mb-1">3RD PLACE</div>
+                    <div class="font-black text-lg">${top3[2]?.displayName || ''}</div>
+                    <div class="text-xs text-slate-400 mb-2">${top3[2]?.team_tag || ''}</div>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div><span class="stat-label">WPM</span><br><span class="font-bold">${top3[2]?.wpm?.toFixed(1) || 0}</span></div>
+                        <div><span class="stat-label">RACES</span><br><span class="font-bold">${top3[2]?.races?.toLocaleString() || 0}</span></div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    // Render teams table
+    function renderTeamsTable() {
+        const tbody = document.getElementById('teams-tbody');
+        if (!tbody) return;
+
+        if (teamsData.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="10" class="py-8 text-center text-slate-500">
+                        No teams found
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tbody.innerHTML = '';
+        teamsData.forEach(team => {
+            const enrollmentClass = team.enrollment === 'open' ? 'enrollment-open' : 
+                                   team.enrollment === 'closed' ? 'enrollment-closed' : 'enrollment-limited';
+            
+            const trendClass = team.trendUp ? 'trend-up' : 'trend-down';
+            const trendIcon = team.trendUp ? '↑' : '↓';
+            
+            const row = document.createElement('tr');
+            row.className = 'rank-row group';
+            row.innerHTML = `
+                <td class="py-4 pl-4 font-black italic team-rank-${team.rank}">#${team.rank.toString().padStart(2, '0')}</td>
+                <td class="py-4">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl">${team.logo || '🏁'}</span>
+                        <div>
+                            <div class="font-bold">${team.name}</div>
+                        </div>
+                    </div>
+                </td>
+                <td class="py-4">
+                    <span class="font-mono font-bold" style="color: #${team.tagColor}">${team.tag}</span>
+                </td>
+                <td class="py-4 font-bold">${team.member_count}</td>
+                <td class="py-4 text-white">${team.avg_wpm?.toFixed(1) || 0}</td>
+                <td class="py-4 text-slate-400">${team.peak_wpm || 0}</td>
+                <td class="py-4 text-slate-400">${team.total_races?.toLocaleString() || 0}</td>
+                <td class="py-4 text-orange-400">${team.points?.toLocaleString() || 0}</td>
+                <td class="py-4">
+                    <span class="enrollment-badge ${enrollmentClass}">${team.enrollment || 'unknown'}</span>
+                </td>
+                <td class="py-4 text-right pr-4">
+                    <span class="${trendClass}">${trendIcon} ${team.trend || '0%'}</span>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    // Render racers table
+    function renderRacersTable() {
+        const tbody = document.getElementById('racers-tbody');
+        if (!tbody) return;
+
+        if (racersData.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="10" class="py-8 text-center text-slate-500">
+                        No racers found
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tbody.innerHTML = '';
+        racersData.forEach((racer, index) => {
+            let rankClass = 'text-slate-400';
+            if (index === 0) rankClass = 'text-yellow-400';
+            else if (index === 1) rankClass = 'text-slate-400';
+            else if (index === 2) rankClass = 'text-amber-600';
+
+            const membershipClass = racer.membership === 'diamond' ? 'text-cyan-400' :
+                                   racer.membership === 'platinum' ? 'text-purple-400' : 
+                                   racer.membership === 'gold' ? 'text-yellow-400' : 'text-slate-400';
+            
+            const row = document.createElement('tr');
+            row.className = 'rank-row group';
+            row.innerHTML = `
+                <td class="py-4 pl-4 font-black italic ${rankClass}">#${(index + 1).toString().padStart(2, '0')}</td>
+                <td class="py-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center">
+                            <i class="fa-solid fa-user text-xs"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold">${racer.displayName}</div>
+                            <div class="text-[8px] text-slate-500 uppercase">${racer.title || ''}</div>
+                        </div>
+                    </div>
+                </td>
+                <td class="py-4">
+                    <span class="text-xs font-mono" style="color: #${racer.team_color || 'ffffff'}">${racer.team_tag || ''}</span>
+                </td>
+                <td class="py-4 font-bold text-white">${racer.wpm?.toFixed(1) || 0}</td>
+                <td class="py-4 text-cyan-400">${racer.accuracy?.toFixed(1) || 97}%</td>
+                <td class="py-4 text-slate-400">${racer.races?.toLocaleString() || 0}</td>
+                <td class="py-4 text-orange-400">${racer.points?.toLocaleString() || 0}</td>
+                <td class="py-4">${racer.level || 1}</td>
+                <td class="py-4">
+                    <span class="${membershipClass} text-xs font-bold uppercase">${racer.membership || 'basic'}</span>
+                </td>
+                <td class="py-4 text-right pr-4">
+                    <span class="activity-sparkline" data-activity='${JSON.stringify(racer.activity || [3,4,5,4,6,5,4,3,5,4])}'></span>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+        
+        // Initialize sparklines after rows are added
+        setTimeout(initSparklines, 100);
+    }
+
+    // Populate team filter dropdown
+    function populateTeamFilter(teams) {
+        const select = document.getElementById('racer-team-filter');
+        if (!select) return;
+
+        select.innerHTML = '<option value="all">All Teams</option>';
+        teams.forEach(team => {
+            if (team && team !== 'All Teams') {
+                const option = document.createElement('option');
+                option.value = team;
+                option.textContent = team;
+                select.appendChild(option);
+            }
+        });
+    }
+
+    // Initialize sparklines
+    function initSparklines() {
+        if (typeof $ === 'undefined') return;
+        
+        $('.activity-sparkline').each(function() {
+            try {
+                const activity = $(this).data('activity');
+                if (activity && Array.isArray(activity)) {
+                    $(this).sparkline(activity, {
+                        type: 'bar',
+                        barColor: '#22c55e',
+                        barWidth: 4,
+                        height: '20px',
+                        tooltipFormat: '{{value}} races'
+                    });
+                }
+            } catch (e) {
+                console.error('Sparkline error:', e);
+            }
+        });
+    }
+
+    // Show loading state for teams
+    function showTeamsLoading() {
+        const tbody = document.getElementById('teams-tbody');
+        if (tbody) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="10" class="py-8 text-center text-slate-400">
+                        <span class="inline-block animate-spin mr-2">
+                            <i class="fa-solid fa-spinner text-orange-400 text-xl"></i>
+                        </span>
+                        Loading teams...
+                    </td>
+                </tr>
+            `;
+        }
+    }
+
+    // Show loading state for racers
+    function showRacersLoading() {
+        const tbody = document.getElementById('racers-tbody');
+        if (tbody) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="10" class="py-8 text-center text-slate-400">
+                        <span class="inline-block animate-spin mr-2">
+                            <i class="fa-solid fa-spinner text-orange-400 text-xl"></i>
+                        </span>
+                        Loading racers...
+                    </td>
+                </tr>
+            `;
+        }
+    }
+
+    // Get current time string
+    function getCurrentTime() {
+        const now = new Date();
+        return now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+
+    // Setup event listeners
+    function setupEventListeners() {
+        // Teams filters
+        document.getElementById('team-sort')?.addEventListener('change', () => fetchTeamsData(true));
+        document.getElementById('team-category-filter')?.addEventListener('change', () => fetchTeamsData(true));
+        document.getElementById('team-search')?.addEventListener('input', debounce(() => fetchTeamsData(true), 500));
+        document.getElementById('refresh-teams')?.addEventListener('click', () => fetchTeamsData(true));
+        
+        // Racers filters
+        document.getElementById('racer-sort')?.addEventListener('change', () => fetchRacersData(true));
+        document.getElementById('racer-membership-filter')?.addEventListener('change', () => fetchRacersData(true));
+        document.getElementById('racer-team-filter')?.addEventListener('change', () => fetchRacersData(true));
+        document.getElementById('racer-search')?.addEventListener('input', debounce(() => fetchRacersData(true), 500));
+        document.getElementById('refresh-racers')?.addEventListener('click', () => fetchRacersData(true));
+        
+        // Load more buttons
+        document.getElementById('load-more-teams')?.addEventListener('click', () => {
+            teamsPage++;
+            fetchTeamsData(false);
+        });
+        
+        document.getElementById('load-more-racers')?.addEventListener('click', () => {
+            racersPage++;
+            fetchRacersData(false);
+        });
+    }
+
+    // Debounce function
+    function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+
+    // Setup animations
+    function setupAnimations() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.rank-row, .podium-card').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(15px)';
+            el.style.transition = `all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) ${index * 0.03}s`;
+            observer.observe(el);
+        });
+    }
+
+    // Auto-refresh data every 5 minutes
+    setInterval(() => {
+        if (currentMainTab === 'teams') {
+            fetchTeamsData(true);
+        } else {
+            fetchRacersData(true);
+        }
+    }, 300000); // 5 minutes
+</script>
+</body>
+</html>

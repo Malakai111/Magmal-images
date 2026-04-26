@@ -1,0 +1,1292 @@
+=== NitroType Bots Log ===
+Log started at: 2026-04-21 19:28:23
+==================================================
+[2026-04-21 19:28:23] User selected: 3 Bots (All DQ)
+[2026-04-21 19:28:25] [DEBUG] Login response headers: qualifying=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT; Max-Age=0; path=/; domain=.nitrotype.com,
+[2026-04-21 19:28:25] Successfully logged in: frrace0 (ID: 59199150)
+[2026-04-21 19:28:25] [DEBUG] Cookies extracted: __cf_bm=KUu0hvl.z_flDoRpG8YghXZXGSDDq.rziAvTb57dWlY-1776817702.822897-1.0.1.1-LjULPQDYzPBT1p9Ejjf2w8
+[2026-04-21 19:28:27] [DEBUG] Login response headers: qualifying=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT; Max-Age=0; path=/; domain=.nitrotype.com,
+[2026-04-21 19:28:27] Successfully logged in: frrace1 (ID: 59199151)
+[2026-04-21 19:28:27] [DEBUG] Cookies extracted: __cf_bm=fF2XKwECMtmg7YEomk87MKvch2UsZm.S2ithotEGrQk-1776817705.2739644-1.0.1.1-zPqP4zKDaRSYZuPaGRQ.E
+[2026-04-21 19:28:31] [DEBUG] Login response headers: qualifying=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT; Max-Age=0; path=/; domain=.nitrotype.com,
+[2026-04-21 19:28:31] Successfully logged in: frrace2 (ID: 59199152)
+[2026-04-21 19:28:31] [DEBUG] Cookies extracted: __cf_bm=0JG2LAKyVm7fG4njSuAEv7f.4YWVfnb2YmBENpcKQjo-1776817708.3657935-1.0.1.1-NI.SnKz2AvK6GuqgbMrLR
+[2026-04-21 19:28:32] ⚠️  Pyppeteer not available for race start
+[2026-04-21 19:28:35] [Bot 1] [DEBUG] WS Token present: True
+[2026-04-21 19:28:35] [Bot 1] [DEBUG] Cookies present: True
+[2026-04-21 19:28:36] [Bot 1] ✅ frrace0 connected
+[2026-04-21 19:28:36] [Bot 1] 🔐 Sent authentication payload
+[2026-04-21 19:28:37] [Bot 1] 📢 Sent checkin notification
+[2026-04-21 19:28:38] [Bot 2] [DEBUG] WS Token present: True
+[2026-04-21 19:28:38] [Bot 2] [DEBUG] Cookies present: True
+[2026-04-21 19:28:38] [Bot 2] ✅ frrace1 connected
+[2026-04-21 19:28:38] [Bot 1] 📤 Join payload sent for tranq_
+[2026-04-21 19:28:38] [Bot 1] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjI4NjAxLCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 19:28:38] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 19:28:38] [Bot 1] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 4588, "id": "1776817708370-1-421151", "status": "open", "scores": [120, 140], "createdStamp": 1776817708370, "startStamp": 0, "serverStamp": 
+[2026-04-21 19:28:38] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4588, "id": "1776817708370-1-421151", "status": "open", "scores": [120, 140], "createdStamp": 1776817708370, "startStamp": 0, "serverStam
+[2026-04-21 19:28:38] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776817717594, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 19:28:38] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776817717594, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 19:28:39] [Bot 2] 🔐 Sent authentication payload
+[2026-04-21 19:28:39] [Bot 2] 📢 Sent checkin notification
+[2026-04-21 19:28:40] [Bot 2] 📤 Join payload sent for tranq_
+[2026-04-21 19:28:40] [Bot 2] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjI4NjI0LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 19:28:40] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 19:28:40] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776817719576, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 19:28:40] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776817719576, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 19:28:40] [Bot 2] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 4588, "id": "1776817708370-1-421151", "status": "open", "scores": [120, 140], "createdStamp": 1776817708370, "startStamp": 0, "serverStamp": 
+[2026-04-21 19:28:40] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4588, "id": "1776817708370-1-421151", "status": "open", "scores": [120, 140], "createdStamp": 1776817708370, "startStamp": 0, "serverStam
+[2026-04-21 19:28:40] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776817719576, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 19:28:40] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776817719576, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 19:28:42] [Bot 3] [DEBUG] WS Token present: True
+[2026-04-21 19:28:42] [Bot 3] [DEBUG] Cookies present: True
+[2026-04-21 19:28:43] [Bot 3] ✅ frrace2 connected
+[2026-04-21 19:28:43] [Bot 3] 🔐 Sent authentication payload
+[2026-04-21 19:28:43] [Bot 3] 📢 Sent checkin notification
+[2026-04-21 19:28:45] [Bot 3] 📤 Join payload sent for tranq_
+[2026-04-21 19:28:45] [Bot 3] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjI4NjYyLCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 19:28:45] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 19:28:45] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776817723827, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 19:28:45] [Bot 3] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 4588, "id": "1776817708370-1-421151", "status": "open", "scores": [120, 140], "createdStamp": 1776817708370, "startStamp": 0, "serverStamp": 
+[2026-04-21 19:28:45] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776817723827, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 19:28:45] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776817723827, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 19:28:45] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4588, "id": "1776817708370-1-421151", "status": "open", "scores": [120, 140], "createdStamp": 1776817708370, "startStamp": 0, "serverStam
+[2026-04-21 19:28:45] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776817723827, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 19:28:45] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776817723827, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 19:28:45] [Bot 1] 📨 Full response: {"stream": "race", "msg": "left", "payload": {"userID": 24422673}}
+[2026-04-21 19:28:45] [Bot 2] 📨 Full response: {"stream": "race", "msg": "left", "payload": {"userID": 24422673}}
+[2026-04-21 19:28:45] [Bot 3] 📨 Full response: {"stream": "race", "msg": "left", "payload": {"userID": 24422673}}
+[2026-04-21 19:28:45] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='left' payload={"userID": 24422673}
+[2026-04-21 19:28:45] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='left' payload={"userID": 24422673}
+[2026-04-21 19:28:45] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='left' payload={"userID": 24422673}
+[2026-04-21 19:28:46] [Bot 1] 📨 Full response: {"stream": "race", "msg": "leader left", "payload": {}}
+[2026-04-21 19:28:46] [Bot 2] 📨 Full response: {"stream": "race", "msg": "leader left", "payload": {}}
+[2026-04-21 19:28:46] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader left' payload={}
+[2026-04-21 19:28:46] [Bot 3] 📨 Full response: {"stream": "race", "msg": "leader left", "payload": {}}
+
+[2026-04-21 19:28:46] [Bot 1] 📨 Full response: {"stream": "race", "msg": "left", "payload": {"userID": 59199150}}
+[2026-04-21 19:28:46] [Bot 2] 📨 Full response: {"stream": "race", "msg": "left", "payload": {"userID": 59199150}}
+[2026-04-21 19:28:46] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader left' payload={}
+[2026-04-21 19:28:46] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='left' payload={"userID": 59199150}
+[2026-04-21 19:28:46] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='left' payload={"userID": 59199150}
+[2026-04-21 19:28:46] [Bot 3] 📨 Full response: {"stream": "race", "msg": "left", "payload": {"userID": 59199150}}
+[2026-04-21 19:28:46] [Bot 2] 📨 Full response: {"stream": "race", "msg": "left", "payload": {"userID": 59199151}}
+[2026-04-21 19:28:46] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='left' payload={"userID": 59199150}
+[2026-04-21 19:28:46] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='left' payload={"userID": 59199151}
+[2026-04-21 19:28:46] [Bot 3] 📨 Full response: {"stream": "race", "msg": "left", "payload": {"userID": 59199151}}
+[2026-04-21 19:28:46] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='left' payload={"userID": 59199151}
+[2026-04-21 19:28:46] [Bot 3] 📨 Full response: {"stream": "race", "msg": "left", "payload": {"userID": 59199152}}
+[2026-04-21 19:28:46] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='left' payload={"userID": 59199152}
+[2026-04-21 19:28:47] [Bot 2] 🔄 frrace1 reconnecting after timeout
+[2026-04-21 19:28:47] [Bot 3] 🔄 frrace2 reconnecting after timeout
+[2026-04-21 19:28:47] [Bot 1] 🔄 frrace0 reconnecting after timeout
+[2026-04-21 20:55:56] User selected: 3 Bots (All DQ)
+[2026-04-21 20:55:58] [DEBUG] Login response headers: qualifying=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT; Max-Age=0; path=/; domain=.nitrotype.com,
+[2026-04-21 20:55:58] Successfully logged in: frrace0 (ID: 59199150)
+[2026-04-21 20:55:58] [DEBUG] Cookies extracted: __cf_bm=Jm9qWQRnRtW2AXc.9ntxx7pFi1R1HxVW7cHcW9iVGNk-1776822956.2657256-1.0.1.1-RWKtwrC3yq9qtUomWbr2D
+[2026-04-21 20:56:04] [DEBUG] Login response headers: qualifying=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT; Max-Age=0; path=/; domain=.nitrotype.com,
+[2026-04-21 20:56:04] Successfully logged in: frrace1 (ID: 59199151)
+[2026-04-21 20:56:04] [DEBUG] Cookies extracted: __cf_bm=0GW4liiJ79hJ4zlK9uAMw3K8wMkVl0YcYsmnLrZPtdc-1776822959.2959647-1.0.1.1-zZZganDZyFmpVIe31rwS4
+[2026-04-21 20:56:08] [DEBUG] Login response headers: qualifying=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT; Max-Age=0; path=/; domain=.nitrotype.com,
+[2026-04-21 20:56:08] Successfully logged in: frrace2 (ID: 59199152)
+[2026-04-21 20:56:08] [DEBUG] Cookies extracted: __cf_bm=O2rSZdXTarj4dVcPEqmCF1KAZf7Qdn_i3TThzvSSMMg-1776822965.0301125-1.0.1.1-wl4_2kdMWy00_5qVJOEoV
+[2026-04-21 20:56:08] ⚠️  Pyppeteer not available for race start
+[2026-04-21 20:56:15] [Bot 2] [DEBUG] WS Token present: True
+[2026-04-21 20:56:15] [Bot 2] [DEBUG] Cookies present: True
+[2026-04-21 20:56:15] [Bot 2] ✅ frrace1 connected
+[2026-04-21 20:56:16] [Bot 1] [DEBUG] WS Token present: True
+[2026-04-21 20:56:16] [Bot 1] [DEBUG] Cookies present: True
+[2026-04-21 20:56:16] [Bot 2] 🔐 Sent authentication payload
+[2026-04-21 20:56:16] [Bot 2] 📢 Sent checkin notification
+[2026-04-21 20:56:16] [Bot 1] ✅ frrace0 connected
+[2026-04-21 20:56:17] [Bot 3] [DEBUG] WS Token present: True
+[2026-04-21 20:56:17] [Bot 3] [DEBUG] Cookies present: True
+[2026-04-21 20:56:17] [Bot 1] 🔐 Sent authentication payload
+[2026-04-21 20:56:17] [Bot 1] 📢 Sent checkin notification
+[2026-04-21 20:56:17] [Bot 3] ✅ frrace2 connected
+[2026-04-21 20:56:18] [Bot 3] 🔐 Sent authentication payload
+[2026-04-21 20:56:18] [Bot 2] 📤 Join payload sent for tranq_
+[2026-04-21 20:56:18] [Bot 2] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY4NzQyLCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:56:18] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:56:18] [Bot 2] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 6091, "id": "1776822968474-1-444215", "status": "open", "scores": [110, 120], "createdStamp": 1776822968474, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:56:18] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 6091, "id": "1776822968474-1-444215", "status": "open", "scores": [110, 120], "createdStamp": 1776822968474, "startStamp": 0, "serverStam
+[2026-04-21 20:56:18] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776822977081, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:56:18] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776822977081, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:56:18] [Bot 3] 📢 Sent checkin notification
+[2026-04-21 20:56:19] [Bot 1] 📤 Join payload sent for tranq_
+[2026-04-21 20:56:19] [Bot 1] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY4NzA1LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:56:19] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:56:20] [Bot 1] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 6091, "id": "1776822968474-1-444215", "status": "open", "scores": [110, 120], "createdStamp": 1776822968474, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:56:20] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776822978747, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:56:20] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 6091, "id": "1776822968474-1-444215", "status": "open", "scores": [110, 120], "createdStamp": 1776822968474, "startStamp": 0, "serverStam
+[2026-04-21 20:56:20] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776822978747, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:56:20] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776822978747, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:56:20] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776822978747, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:56:20] [Bot 3] 📤 Join payload sent for tranq_
+[2026-04-21 20:56:20] [Bot 3] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY4NzYxLCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:56:20] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:56:20] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776822979513, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:56:20] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776822979513, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:56:20] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776822979513, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:56:20] [Bot 3] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 6091, "id": "1776822968474-1-444215", "status": "open", "scores": [110, 120], "createdStamp": 1776822968474, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:56:20] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 6091, "id": "1776822968474-1-444215", "status": "open", "scores": [110, 120], "createdStamp": 1776822968474, "startStamp": 0, "serverStam
+[2026-04-21 20:56:20] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776822979513, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:56:20] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776822979513, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:56:23] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot61737635", "robot": true, "guest": false, "joinStamp": 1776822981689, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 20:56:23] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot61737635", "robot": true, "guest": false, "joinStamp": 1776822981689, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 20:56:23] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot61737635", "robot": true, "guest": false, "joinStamp": 1776822981689, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 20:56:23] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot61737635", "robot": true, "guest": false, "joinStamp": 1776822981689, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 20:56:23] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot61737635", "robot": true, "guest": false, "joinStamp": 1776822981689, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 20:56:23] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot61737635", "robot": true, "guest": false, "joinStamp": 1776822981689, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 20:56:25] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 253, "nitros": 0, "l": "What animal would you consider the cutest? It's a matter of personal opinion, but many wo
+[2026-04-21 20:56:25] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 253, "nitros": 0, "l": "What animal would you consider the cutest? It's a matter of personal opinion, but many wo
+[2026-04-21 20:56:25] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 253, "nitros": 0, "l": "What animal would you consider the cutest? It's a matter of personal opinion, but many wo
+[2026-04-21 20:56:30] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776822988697, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 20:56:30] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776822988697, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 20:56:30] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776822988697, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 20:56:30] [Bot 2] 🏁 Race started!
+[2026-04-21 20:56:30] [Bot 1] 🏁 Race started!
+[2026-04-21 20:56:30] [Bot 3] 🏁 Race started!
+[2026-04-21 20:56:32] [Bot 2] ⚠️  frrace1 DQing after delay
+[2026-04-21 20:56:33] [Bot 1] ⚠️  frrace0 DQing after delay
+[2026-04-21 20:56:33] [Bot 3] ⚠️  frrace2 DQing after delay
+[2026-04-21 20:56:37] [Bot 2] [DEBUG] WS Token present: True
+[2026-04-21 20:56:37] [Bot 2] [DEBUG] Cookies present: True
+[2026-04-21 20:56:37] [Bot 2] ✅ frrace1 connected
+[2026-04-21 20:56:37] [Bot 1] [DEBUG] WS Token present: True
+[2026-04-21 20:56:37] [Bot 1] [DEBUG] Cookies present: True
+[2026-04-21 20:56:38] [Bot 2] 🔐 Sent authentication payload
+[2026-04-21 20:56:38] [Bot 1] ✅ frrace0 connected
+[2026-04-21 20:56:38] [Bot 2] 📢 Sent checkin notification
+[2026-04-21 20:56:38] [Bot 3] [DEBUG] WS Token present: True
+[2026-04-21 20:56:38] [Bot 3] [DEBUG] Cookies present: True
+[2026-04-21 20:56:38] [Bot 1] 🔐 Sent authentication payload
+[2026-04-21 20:56:38] [Bot 3] ✅ frrace2 connected
+[2026-04-21 20:56:38] [Bot 1] 📢 Sent checkin notification
+[2026-04-21 20:56:39] [Bot 3] 🔐 Sent authentication payload
+[2026-04-21 20:56:39] [Bot 3] 📢 Sent checkin notification
+[2026-04-21 20:56:40] [Bot 2] 📤 Join payload sent for tranq_
+[2026-04-21 20:56:40] [Bot 2] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY4NzQyLCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:56:40] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:56:40] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:56:40] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:56:40] [Bot 1] 📤 Join payload sent for tranq_
+[2026-04-21 20:56:40] [Bot 1] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY4NzA1LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:56:40] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:56:40] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199151, "username": "frrace1", "displayName": "fefifofum", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null,
+[2026-04-21 20:56:40] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 20:56:40] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199150, "username": "frrace0", "displayName": "LbkTJrapzB", "title": "Raw Racing Recruit", "avgSpeed": 6, "tag": null, "tagColor": null
+[2026-04-21 20:56:40] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:56:40] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 20:56:40] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:56:40] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 20:56:40] [Bot 1] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:56:41] [Bot 3] 📤 Join payload sent for tranq_
+[2026-04-21 20:56:41] [Bot 3] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY4NzYxLCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:56:41] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:56:41] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199152, "username": "frrace2", "displayName": "frrace2", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null, "
+[2026-04-21 20:56:41] [Bot 2] ⏳ Waiting for leader to start race... (1s)
+[2026-04-21 20:56:41] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 20:56:41] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:56:41] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 2, "leaderIsRacing": false}}
+[2026-04-21 20:56:41] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 20:56:41] [Bot 1] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:56:41] [Bot 3] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:56:55] [Bot 1] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 1}}
+[2026-04-21 20:56:55] [Bot 3] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 2}}
+[2026-04-21 20:56:55] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 1}
+[2026-04-21 20:56:55] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 2}
+[2026-04-21 20:56:55] [Bot 2] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 0}}
+[2026-04-21 20:56:56] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 0}
+[2026-04-21 20:56:59] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:56:59] [Bot 1] ⏳ Waiting for leader to start race... (18s)
+[2026-04-21 20:56:59] [Bot 1] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 5750, "id": "1776823018188-1-444403", "status": "open", "scores": [110, 120], "createdStamp": 1776823018188, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:56:59] [Bot 2] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 5750, "id": "1776823018188-1-444403", "status": "open", "scores": [110, 120], "createdStamp": 1776823018188, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:56:59] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 5750, "id": "1776823018188-1-444403", "status": "open", "scores": [110, 120], "createdStamp": 1776823018188, "startStamp": 0, "serverStam
+[2026-04-21 20:56:59] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 5750, "id": "1776823018188-1-444403", "status": "open", "scores": [110, 120], "createdStamp": 1776823018188, "startStamp": 0, "serverStam
+[2026-04-21 20:56:59] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776822999652, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:56:59] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776822998828, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:56:59] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776822999652, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:56:59] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 20:56:59] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776822998828, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:56:59] [Bot 3] ⏳ Waiting for leader to start race... (18s)
+[2026-04-21 20:56:59] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": true, "profile": {"userID": 59199150, "inClass": 0, "avgSpeed": 6, "username": "frrace0", "displayName": "LbkT
+[2026-04-21 20:56:59] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823000237, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:56:59] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776822999652, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:56:59] [Bot 3] ⏳ Waiting for leader to start race... (18s)
+[2026-04-21 20:56:59] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823000237, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:56:59] [Bot 3] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 5750, "id": "1776823018188-1-444403", "status": "open", "scores": [110, 120], "createdStamp": 1776823018188, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:56:59] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776822999652, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:56:59] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 5750, "id": "1776823018188-1-444403", "status": "open", "scores": [110, 120], "createdStamp": 1776823018188, "startStamp": 0, "serverStam
+[2026-04-21 20:56:59] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823000237, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:56:59] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823000237, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:56:59] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823000237, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:56:59] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823000237, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:57:01] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot61739308", "robot": true, "guest": false, "joinStamp": 1776823020690, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 20:57:01] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot61739308", "robot": true, "guest": false, "joinStamp": 1776823020690, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 20:57:01] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot61739308", "robot": true, "guest": false, "joinStamp": 1776823020690, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 20:57:01] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot61739308", "robot": true, "guest": false, "joinStamp": 1776823020690, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 20:57:01] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot61739308", "robot": true, "guest": false, "joinStamp": 1776823020690, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 20:57:01] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot61739308", "robot": true, "guest": false, "joinStamp": 1776823020690, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 20:57:05] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 252, "nitros": 0, "l": "Either way, you need to know what your options are. There are many types of bike tours fo
+[2026-04-21 20:57:05] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 252, "nitros": 0, "l": "Either way, you need to know what your options are. There are many types of bike tours fo
+[2026-04-21 20:57:05] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 252, "nitros": 0, "l": "Either way, you need to know what your options are. There are many types of bike tours fo
+[2026-04-21 20:57:08] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823027722, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 20:57:08] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823027722, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 20:57:08] [Bot 1] 🏁 Race started!
+[2026-04-21 20:57:08] [Bot 3] 🏁 Race started!
+[2026-04-21 20:57:09] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823027722, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 20:57:09] [Bot 2] 🏁 Race started!
+[2026-04-21 20:57:12] [Bot 1] ⚠️  frrace0 DQing after delay
+[2026-04-21 20:57:12] [Bot 2] ⚠️  frrace1 DQing after delay
+[2026-04-21 20:57:12] [Bot 3] ⚠️  frrace2 DQing after delay
+[2026-04-21 20:57:16] [Bot 2] [DEBUG] WS Token present: True
+[2026-04-21 20:57:16] [Bot 2] [DEBUG] Cookies present: True
+[2026-04-21 20:57:16] [Bot 1] [DEBUG] WS Token present: True
+[2026-04-21 20:57:16] [Bot 1] [DEBUG] Cookies present: True
+[2026-04-21 20:57:17] [Bot 2] ✅ frrace1 connected
+[2026-04-21 20:57:17] [Bot 1] ✅ frrace0 connected
+[2026-04-21 20:57:17] [Bot 3] [DEBUG] WS Token present: True
+[2026-04-21 20:57:17] [Bot 3] [DEBUG] Cookies present: True
+[2026-04-21 20:57:17] [Bot 2] 🔐 Sent authentication payload
+[2026-04-21 20:57:17] [Bot 3] ✅ frrace2 connected
+[2026-04-21 20:57:17] [Bot 1] 🔐 Sent authentication payload
+[2026-04-21 20:57:17] [Bot 2] 📢 Sent checkin notification
+[2026-04-21 20:57:17] [Bot 1] 📢 Sent checkin notification
+[2026-04-21 20:57:18] [Bot 3] 🔐 Sent authentication payload
+[2026-04-21 20:57:18] [Bot 3] 📢 Sent checkin notification
+[2026-04-21 20:57:20] [Bot 2] 📤 Join payload sent for tranq_
+[2026-04-21 20:57:20] [Bot 2] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY4NzQyLCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:57:20] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:57:20] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:57:20] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:57:20] [Bot 1] 📤 Join payload sent for tranq_
+[2026-04-21 20:57:20] [Bot 1] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY4NzA1LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:57:20] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:57:20] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199151, "username": "frrace1", "displayName": "fefifofum", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null,
+[2026-04-21 20:57:20] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 20:57:20] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199150, "username": "frrace0", "displayName": "LbkTJrapzB", "title": "Raw Racing Recruit", "avgSpeed": 6, "tag": null, "tagColor": null
+[2026-04-21 20:57:20] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:57:20] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 20:57:20] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:57:20] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 20:57:20] [Bot 1] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:57:21] [Bot 3] 📤 Join payload sent for tranq_
+[2026-04-21 20:57:21] [Bot 3] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY4NzYxLCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:57:21] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:57:21] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 2, "leaderIsRacing": false}}
+[2026-04-21 20:57:21] [Bot 3] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:57:21] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:57:21] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199152, "username": "frrace2", "displayName": "frrace2", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null, "
+[2026-04-21 20:57:21] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:57:21] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 20:57:21] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 20:57:21] [Bot 1] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:57:31] [Bot 3] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 2}}
+[2026-04-21 20:57:31] [Bot 1] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 1}}
+[2026-04-21 20:57:31] [Bot 2] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 0}}
+[2026-04-21 20:57:31] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 2}
+[2026-04-21 20:57:31] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 1}
+[2026-04-21 20:57:31] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 0}
+[2026-04-21 20:57:36] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:57:36] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 20:57:36] [Bot 2] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 5890, "id": "1776823055469-1-444555", "status": "open", "scores": [110, 120], "createdStamp": 1776823055469, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:57:36] [Bot 1] ⏳ Waiting for leader to start race... (15s)
+[2026-04-21 20:57:36] [Bot 3] ⏳ Waiting for leader to start race... (15s)
+[2026-04-21 20:57:36] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 5890, "id": "1776823055469-1-444555", "status": "open", "scores": [110, 120], "createdStamp": 1776823055469, "startStamp": 0, "serverStam
+[2026-04-21 20:57:36] [Bot 1] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 5890, "id": "1776823055469-1-444555", "status": "open", "scores": [110, 120], "createdStamp": 1776823055469, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:57:36] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": true, "profile": {"userID": 59199150, "inClass": 0, "avgSpeed": 6, "username": "frrace0", "displayName": "LbkT
+[2026-04-21 20:57:36] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823039218, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:57:36] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 5890, "id": "1776823055469-1-444555", "status": "open", "scores": [110, 120], "createdStamp": 1776823055469, "startStamp": 0, "serverStam
+[2026-04-21 20:57:36] [Bot 3] ⏳ Waiting for leader to start race... (15s)
+[2026-04-21 20:57:36] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823039218, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:57:36] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823039602, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:57:36] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823039602, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:57:36] [Bot 3] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 5890, "id": "1776823055469-1-444555", "status": "open", "scores": [110, 120], "createdStamp": 1776823055469, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:57:36] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823039602, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:57:36] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 5890, "id": "1776823055469-1-444555", "status": "open", "scores": [110, 120], "createdStamp": 1776823055469, "startStamp": 0, "serverStam
+[2026-04-21 20:57:36] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823039602, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:57:36] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823039862, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:57:36] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823039862, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:57:36] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823039862, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:57:36] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823039862, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:57:36] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823039862, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:57:36] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823039862, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:57:37] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot61737505", "robot": true, "guest": false, "joinStamp": 1776823056691, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 20:57:37] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot61737505", "robot": true, "guest": false, "joinStamp": 1776823056691, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 20:57:37] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot61737505", "robot": true, "guest": false, "joinStamp": 1776823056691, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 20:57:37] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot61737505", "robot": true, "guest": false, "joinStamp": 1776823056691, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 20:57:37] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot61737505", "robot": true, "guest": false, "joinStamp": 1776823056691, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 20:57:37] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot61737505", "robot": true, "guest": false, "joinStamp": 1776823056691, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 20:57:41] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 253, "nitros": 0, "l": "At the very top, there are hundreds of workers busy doing their jobs. No matter what the 
+[2026-04-21 20:57:41] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 253, "nitros": 0, "l": "At the very top, there are hundreds of workers busy doing their jobs. No matter what the 
+[2026-04-21 20:57:41] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 253, "nitros": 0, "l": "At the very top, there are hundreds of workers busy doing their jobs. No matter what the 
+[2026-04-21 20:57:44] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823063701, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 20:57:44] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823063701, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 20:57:44] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823063701, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 20:57:44] [Bot 1] 🏁 Race started!
+[2026-04-21 20:57:44] [Bot 2] 🏁 Race started!
+[2026-04-21 20:57:44] [Bot 3] 🏁 Race started!
+[2026-04-21 20:57:47] [Bot 3] ⚠️  frrace2 DQing after delay
+[2026-04-21 20:57:47] [Bot 2] ⚠️  frrace1 DQing after delay
+[2026-04-21 20:57:48] [Bot 1] ⚠️  frrace0 DQing after delay
+[2026-04-21 20:57:51] [Bot 2] [DEBUG] WS Token present: True
+[2026-04-21 20:57:51] [Bot 2] [DEBUG] Cookies present: True
+[2026-04-21 20:57:51] [Bot 2] ✅ frrace1 connected
+[2026-04-21 20:57:52] [Bot 3] [DEBUG] WS Token present: True
+[2026-04-21 20:57:52] [Bot 3] [DEBUG] Cookies present: True
+[2026-04-21 20:57:52] [Bot 2] 🔐 Sent authentication payload
+[2026-04-21 20:57:52] [Bot 3] ✅ frrace2 connected
+[2026-04-21 20:57:52] [Bot 2] 📢 Sent checkin notification
+[2026-04-21 20:57:53] [Bot 3] 🔐 Sent authentication payload
+[2026-04-21 20:57:53] [Bot 3] 📢 Sent checkin notification
+[2026-04-21 20:57:53] [Bot 1] [DEBUG] WS Token present: True
+[2026-04-21 20:57:53] [Bot 1] [DEBUG] Cookies present: True
+[2026-04-21 20:57:53] [Bot 1] ✅ frrace0 connected
+[2026-04-21 20:57:54] [Bot 2] 📤 Join payload sent for tranq_
+[2026-04-21 20:57:54] [Bot 2] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY4NzQyLCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:57:54] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:57:54] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:57:54] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:57:54] [Bot 1] 🔐 Sent authentication payload
+[2026-04-21 20:57:54] [Bot 1] 📢 Sent checkin notification
+[2026-04-21 20:57:54] [Bot 3] 📤 Join payload sent for tranq_
+[2026-04-21 20:57:54] [Bot 3] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY4NzYxLCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:57:54] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:57:55] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 20:57:55] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:57:55] [Bot 3] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:57:55] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:57:56] [Bot 1] 📤 Join payload sent for tranq_
+[2026-04-21 20:57:56] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199151, "username": "frrace1", "displayName": "fefifofum", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null,
+[2026-04-21 20:57:56] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 20:57:56] [Bot 1] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY4NzA1LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:57:56] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:57:56] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199152, "username": "frrace2", "displayName": "frrace2", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null, "
+[2026-04-21 20:57:56] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 20:57:56] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:57:56] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 20:57:56] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199150, "username": "frrace0", "displayName": "LbkTJrapzB", "title": "Raw Racing Recruit", "avgSpeed": 6, "tag": null, "tagColor": null
+[2026-04-21 20:57:56] [Bot 3] ⏳ Waiting for leader to start race... (1s)
+[2026-04-21 20:57:56] [Bot 2] ⏳ Waiting for leader to start race... (1s)
+[2026-04-21 20:57:56] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 20:57:56] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 2, "leaderIsRacing": false}}
+[2026-04-21 20:57:56] [Bot 1] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:58:07] [Bot 3] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 1}}
+[2026-04-21 20:58:07] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 1}
+[2026-04-21 20:58:07] [Bot 2] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 0}}
+[2026-04-21 20:58:07] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 0}
+[2026-04-21 20:58:07] [Bot 1] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 2}}
+[2026-04-21 20:58:07] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 2}
+[2026-04-21 20:58:09] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:58:09] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 20:58:09] [Bot 3] ⏳ Waiting for leader to start race... (14s)
+[2026-04-21 20:58:09] [Bot 1] ⏳ Waiting for leader to start race... (13s)
+[2026-04-21 20:58:09] [Bot 3] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 5559, "id": "1776823087974-1-444681", "status": "open", "scores": [110, 120], "createdStamp": 1776823087974, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:58:09] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:58:09] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 5559, "id": "1776823087974-1-444681", "status": "open", "scores": [110, 120], "createdStamp": 1776823087974, "startStamp": 0, "serverStam
+[2026-04-21 20:58:09] [Bot 1] ⏳ Waiting for leader to start race... (13s)
+[2026-04-21 20:58:09] [Bot 2] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 5559, "id": "1776823087974-1-444681", "status": "open", "scores": [110, 120], "createdStamp": 1776823087974, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:58:09] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823073781, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:58:09] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 5559, "id": "1776823087974-1-444681", "status": "open", "scores": [110, 120], "createdStamp": 1776823087974, "startStamp": 0, "serverStam
+[2026-04-21 20:58:09] [Bot 1] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 5559, "id": "1776823087974-1-444681", "status": "open", "scores": [110, 120], "createdStamp": 1776823087974, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:58:09] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823073781, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:58:09] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823073053, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:58:09] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 5559, "id": "1776823087974-1-444681", "status": "open", "scores": [110, 120], "createdStamp": 1776823087974, "startStamp": 0, "serverStam
+[2026-04-21 20:58:09] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823074866, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:58:09] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823073053, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:58:09] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823074866, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:58:09] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823074866, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:58:09] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823073781, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:58:09] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823074866, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:58:09] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823073781, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:58:09] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823074866, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:58:09] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823074866, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:58:10] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 89498065, "robot": false, "guest": false, "joinStamp": 1776823089331, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:58:10] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 89498065, "robot": false, "guest": false, "joinStamp": 1776823089331, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:58:10] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 89498065, "robot": false, "guest": false, "joinStamp": 1776823089331, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:58:10] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 89498065, "robot": false, "guest": false, "joinStamp": 1776823089331, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:58:10] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 89498065, "robot": false, "guest": false, "joinStamp": 1776823089331, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:58:10] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 89498065, "robot": false, "guest": false, "joinStamp": 1776823089331, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:58:10] [Bot 1] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 63, "chatType": "sticker", "from": 89498065}}
+[2026-04-21 20:58:10] [Bot 2] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 63, "chatType": "sticker", "from": 89498065}}
+[2026-04-21 20:58:10] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 63, "chatType": "sticker", "from": 89498065}
+[2026-04-21 20:58:10] [Bot 3] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 63, "chatType": "sticker", "from": 89498065}}
+[2026-04-21 20:58:10] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 63, "chatType": "sticker", "from": 89498065}
+[2026-04-21 20:58:10] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 63, "chatType": "sticker", "from": 89498065}
+[2026-04-21 20:58:13] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 252, "nitros": 0, "l": "Light travels at different speeds in different substances. It refracts, or bends, as it p
+[2026-04-21 20:58:13] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 252, "nitros": 0, "l": "Light travels at different speeds in different substances. It refracts, or bends, as it p
+[2026-04-21 20:58:13] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 252, "nitros": 0, "l": "Light travels at different speeds in different substances. It refracts, or bends, as it p
+[2026-04-21 20:58:13] [Bot 1] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 1, "chatType": "sticker", "from": 89498065}}
+[2026-04-21 20:58:13] [Bot 3] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 1, "chatType": "sticker", "from": 89498065}}
+[2026-04-21 20:58:13] [Bot 2] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 1, "chatType": "sticker", "from": 89498065}}
+[2026-04-21 20:58:13] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 1, "chatType": "sticker", "from": 89498065}
+[2026-04-21 20:58:13] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 1, "chatType": "sticker", "from": 89498065}
+[2026-04-21 20:58:13] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 1, "chatType": "sticker", "from": 89498065}
+[2026-04-21 20:58:13] [Bot 2] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 500, "chatType": "sticker", "from": 24422673}}
+[2026-04-21 20:58:13] [Bot 3] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 500, "chatType": "sticker", "from": 24422673}}
+[2026-04-21 20:58:13] [Bot 1] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 500, "chatType": "sticker", "from": 24422673}}
+[2026-04-21 20:58:13] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 500, "chatType": "sticker", "from": 24422673}
+[2026-04-21 20:58:13] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 500, "chatType": "sticker", "from": 24422673}
+[2026-04-21 20:58:14] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 500, "chatType": "sticker", "from": 24422673}
+[2026-04-21 20:58:17] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823096335, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 20:58:17] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823096335, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 20:58:17] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823096335, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 20:58:17] [Bot 2] 🏁 Race started!
+[2026-04-21 20:58:17] [Bot 1] 🏁 Race started!
+[2026-04-21 20:58:17] [Bot 3] 🏁 Race started!
+[2026-04-21 20:58:20] [Bot 2] ⚠️  frrace1 DQing after delay
+[2026-04-21 20:58:20] [Bot 1] ⚠️  frrace0 DQing after delay
+[2026-04-21 20:58:20] [Bot 3] ⚠️  frrace2 DQing after delay
+[2026-04-21 20:58:24] [Bot 3] [DEBUG] WS Token present: True
+[2026-04-21 20:58:24] [Bot 3] [DEBUG] Cookies present: True
+[2026-04-21 20:58:24] [Bot 3] ✅ frrace2 connected
+[2026-04-21 20:58:24] [Bot 2] [DEBUG] WS Token present: True
+[2026-04-21 20:58:24] [Bot 2] [DEBUG] Cookies present: True
+[2026-04-21 20:58:25] [Bot 2] ✅ frrace1 connected
+[2026-04-21 20:58:25] [Bot 3] 🔐 Sent authentication payload
+[2026-04-21 20:58:25] [Bot 1] [DEBUG] WS Token present: True
+[2026-04-21 20:58:25] [Bot 1] [DEBUG] Cookies present: True
+[2026-04-21 20:58:25] [Bot 3] 📢 Sent checkin notification
+[2026-04-21 20:58:25] [Bot 2] 🔐 Sent authentication payload
+[2026-04-21 20:58:25] [Bot 1] ✅ frrace0 connected
+[2026-04-21 20:58:25] [Bot 2] 📢 Sent checkin notification
+[2026-04-21 20:58:26] [Bot 1] 🔐 Sent authentication payload
+[2026-04-21 20:58:26] [Bot 1] 📢 Sent checkin notification
+[2026-04-21 20:58:27] [Bot 3] 📤 Join payload sent for tranq_
+[2026-04-21 20:58:27] [Bot 3] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY4NzYxLCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:58:27] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:58:27] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:58:27] [Bot 3] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:58:27] [Bot 2] 📤 Join payload sent for tranq_
+[2026-04-21 20:58:28] [Bot 2] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY4NzQyLCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:58:28] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:58:28] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 20:58:28] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:58:28] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:58:28] [Bot 3] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:58:28] [Bot 1] 📤 Join payload sent for tranq_
+[2026-04-21 20:58:28] [Bot 1] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY4NzA1LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:58:28] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:58:28] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199152, "username": "frrace2", "displayName": "frrace2", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null, "
+[2026-04-21 20:58:28] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 20:58:28] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199151, "username": "frrace1", "displayName": "fefifofum", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null,
+[2026-04-21 20:58:28] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 20:58:28] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 20:58:28] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:58:28] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:58:28] [Bot 3] ⏳ Waiting for leader to start race... (1s)
+[2026-04-21 20:58:28] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199150, "username": "frrace0", "displayName": "LbkTJrapzB", "title": "Raw Racing Recruit", "avgSpeed": 6, "tag": null, "tagColor": null
+[2026-04-21 20:58:28] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 20:58:28] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 2, "leaderIsRacing": false}}
+[2026-04-21 20:58:28] [Bot 1] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:58:42] [Bot 2] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 1}}
+[2026-04-21 20:58:42] [Bot 3] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 0}}
+[2026-04-21 20:58:42] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 1}
+[2026-04-21 20:58:42] [Bot 1] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 2}}
+[2026-04-21 20:58:42] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 0}
+[2026-04-21 20:58:43] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 2}
+[2026-04-21 20:58:44] [Bot 3] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 4617, "id": "1776823123584-1-444821", "status": "open", "scores": [110, 120], "createdStamp": 1776823123584, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:58:44] [Bot 2] ⏳ Waiting for leader to start race... (16s)
+wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 20:58:44] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4617, "id": "1776823123584-1-444821", "status": "open", "scores": [110, 120], "createdStamp": 1776823123584, "startStamp": 0, "serverStam
+[2026-04-21 20:58:44] [Bot 1] ⏳ Waiting for leader to start race... (16s)
+[2026-04-21 20:58:44] [Bot 2] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 4617, "id": "1776823123584-1-444821", "status": "open", "scores": [110, 120], "createdStamp": 1776823123584, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:58:44] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:58:44] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4617, "id": "1776823123584-1-444821", "status": "open", "scores": [110, 120], "createdStamp": 1776823123584, "startStamp": 0, "serverStam
+[2026-04-21 20:58:44] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823106142, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:58:44] [Bot 1] ⏳ Waiting for leader to start race... (16s)
+[2026-04-21 20:58:44] [Bot 1] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 4617, "id": "1776823123584-1-444821", "status": "open", "scores": [110, 120], "createdStamp": 1776823123584, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:58:44] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823106142, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:58:44] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823106792, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:58:44] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4617, "id": "1776823123584-1-444821", "status": "open", "scores": [110, 120], "createdStamp": 1776823123584, "startStamp": 0, "serverStam
+[2026-04-21 20:58:44] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823106792, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:58:44] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823106792, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:58:44] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823106792, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:58:44] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823107277, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:58:44] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823107277, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:58:44] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823107277, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:58:44] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823107277, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:58:44] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823107277, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:58:46] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot1586596", "robot": true, "guest": false, "joinStamp": 1776823124702, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvail
+[2026-04-21 20:58:45] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot1586596", "robot": true, "guest": false, "joinStamp": 1776823124702, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvail
+[2026-04-21 20:58:46] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot1586596", "robot": true, "guest": false, "joinStamp": 1776823124702, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvail
+[2026-04-21 20:58:46] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot1586596", "robot": true, "guest": false, "joinStamp": 1776823124702, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAv
+[2026-04-21 20:58:46] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot1586596", "robot": true, "guest": false, "joinStamp": 1776823124702, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAv
+[2026-04-21 20:58:46] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot1586596", "robot": true, "guest": false, "joinStamp": 1776823124702, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAv
+[2026-04-21 20:58:48] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 250, "nitros": 0, "l": "Let's face it, with the right lighting, filters, and digital adjustments, it does not tak
+[2026-04-21 20:58:48] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 250, "nitros": 0, "l": "Let's face it, with the right lighting, filters, and digital adjustments, it does not tak
+[2026-04-21 20:58:48] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 250, "nitros": 0, "l": "Let's face it, with the right lighting, filters, and digital adjustments, it does not tak
+[2026-04-21 20:58:53] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823131712, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 20:58:53] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823131712, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 20:58:53] [Bot 3] 🏁 Race started!
+[2026-04-21 20:58:53] [Bot 1] 🏁 Race started!
+[2026-04-21 20:58:53] [Bot 2] 🏁 Race started!
+[2026-04-21 20:58:55] [Bot 3] ⚠️  frrace2 DQing after delay
+[2026-04-21 20:58:56] [Bot 2] ⚠️  frrace1 DQing after delay
+[2026-04-21 20:58:56] [Bot 1] ⚠️  frrace0 DQing after delay
+[2026-04-21 20:59:00] [Bot 3] 🔄 Refreshing authentication...
+[2026-04-21 20:59:00] [Bot 2] 🔄 Refreshing authentication...
+[2026-04-21 20:59:00] [Bot 1] 🔄 Refreshing authentication...
+[2026-04-21 20:59:05] [DEBUG] Login response headers: qualifying=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT; Max-Age=0; path=/; domain=.nitrotype.com,
+[2026-04-21 20:59:05] Successfully logged in: frrace1 (ID: 59199151)
+[2026-04-21 20:59:05] [DEBUG] Cookies extracted: __cf_bm=l5aXmb5NAd2bf0LBtmlygvq8rwjnJgMNZW5ZUBrzA30-1776823141.6811194-1.0.1.1-cQeGuChCa6qC_k08fKq7U
+[2026-04-21 20:59:05] [Bot 2] [DEBUG] WS Token present: True
+[2026-04-21 20:59:05] [Bot 2] [DEBUG] Cookies present: True
+[2026-04-21 20:59:05] [DEBUG] Login response headers: qualifying=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT; Max-Age=0; path=/; domain=.nitrotype.com,
+[2026-04-21 20:59:05] Successfully logged in: frrace2 (ID: 59199152)
+[2026-04-21 20:59:05] [DEBUG] Cookies extracted: __cf_bm=Tru9kjueODtUyy84CrKMJxZ39HESmuWxdgwyA6B6FuA-1776823141.6731482-1.0.1.1-Hq8riJt2OIvAvomtJ0SAC
+[2026-04-21 20:59:05] [Bot 3] [DEBUG] WS Token present: True
+[2026-04-21 20:59:05] [Bot 3] [DEBUG] Cookies present: True
+[2026-04-21 20:59:05] [DEBUG] Login response headers: qualifying=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT; Max-Age=0; path=/; domain=.nitrotype.com,
+[2026-04-21 20:59:05] Successfully logged in: frrace0 (ID: 59199150)
+[2026-04-21 20:59:05] [DEBUG] Cookies extracted: __cf_bm=X0mtnd2XL3QNv5tVuoQEnb21_wbgkVuvuByumAO1WpA-1776823141.852534-1.0.1.1-UkXUdTwk5husdxyKR1bulG
+[2026-04-21 20:59:05] [Bot 1] [DEBUG] WS Token present: True
+[2026-04-21 20:59:05] [Bot 1] [DEBUG] Cookies present: True
+[2026-04-21 20:59:05] [Bot 2] ✅ frrace1 connected
+[2026-04-21 20:59:05] [Bot 3] ✅ frrace2 connected
+[2026-04-21 20:59:06] [Bot 1] ✅ frrace0 connected
+[2026-04-21 20:59:06] [Bot 2] 🔐 Sent authentication payload
+[2026-04-21 20:59:06] [Bot 3] 🔐 Sent authentication payload
+[2026-04-21 20:59:06] [Bot 2] 📢 Sent checkin notification
+[2026-04-21 20:59:06] [Bot 1] 🔐 Sent authentication payload
+[2026-04-21 20:59:06] [Bot 3] 📢 Sent checkin notification
+[2026-04-21 20:59:06] [Bot 1] 📢 Sent checkin notification
+[2026-04-21 20:59:08] [Bot 2] 📤 Join payload sent for tranq_
+[2026-04-21 20:59:08] [Bot 2] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY5ODQ0LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:59:08] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:59:08] [Bot 3] 📤 Join payload sent for tranq_
+[2026-04-21 20:59:08] [Bot 3] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY5ODQ1LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:59:08] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:59:09] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:59:09] [Bot 3] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:59:09] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:59:09] [Bot 3] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:59:09] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 20:59:09] [Bot 1] 📤 Join payload sent for tranq_
+[2026-04-21 20:59:09] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:59:09] [Bot 1] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY5ODQ2LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:59:09] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:59:09] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199152, "username": "frrace2", "displayName": "frrace2", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null, "
+[2026-04-21 20:59:09] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 20:59:09] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199151, "username": "frrace1", "displayName": "fefifofum", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null,
+[2026-04-21 20:59:09] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 20:59:09] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:59:09] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199150, "username": "frrace0", "displayName": "LbkTJrapzB", "title": "Raw Racing Recruit", "avgSpeed": 6, "tag": null, "tagColor": null
+[2026-04-21 20:59:09] [Bot 3] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:59:09] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 20:59:09] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 2, "leaderIsRacing": false}}
+[2026-04-21 20:59:09] [Bot 1] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:59:09] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 20:59:09] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:59:15] [Bot 3] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 0}}
+[2026-04-21 20:59:15] [Bot 1] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 2}}
+[2026-04-21 20:59:15] [Bot 2] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 1}}
+[2026-04-21 20:59:15] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 0}
+[2026-04-21 20:59:15] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 2}
+[2026-04-21 20:59:15] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 1}
+[2026-04-21 20:59:17] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 20:59:17] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:59:17] [Bot 1] ⏳ Waiting for leader to start race... (8s)
+[2026-04-21 20:59:17] [Bot 2] ⏳ Waiting for leader to start race... (8s)
+[2026-04-21 20:59:17] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:59:17] [Bot 3] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 6147, "id": "1776823156338-1-444957", "status": "open", "scores": [110, 120], "createdStamp": 1776823156338, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:59:17] [Bot 2] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 6147, "id": "1776823156338-1-444957", "status": "open", "scores": [110, 120], "createdStamp": 1776823156338, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:59:17] [Bot 1] ⏳ Waiting for leader to start race... (8s)
+[2026-04-21 20:59:17] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 6147, "id": "1776823156338-1-444957", "status": "open", "scores": [110, 120], "createdStamp": 1776823156338, "startStamp": 0, "serverStam
+[2026-04-21 20:59:17] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 6147, "id": "1776823156338-1-444957", "status": "open", "scores": [110, 120], "createdStamp": 1776823156338, "startStamp": 0, "serverStam
+[2026-04-21 20:59:17] [Bot 1] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 6147, "id": "1776823156338-1-444957", "status": "open", "scores": [110, 120], "createdStamp": 1776823156338, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:59:17] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823147762, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:59:17] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823147749, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:59:17] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 6147, "id": "1776823156338-1-444957", "status": "open", "scores": [110, 120], "createdStamp": 1776823156338, "startStamp": 0, "serverStam
+[2026-04-21 20:59:17] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823147762, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:59:17] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823147749, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:59:17] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823147846, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:59:17] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823147846, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:59:17] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823147762, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:59:17] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823147846, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:59:17] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823147846, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:59:17] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823147762, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:59:17] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823147846, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:59:17] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823147846, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:59:18] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 52480410, "robot": false, "guest": false, "joinStamp": 1776823156828, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:59:18] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 52480410, "robot": false, "guest": false, "joinStamp": 1776823156828, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:59:18] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 52480410, "robot": false, "guest": false, "joinStamp": 1776823156828, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:59:18] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 52480410, "robot": false, "guest": false, "joinStamp": 1776823156828, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:59:18] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 52480410, "robot": false, "guest": false, "joinStamp": 1776823156828, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:59:18] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 52480410, "robot": false, "guest": false, "joinStamp": 1776823156828, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:59:21] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 251, "nitros": 0, "l": "While the smell of these little creatures may be off putting at first, it is actually qui
+[2026-04-21 20:59:21] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 251, "nitros": 0, "l": "While the smell of these little creatures may be off putting at first, it is actually qui
+[2026-04-21 20:59:21] [Bot 3] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 963, "chatType": "sticker", "from": 52480410}}
+[2026-04-21 20:59:21] [Bot 1] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 963, "chatType": "sticker", "from": 52480410}}
+[2026-04-21 20:59:21] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 963, "chatType": "sticker", "from": 52480410}
+[2026-04-21 20:59:21] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 963, "chatType": "sticker", "from": 52480410}
+[2026-04-21 20:59:21] [Bot 2] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 963, "chatType": "sticker", "from": 52480410}}
+[2026-04-21 20:59:21] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 963, "chatType": "sticker", "from": 52480410}
+[2026-04-21 20:59:23] [Bot 3] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 963, "chatType": "sticker", "from": 52480410}}
+[2026-04-21 20:59:23] [Bot 1] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 963, "chatType": "sticker", "from": 52480410}}
+[2026-04-21 20:59:23] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 963, "chatType": "sticker", "from": 52480410}
+[2026-04-21 20:59:23] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 963, "chatType": "sticker", "from": 52480410}
+[2026-04-21 20:59:23] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 963, "chatType": "sticker", "from": 52480410}
+[2026-04-21 20:59:25] [Bot 2] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 558, "chatType": "sticker", "from": 52480410}}
+[2026-04-21 20:59:25] [Bot 1] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 558, "chatType": "sticker", "from": 52480410}}
+[2026-04-21 20:59:25] [Bot 3] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 558, "chatType": "sticker", "from": 52480410}}
+[2026-04-21 20:59:25] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 558, "chatType": "sticker", "from": 52480410}
+[2026-04-21 20:59:25] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 558, "chatType": "sticker", "from": 52480410}
+[2026-04-21 20:59:25] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 558, "chatType": "sticker", "from": 52480410}
+[2026-04-21 20:59:25] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823163832, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 20:59:25] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823163832, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 20:59:25] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823163832, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 20:59:25] [Bot 1] 🏁 Race started!
+[2026-04-21 20:59:25] [Bot 2] 🏁 Race started!
+[2026-04-21 20:59:25] [Bot 3] 🏁 Race started!
+[2026-04-21 20:59:27] [Bot 3] ⚠️  frrace2 DQing after delay
+[2026-04-21 20:59:28] [Bot 1] ⚠️  frrace0 DQing after delay
+[2026-04-21 20:59:29] [Bot 2] ⚠️  frrace1 DQing after delay
+[2026-04-21 20:59:31] [Bot 3] [DEBUG] WS Token present: True
+[2026-04-21 20:59:31] [Bot 3] [DEBUG] Cookies present: True
+[2026-04-21 20:59:31] [Bot 1] [DEBUG] WS Token present: True
+[2026-04-21 20:59:31] [Bot 1] [DEBUG] Cookies present: True
+[2026-04-21 20:59:31] [Bot 3] ✅ frrace2 connected
+[2026-04-21 20:59:32] [Bot 1] ✅ frrace0 connected
+[2026-04-21 20:59:32] [Bot 3] 🔐 Sent authentication payload
+[2026-04-21 20:59:32] [Bot 3] 📢 Sent checkin notification
+[2026-04-21 20:59:32] [Bot 1] 🔐 Sent authentication payload
+[2026-04-21 20:59:32] [Bot 1] 📢 Sent checkin notification
+[2026-04-21 20:59:33] [Bot 2] [DEBUG] WS Token present: True
+[2026-04-21 20:59:33] [Bot 2] [DEBUG] Cookies present: True
+[2026-04-21 20:59:33] [Bot 2] ✅ frrace1 connected
+[2026-04-21 20:59:34] [Bot 3] 📤 Join payload sent for tranq_
+[2026-04-21 20:59:34] [Bot 3] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY5ODQ1LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:59:34] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:59:34] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:59:34] [Bot 3] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:59:34] [Bot 2] 🔐 Sent authentication payload
+[2026-04-21 20:59:34] [Bot 1] 📤 Join payload sent for tranq_
+[2026-04-21 20:59:34] [Bot 1] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY5ODQ2LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:59:34] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:59:34] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199152, "username": "frrace2", "displayName": "frrace2", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null, "
+[2026-04-21 20:59:34] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 20:59:34] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199150, "username": "frrace0", "displayName": "LbkTJrapzB", "title": "Raw Racing Recruit", "avgSpeed": 6, "tag": null, "tagColor": null
+[2026-04-21 20:59:34] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:59:34] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 20:59:34] [Bot 3] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:59:34] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 20:59:34] [Bot 1] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:59:34] [Bot 2] 📢 Sent checkin notification
+[2026-04-21 20:59:36] [Bot 2] 📤 Join payload sent for tranq_
+[2026-04-21 20:59:36] [Bot 2] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY5ODQ0LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 20:59:36] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 20:59:36] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 2, "leaderIsRacing": false}}
+[2026-04-21 20:59:36] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 20:59:36] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199151, "username": "frrace1", "displayName": "fefifofum", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null,
+[2026-04-21 20:59:36] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 20:59:36] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 20:59:36] [Bot 1] ⏳ Waiting for leader to start race... (1s)
+[2026-04-21 20:59:36] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:59:36] [Bot 3] ⏳ Waiting for leader to start race... (2s)
+[2026-04-21 20:59:49] [Bot 2] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 2}}
+[2026-04-21 20:59:49] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 2}
+[2026-04-21 20:59:49] [Bot 3] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 0}}
+[2026-04-21 20:59:49] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 0}
+[2026-04-21 20:59:49] [Bot 1] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 1}}
+[2026-04-21 20:59:49] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 1}
+[2026-04-21 20:59:51] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 20:59:51] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 20:59:51] [Bot 1] ⏳ Waiting for leader to start race... (16s)
+[2026-04-21 20:59:51] [Bot 3] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 4922, "id": "1776823189759-1-445080", "status": "open", "scores": [110, 120], "createdStamp": 1776823189759, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:59:51] [Bot 1] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 4922, "id": "1776823189759-1-445080", "status": "open", "scores": [110, 120], "createdStamp": 1776823189759, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:59:51] [Bot 2] ⏳ Waiting for leader to start race... (14s)
+[2026-04-21 20:59:51] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4922, "id": "1776823189759-1-445080", "status": "open", "scores": [110, 120], "createdStamp": 1776823189759, "startStamp": 0, "serverStam
+[2026-04-21 20:59:51] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4922, "id": "1776823189759-1-445080", "status": "open", "scores": [110, 120], "createdStamp": 1776823189759, "startStamp": 0, "serverStam
+[2026-04-21 20:59:51] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": true, "profile": {"userID": 59199150, "inClass": 0, "avgSpeed": 6, "username": "frrace0", "displayName": "LbkT
+[2026-04-21 20:59:51] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823172958, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:59:51] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823173283, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:59:51] [Bot 2] ⏳ Waiting for leader to start race... (15s)
+[2026-04-21 20:59:51] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823172958, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:59:51] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823173283, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:59:51] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823173283, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:59:51] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823174868, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:59:51] [Bot 2] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 4922, "id": "1776823189759-1-445080", "status": "open", "scores": [110, 120], "createdStamp": 1776823189759, "startStamp": 0, "serverStamp": 
+[2026-04-21 20:59:51] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823173283, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:59:51] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823174868, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:59:51] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4922, "id": "1776823189759-1-445080", "status": "open", "scores": [110, 120], "createdStamp": 1776823189759, "startStamp": 0, "serverStam
+[2026-04-21 20:59:51] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823174868, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:59:51] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823174868, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 20:59:51] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823174868, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:59:51] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823174868, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 20:59:52] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot64073811", "robot": true, "guest": false, "joinStamp": 1776823190709, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 20:59:52] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot64073811", "robot": true, "guest": false, "joinStamp": 1776823190709, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 20:59:52] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot64073811", "robot": true, "guest": false, "joinStamp": 1776823190709, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 20:59:52] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot64073811", "robot": true, "guest": false, "joinStamp": 1776823190709, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 20:59:52] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot64073811", "robot": true, "guest": false, "joinStamp": 1776823190709, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 20:59:52] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot64073811", "robot": true, "guest": false, "joinStamp": 1776823190709, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 20:59:54] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 255, "nitros": 0, "l": "Submerged plants are generally located underwater only, and aren't very visible from the 
+[2026-04-21 20:59:54] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 255, "nitros": 0, "l": "Submerged plants are generally located underwater only, and aren't very visible from the 
+[2026-04-21 20:59:54] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 255, "nitros": 0, "l": "Submerged plants are generally located underwater only, and aren't very visible from the 
+[2026-04-21 20:59:59] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823197712, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 20:59:59] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823197712, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 20:59:59] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823197712, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 20:59:59] [Bot 3] 🏁 Race started!
+[2026-04-21 20:59:59] [Bot 1] 🏁 Race started!
+[2026-04-21 20:59:59] [Bot 2] 🏁 Race started!
+[2026-04-21 21:00:01] [Bot 2] ⚠️  frrace1 DQing after delay
+[2026-04-21 21:00:01] [Bot 1] ⚠️  frrace0 DQing after delay
+[2026-04-21 21:00:02] [Bot 3] ⚠️  frrace2 DQing after delay
+[2026-04-21 21:00:06] [Bot 1] [DEBUG] WS Token present: True
+[2026-04-21 21:00:06] [Bot 1] [DEBUG] Cookies present: True
+[2026-04-21 21:00:06] [Bot 2] [DEBUG] WS Token present: True
+[2026-04-21 21:00:06] [Bot 2] [DEBUG] Cookies present: True
+[2026-04-21 21:00:06] [Bot 1] ✅ frrace0 connected
+[2026-04-21 21:00:06] [Bot 2] ✅ frrace1 connected
+[2026-04-21 21:00:06] [Bot 3] [DEBUG] WS Token present: True
+[2026-04-21 21:00:06] [Bot 3] [DEBUG] Cookies present: True
+[2026-04-21 21:00:07] [Bot 1] 🔐 Sent authentication payload
+[2026-04-21 21:00:07] [Bot 1] 📢 Sent checkin notification
+[2026-04-21 21:00:07] [Bot 3] ✅ frrace2 connected
+[2026-04-21 21:00:07] [Bot 2] 🔐 Sent authentication payload
+[2026-04-21 21:00:07] [Bot 2] 📢 Sent checkin notification
+[2026-04-21 21:00:07] [Bot 3] 🔐 Sent authentication payload
+[2026-04-21 21:00:07] [Bot 3] 📢 Sent checkin notification
+[2026-04-21 21:00:09] [Bot 1] 📤 Join payload sent for tranq_
+[2026-04-21 21:00:09] [Bot 1] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY5ODQ2LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 21:00:09] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 21:00:09] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199150, "username": "frrace0", "displayName": "LbkTJrapzB", "title": "Raw Racing Recruit", "avgSpeed": 6, "tag": null, "tagColor": null
+[2026-04-21 21:00:09] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 21:00:09] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:00:09] [Bot 1] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:00:09] [Bot 2] 📤 Join payload sent for tranq_
+[2026-04-21 21:00:09] [Bot 2] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY5ODQ0LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 21:00:09] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 21:00:09] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 21:00:09] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:00:09] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199151, "username": "frrace1", "displayName": "fefifofum", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null,
+[2026-04-21 21:00:09] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 21:00:09] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:00:09] [Bot 1] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:00:09] [Bot 3] 📤 Join payload sent for tranq_
+[2026-04-21 21:00:09] [Bot 3] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY5ODQ1LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 21:00:09] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 21:00:10] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 21:00:10] [Bot 3] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:00:10] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:00:10] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199152, "username": "frrace2", "displayName": "frrace2", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null, "
+[2026-04-21 21:00:10] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 21:00:10] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:00:10] [Bot 1] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:00:24] [Bot 2] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 1}}
+[2026-04-21 21:00:24] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 1}
+[2026-04-21 21:00:24] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 0}
+[2026-04-21 21:00:24] [Bot 3] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 2}}
+[2026-04-21 21:00:24] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 2}
+[2026-04-21 21:00:26] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": true, "profile": {"userID": 59199150, "inClass": 0, "avgSpeed": 6, "username": "frrace0", "displayName": "LbkT
+[2026-04-21 21:00:26] [Bot 3] ⏳ Waiting for leader to start race... (16s)
+[2026-04-21 21:00:26] [Bot 2] ⏳ Waiting for leader to start race... (16s)
+[2026-04-21 21:00:26] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": true, "profile": {"userID": 59199150, "inClass": 0, "avgSpeed": 6, "username": "frrace0", "displayName": "LbkT
+[2026-04-21 21:00:26] [Bot 1] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 5544, "id": "1776823224936-1-445223", "status": "open", "scores": [110, 120], "createdStamp": 1776823224936, "startStamp": 0, "serverStamp": 
+[2026-04-21 21:00:26] [Bot 2] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 5544, "id": "1776823224936-1-445223", "status": "open", "scores": [110, 120], "createdStamp": 1776823224936, "startStamp": 0, "serverStamp": 
+[2026-04-21 21:00:26] [Bot 3] ⏳ Waiting for leader to start race... (16s)
+[2026-04-21 21:00:26] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 5544, "id": "1776823224936-1-445223", "status": "open", "scores": [110, 120], "createdStamp": 1776823224936, "startStamp": 0, "serverStam
+[2026-04-21 21:00:26] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 5544, "id": "1776823224936-1-445223", "status": "open", "scores": [110, 120], "createdStamp": 1776823224936, "startStamp": 0, "serverStam
+[2026-04-21 21:00:26] [Bot 3] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 5544, "id": "1776823224936-1-445223", "status": "open", "scores": [110, 120], "createdStamp": 1776823224936, "startStamp": 0, "serverStamp": 
+[2026-04-21 21:00:26] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823207997, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:00:26] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823208343, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:00:26] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 5544, "id": "1776823224936-1-445223", "status": "open", "scores": [110, 120], "createdStamp": 1776823224936, "startStamp": 0, "serverStam
+[2026-04-21 21:00:26] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823207997, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:00:26] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823208778, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:00:26] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823208343, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:00:26] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823208343, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:00:26] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823208778, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:00:26] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823208778, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:00:26] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823208343, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:00:26] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823208778, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:00:26] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823208778, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:00:26] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823208778, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:00:26] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot64090085", "robot": true, "guest": false, "joinStamp": 1776823225711, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 21:00:26] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot64090085", "robot": true, "guest": false, "joinStamp": 1776823225711, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 21:00:26] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot64090085", "robot": true, "guest": false, "joinStamp": 1776823225711, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 21:00:26] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot64090085", "robot": true, "guest": false, "joinStamp": 1776823225711, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 21:00:26] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot64090085", "robot": true, "guest": false, "joinStamp": 1776823225711, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 21:00:26] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot64090085", "robot": true, "guest": false, "joinStamp": 1776823225711, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 21:00:29] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 250, "nitros": 0, "l": "Ants have been farming for upwards of fifty five million years. Humans started farming ab
+[2026-04-21 21:00:29] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 250, "nitros": 0, "l": "Ants have been farming for upwards of fifty five million years. Humans started farming ab
+[2026-04-21 21:00:29] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 250, "nitros": 0, "l": "Ants have been farming for upwards of fifty five million years. Humans started farming ab
+[2026-04-21 21:00:33] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823232717, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 21:00:33] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823232717, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 21:00:33] [Bot 2] 🏁 Race started!
+[2026-04-21 21:00:33] [Bot 1] 🏁 Race started!
+[2026-04-21 21:00:34] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823232717, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 21:00:34] [Bot 3] 🏁 Race started!
+[2026-04-21 21:00:36] [Bot 3] ⚠️  frrace2 DQing after delay
+[2026-04-21 21:00:36] [Bot 1] ⚠️  frrace0 DQing after delay
+[2026-04-21 21:00:37] [Bot 2] ⚠️  frrace1 DQing after delay
+[2026-04-21 21:00:40] [Bot 3] [DEBUG] WS Token present: True
+[2026-04-21 21:00:40] [Bot 3] [DEBUG] Cookies present: True
+[2026-04-21 21:00:40] [Bot 3] ✅ frrace2 connected
+[2026-04-21 21:00:41] [Bot 3] 🔐 Sent authentication payload
+[2026-04-21 21:00:41] [Bot 1] [DEBUG] WS Token present: True
+[2026-04-21 21:00:41] [Bot 1] [DEBUG] Cookies present: True
+[2026-04-21 21:00:41] [Bot 3] 📢 Sent checkin notification
+[2026-04-21 21:00:41] [Bot 2] [DEBUG] WS Token present: True
+[2026-04-21 21:00:41] [Bot 2] [DEBUG] Cookies present: True
+[2026-04-21 21:00:41] [Bot 1] ✅ frrace0 connected
+[2026-04-21 21:00:42] [Bot 2] ✅ frrace1 connected
+[2026-04-21 21:00:42] [Bot 1] 🔐 Sent authentication payload
+[2026-04-21 21:00:42] [Bot 2] 🔐 Sent authentication payload
+[2026-04-21 21:00:42] [Bot 1] 📢 Sent checkin notification
+[2026-04-21 21:00:42] [Bot 2] 📢 Sent checkin notification
+[2026-04-21 21:00:43] [Bot 3] 📤 Join payload sent for tranq_
+[2026-04-21 21:00:43] [Bot 3] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY5ODQ1LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 21:00:43] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 21:00:43] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:00:43] [Bot 3] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:00:44] [Bot 1] 📤 Join payload sent for tranq_
+[2026-04-21 21:00:44] [Bot 1] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY5ODQ2LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 21:00:44] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 21:00:44] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199152, "username": "frrace2", "displayName": "frrace2", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null, "
+[2026-04-21 21:00:44] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 21:00:44] [Bot 2] 📤 Join payload sent for tranq_
+[2026-04-21 21:00:44] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:00:44] [Bot 2] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY5ODQ0LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 21:00:44] [Bot 3] ⏳ Waiting for leader to start race... (1s)
+[2026-04-21 21:00:44] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 21:00:44] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199150, "username": "frrace0", "displayName": "LbkTJrapzB", "title": "Raw Racing Recruit", "avgSpeed": 6, "tag": null, "tagColor": null
+[2026-04-21 21:00:44] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 2, "leaderIsRacing": false}}
+[2026-04-21 21:00:44] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:00:44] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 21:00:44] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:00:44] [Bot 3] ⏳ Waiting for leader to start race... (1s)
+[2026-04-21 21:00:44] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 21:00:44] [Bot 1] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:00:44] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199151, "username": "frrace1", "displayName": "fefifofum", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null,
+[2026-04-21 21:00:44] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 21:00:44] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 21:00:44] [Bot 1] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:00:59] [Bot 3] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 0}}
+[2026-04-21 21:00:59] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 2}
+[2026-04-21 21:00:59] [Bot 1] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 1}}
+[2026-04-21 21:00:59] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 0}
+[2026-04-21 21:00:59] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 1}
+[2026-04-21 21:01:01] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 21:01:01] [Bot 3] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 4424, "id": "1776823260590-1-445373", "status": "open", "scores": [110, 120], "createdStamp": 1776823260590, "startStamp": 0, "serverStamp": 
+[2026-04-21 21:01:01] [Bot 2] ⏳ Waiting for leader to start race... (17s)
+[2026-04-21 21:01:01] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4424, "id": "1776823260590-1-445373", "status": "open", "scores": [110, 120], "createdStamp": 1776823260590, "startStamp": 0, "serverStam
+[2026-04-21 21:01:01] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": true, "profile": {"userID": 59199150, "inClass": 0, "avgSpeed": 6, "username": "frrace0", "displayName": "LbkT
+[2026-04-21 21:01:01] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:01:01] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823242670, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:01:01] [Bot 2] ⏳ Waiting for leader to start race... (17s)
+[2026-04-21 21:01:01] [Bot 1] ⏳ Waiting for leader to start race... (17s)
+[2026-04-21 21:01:01] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823242670, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:01:01] [Bot 1] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 4424, "id": "1776823260590-1-445373", "status": "open", "scores": [110, 120], "createdStamp": 1776823260590, "startStamp": 0, "serverStamp": 
+[2026-04-21 21:01:01] [Bot 2] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 4424, "id": "1776823260590-1-445373", "status": "open", "scores": [110, 120], "createdStamp": 1776823260590, "startStamp": 0, "serverStamp": 
+[2026-04-21 21:01:01] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823243573, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:01:01] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4424, "id": "1776823260590-1-445373", "status": "open", "scores": [110, 120], "createdStamp": 1776823260590, "startStamp": 0, "serverStam
+[2026-04-21 21:01:01] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4424, "id": "1776823260590-1-445373", "status": "open", "scores": [110, 120], "createdStamp": 1776823260590, "startStamp": 0, "serverStam
+[2026-04-21 21:01:01] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823243573, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:01:01] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823243615, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:01:01] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823243573, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:01:01] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823243615, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:01:01] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823243615, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:01:01] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823243573, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:01:02] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823243615, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:01:02] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823243615, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:01:02] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823243615, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:01:02] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot64073799", "robot": true, "guest": false, "joinStamp": 1776823261712, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 21:01:02] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot64073799", "robot": true, "guest": false, "joinStamp": 1776823261712, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 21:01:02] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot64073799", "robot": true, "guest": false, "joinStamp": 1776823261712, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 21:01:02] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot64073799", "robot": true, "guest": false, "joinStamp": 1776823261712, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 21:01:02] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot64073799", "robot": true, "guest": false, "joinStamp": 1776823261712, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 21:01:05] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 253, "nitros": 0, "l": "As the largest armed ships in a fleet, battleships were used to attain command of the sea
+[2026-04-21 21:01:05] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 253, "nitros": 0, "l": "As the largest armed ships in a fleet, battleships were used to attain command of the sea
+[2026-04-21 21:01:05] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 253, "nitros": 0, "l": "As the largest armed ships in a fleet, battleships were used to attain command of the sea
+[2026-04-21 21:01:10] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823268746, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 21:01:10] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823268746, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 21:01:10] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823268746, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 21:01:10] [Bot 2] 🏁 Race started!
+[2026-04-21 21:01:10] [Bot 1] 🏁 Race started!
+[2026-04-21 21:01:10] [Bot 3] 🏁 Race started!
+[2026-04-21 21:01:12] [Bot 2] ⚠️  frrace1 DQing after delay
+[2026-04-21 21:01:13] [Bot 3] ⚠️  frrace2 DQing after delay
+[2026-04-21 21:01:14] [Bot 1] ⚠️  frrace0 DQing after delay
+[2026-04-21 21:01:17] [Bot 2] [DEBUG] WS Token present: True
+[2026-04-21 21:01:17] [Bot 2] [DEBUG] Cookies present: True
+[2026-04-21 21:01:17] [Bot 2] ✅ frrace1 connected
+[2026-04-21 21:01:17] [Bot 3] [DEBUG] WS Token present: True
+[2026-04-21 21:01:17] [Bot 3] [DEBUG] Cookies present: True
+[2026-04-21 21:01:17] [Bot 1] [DEBUG] WS Token present: True
+[2026-04-21 21:01:17] [Bot 1] [DEBUG] Cookies present: True
+[2026-04-21 21:01:18] [Bot 2] 🔐 Sent authentication payload
+[2026-04-21 21:01:18] [Bot 3] ✅ frrace2 connected
+[2026-04-21 21:01:18] [Bot 1] ✅ frrace0 connected
+[2026-04-21 21:01:18] [Bot 2] 📢 Sent checkin notification
+[2026-04-21 21:01:18] [Bot 3] 🔐 Sent authentication payload
+[2026-04-21 21:01:18] [Bot 1] 🔐 Sent authentication payload
+[2026-04-21 21:01:18] [Bot 3] 📢 Sent checkin notification
+[2026-04-21 21:01:18] [Bot 1] 📢 Sent checkin notification
+[2026-04-21 21:01:20] [Bot 2] 📤 Join payload sent for tranq_
+[2026-04-21 21:01:20] [Bot 2] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY5ODQ0LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 21:01:20] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 21:01:20] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:01:20] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:01:21] [Bot 3] 📤 Join payload sent for tranq_
+[2026-04-21 21:01:21] [Bot 3] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY5ODQ1LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 21:01:21] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 21:01:21] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:01:21] [Bot 3] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:01:21] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:01:21] [Bot 1] 📤 Join payload sent for tranq_
+[2026-04-21 21:01:21] [Bot 1] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY5ODQ2LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 21:01:21] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 21:01:21] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199151, "username": "frrace1", "displayName": "fefifofum", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null,
+[2026-04-21 21:01:21] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 21:01:21] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:01:21] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 21:01:21] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199152, "username": "frrace2", "displayName": "frrace2", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null, "
+[2026-04-21 21:01:21] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:01:21] [Bot 3] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:01:21] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 21:01:21] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199150, "username": "frrace0", "displayName": "LbkTJrapzB", "title": "Raw Racing Recruit", "avgSpeed": 6, "tag": null, "tagColor": null
+[2026-04-21 21:01:21] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 21:01:21] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 2, "leaderIsRacing": false}}
+[2026-04-21 21:01:21] [Bot 1] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:01:35] [Bot 3] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 1}}
+[2026-04-21 21:01:35] [Bot 2] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 0}}
+[2026-04-21 21:01:35] [Bot 1] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 2}}
+[2026-04-21 21:01:35] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 0}
+[2026-04-21 21:01:35] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 2}
+[2026-04-21 21:01:35] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 1}
+[2026-04-21 21:01:40] [Bot 2] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 4399, "id": "1776823298819-1-445533", "status": "open", "scores": [110, 120], "createdStamp": 1776823298819, "startStamp": 0, "serverStamp": 
+[2026-04-21 21:01:40] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:01:40] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4399, "id": "1776823298819-1-445533", "status": "open", "scores": [110, 120], "createdStamp": 1776823298819, "startStamp": 0, "serverStam
+[2026-04-21 21:01:40] [Bot 3] ⏳ Waiting for leader to start race... (19s)
+[2026-04-21 21:01:40] [Bot 3] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 4399, "id": "1776823298819-1-445533", "status": "open", "scores": [110, 120], "createdStamp": 1776823298819, "startStamp": 0, "serverStamp": 
+[2026-04-21 21:01:40] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 21:01:40] [Bot 1] ⏳ Waiting for leader to start race... (18s)
+[2026-04-21 21:01:40] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823279160, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:01:40] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4399, "id": "1776823298819-1-445533", "status": "open", "scores": [110, 120], "createdStamp": 1776823298819, "startStamp": 0, "serverStam
+[2026-04-21 21:01:40] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823279160, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:01:40] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:01:40] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823279858, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:01:40] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823279858, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:01:40] [Bot 1] ⏳ Waiting for leader to start race... (19s)
+[2026-04-21 21:01:40] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823279858, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:01:40] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823279858, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:01:40] [Bot 1] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 4399, "id": "1776823298819-1-445533", "status": "open", "scores": [110, 120], "createdStamp": 1776823298819, "startStamp": 0, "serverStamp": 
+[2026-04-21 21:01:40] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823279925, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:01:40] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823279925, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:01:40] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4399, "id": "1776823298819-1-445533", "status": "open", "scores": [110, 120], "createdStamp": 1776823298819, "startStamp": 0, "serverStam
+[2026-04-21 21:01:40] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823279925, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:01:40] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823279925, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:01:40] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823279925, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:01:40] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823279925, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:01:41] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot61631428", "robot": true, "guest": false, "joinStamp": 1776823299719, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 21:01:41] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot61631428", "robot": true, "guest": false, "joinStamp": 1776823299719, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 21:01:41] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot61631428", "robot": true, "guest": false, "joinStamp": 1776823299719, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 21:01:41] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot61631428", "robot": true, "guest": false, "joinStamp": 1776823299719, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 21:01:41] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot61631428", "robot": true, "guest": false, "joinStamp": 1776823299719, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 21:01:41] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot61631428", "robot": true, "guest": false, "joinStamp": 1776823299719, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 21:01:43] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 254, "nitros": 0, "l": "The asteroid belt is also termed the main asteroid belt or main belt because there are ot
+[2026-04-21 21:01:43] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 254, "nitros": 0, "l": "The asteroid belt is also termed the main asteroid belt or main belt because there are ot
+[2026-04-21 21:01:43] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 254, "nitros": 0, "l": "The asteroid belt is also termed the main asteroid belt or main belt because there are ot
+[2026-04-21 21:01:44] [Bot 3] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 1, "chatType": "sticker", "from": 24422673}}
+[2026-04-21 21:01:44] [Bot 2] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 1, "chatType": "sticker", "from": 24422673}}
+[2026-04-21 21:01:44] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 1, "chatType": "sticker", "from": 24422673}
+[2026-04-21 21:01:44] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 1, "chatType": "sticker", "from": 24422673}
+[2026-04-21 21:01:44] [Bot 1] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 1, "chatType": "sticker", "from": 24422673}}
+[2026-04-21 21:01:44] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 1, "chatType": "sticker", "from": 24422673}
+[2026-04-21 21:01:47] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823306720, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 21:01:47] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823306720, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 21:01:47] [Bot 2] 🏁 Race started!
+[2026-04-21 21:01:47] [Bot 1] 🏁 Race started!
+[2026-04-21 21:01:47] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823306720, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 21:01:47] [Bot 3] 🏁 Race started!
+[2026-04-21 21:01:50] [Bot 1] ⚠️  frrace0 DQing after delay
+[2026-04-21 21:01:50] [Bot 2] ⚠️  frrace1 DQing after delay
+[2026-04-21 21:01:50] [Bot 3] ⚠️  frrace2 DQing after delay
+[2026-04-21 21:01:54] [Bot 3] [DEBUG] WS Token present: True
+[2026-04-21 21:01:54] [Bot 3] [DEBUG] Cookies present: True
+[2026-04-21 21:01:54] [Bot 3] ✅ frrace2 connected
+[2026-04-21 21:01:55] [Bot 3] 🔐 Sent authentication payload
+[2026-04-21 21:01:55] [Bot 3] 📢 Sent checkin notification
+[2026-04-21 21:01:55] [Bot 2] [DEBUG] WS Token present: True
+[2026-04-21 21:01:55] [Bot 2] [DEBUG] Cookies present: True
+[2026-04-21 21:01:55] [Bot 1] [DEBUG] WS Token present: True
+[2026-04-21 21:01:55] [Bot 1] [DEBUG] Cookies present: True
+[2026-04-21 21:01:55] [Bot 2] ✅ frrace1 connected
+[2026-04-21 21:01:55] [Bot 1] ✅ frrace0 connected
+[2026-04-21 21:01:56] [Bot 2] 🔐 Sent authentication payload
+[2026-04-21 21:01:56] [Bot 1] 🔐 Sent authentication payload
+[2026-04-21 21:01:56] [Bot 2] 📢 Sent checkin notification
+[2026-04-21 21:01:56] [Bot 1] 📢 Sent checkin notification
+[2026-04-21 21:01:56] [Bot 3] 📤 Join payload sent for tranq_
+[2026-04-21 21:01:56] [Bot 3] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY5ODQ1LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 21:01:56] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 21:01:56] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:01:56] [Bot 3] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:01:58] [Bot 2] 📤 Join payload sent for tranq_
+[2026-04-21 21:01:58] [Bot 2] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY5ODQ0LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 21:01:58] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 21:01:58] [Bot 1] 📤 Join payload sent for tranq_
+[2026-04-21 21:01:58] [Bot 1] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjY5ODQ2LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 21:01:58] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 21:01:58] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199152, "username": "frrace2", "displayName": "frrace2", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null, "
+[2026-04-21 21:01:58] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 21:01:58] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 21:01:58] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:01:58] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:01:58] [Bot 3] ⏳ Waiting for leader to start race... (1s)
+[2026-04-21 21:01:58] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 21:01:58] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:01:58] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:01:58] [Bot 3] ⏳ Waiting for leader to start race... (1s)
+[2026-04-21 21:01:58] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199151, "username": "frrace1", "displayName": "fefifofum", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null,
+[2026-04-21 21:01:58] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 21:01:58] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199150, "username": "frrace0", "displayName": "LbkTJrapzB", "title": "Raw Racing Recruit", "avgSpeed": 6, "tag": null, "tagColor": null
+[2026-04-21 21:01:58] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 21:01:58] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 2, "leaderIsRacing": false}}
+[2026-04-21 21:01:58] [Bot 1] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:02:14] [Bot 1] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 2}}
+[2026-04-21 21:02:14] [Bot 3] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 0}}
+[2026-04-21 21:02:14] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 2}
+[2026-04-21 21:02:14] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 0}
+[2026-04-21 21:02:14] [Bot 2] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 1}}
+[2026-04-21 21:02:14] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 1}
+[2026-04-21 21:02:18] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 21:02:18] [Bot 3] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 4808, "id": "1776823336817-1-445693", "status": "open", "scores": [110, 120], "createdStamp": 1776823336817, "startStamp": 0, "serverStamp": 
+[2026-04-21 21:02:18] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:02:18] [Bot 1] ⏳ Waiting for leader to start race... (19s)
+[2026-04-21 21:02:18] [Bot 2] ⏳ Waiting for leader to start race... (19s)
+[2026-04-21 21:02:18] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4808, "id": "1776823336817-1-445693", "status": "open", "scores": [110, 120], "createdStamp": 1776823336817, "startStamp": 0, "serverStam
+[2026-04-21 21:02:18] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:02:18] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823315571, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:02:18] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4808, "id": "1776823336817-1-445693", "status": "open", "scores": [110, 120], "createdStamp": 1776823336817, "startStamp": 0, "serverStam
+[2026-04-21 21:02:18] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823315571, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:02:18] [Bot 1] ⏳ Waiting for leader to start race... (19s)
+[2026-04-21 21:02:18] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823317149, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:02:18] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823317149, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:02:18] [Bot 1] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 4808, "id": "1776823336817-1-445693", "status": "open", "scores": [110, 120], "createdStamp": 1776823336817, "startStamp": 0, "serverStamp": 
+[2026-04-21 21:02:18] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823317149, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:02:18] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4808, "id": "1776823336817-1-445693", "status": "open", "scores": [110, 120], "createdStamp": 1776823336817, "startStamp": 0, "serverStam
+[2026-04-21 21:02:18] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823317149, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:02:18] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823317152, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:02:18] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823317152, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:02:18] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823317152, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:02:18] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823317152, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:02:18] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823317152, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:02:18] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823317152, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:02:18] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot61739321", "robot": true, "guest": false, "joinStamp": 1776823337713, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 21:02:18] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot61739321", "robot": true, "guest": false, "joinStamp": 1776823337713, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 21:02:18] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot61739321", "robot": true, "guest": false, "joinStamp": 1776823337713, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 21:02:18] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot61739321", "robot": true, "guest": false, "joinStamp": 1776823337713, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 21:02:18] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot61739321", "robot": true, "guest": false, "joinStamp": 1776823337713, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 21:02:18] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot61739321", "robot": true, "guest": false, "joinStamp": 1776823337713, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 21:02:22] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 250, "nitros": 0, "l": "Its symptoms are loud snoring sounds that are sometimes interrupted by a few seconds, or 
+[2026-04-21 21:02:22] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 250, "nitros": 0, "l": "Its symptoms are loud snoring sounds that are sometimes interrupted by a few seconds, or 
+[2026-04-21 21:02:22] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 250, "nitros": 0, "l": "Its symptoms are loud snoring sounds that are sometimes interrupted by a few seconds, or 
+[2026-04-21 21:02:25] [Bot 2] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 1, "chatType": "sticker", "from": 24422673}}
+[2026-04-21 21:02:25] [Bot 3] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 1, "chatType": "sticker", "from": 24422673}}
+[2026-04-21 21:02:25] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 1, "chatType": "sticker", "from": 24422673}
+[2026-04-21 21:02:25] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 1, "chatType": "sticker", "from": 24422673}
+[2026-04-21 21:02:25] [Bot 1] 📨 Full response: {"stream": "race", "msg": "chat", "payload": {"chatID": 1, "chatType": "sticker", "from": 24422673}}
+[2026-04-21 21:02:25] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='chat' payload={"chatID": 1, "chatType": "sticker", "from": 24422673}
+[2026-04-21 21:02:25] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823344721, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 21:02:25] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823344721, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 21:02:25] [Bot 1] 🏁 Race started!
+[2026-04-21 21:02:25] [Bot 3] 🏁 Race started!
+[2026-04-21 21:02:25] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823344721, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 21:02:25] [Bot 2] 🏁 Race started!
+[2026-04-21 21:02:29] [Bot 1] ⚠️  frrace0 DQing after delay
+[2026-04-21 21:02:29] [Bot 2] ⚠️  frrace1 DQing after delay
+[2026-04-21 21:02:29] [Bot 3] ⚠️  frrace2 DQing after delay
+[2026-04-21 21:02:33] [Bot 1] 🔄 Refreshing authentication...
+[2026-04-21 21:02:33] [Bot 2] 🔄 Refreshing authentication...
+[2026-04-21 21:02:33] [Bot 3] 🔄 Refreshing authentication...
+[2026-04-21 21:02:36] [DEBUG] Login response headers: qualifying=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT; Max-Age=0; path=/; domain=.nitrotype.com,
+[2026-04-21 21:02:36] Successfully logged in: frrace0 (ID: 59199150)
+[2026-04-21 21:02:36] [DEBUG] Cookies extracted: __cf_bm=7DFY9.bUXhfLnAD7If_nnCnT5Y00HPX6KYSQB0M7DPQ-1776823353.5435607-1.0.1.1-zYKOPIdE7oiRS5ByNoKOC
+[2026-04-21 21:02:36] [Bot 1] [DEBUG] WS Token present: True
+[2026-04-21 21:02:36] [Bot 1] [DEBUG] Cookies present: True
+[2026-04-21 21:02:37] [Bot 1] ✅ frrace0 connected
+[2026-04-21 21:02:37] [DEBUG] Login response headers: qualifying=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT; Max-Age=0; path=/; domain=.nitrotype.com,
+[2026-04-21 21:02:37] Successfully logged in: frrace1 (ID: 59199151)
+[2026-04-21 21:02:37] [DEBUG] Cookies extracted: __cf_bm=6YIsWY9Iabd00ZkcexRpEhRu5_zQ8JaBDjb84OeucTk-1776823353.9464915-1.0.1.1-pgfAhqbMlq3a8gtB3b4pT
+[2026-04-21 21:02:37] [Bot 2] [DEBUG] WS Token present: True
+[2026-04-21 21:02:37] [Bot 2] [DEBUG] Cookies present: True
+[2026-04-21 21:02:37] [Bot 2] ✅ frrace1 connected
+[2026-04-21 21:02:37] [DEBUG] Login response headers: qualifying=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT; Max-Age=0; path=/; domain=.nitrotype.com,
+[2026-04-21 21:02:37] Successfully logged in: frrace2 (ID: 59199152)
+[2026-04-21 21:02:37] [DEBUG] Cookies extracted: __cf_bm=LQNcp5lih6jHqtzROgDKu_Pl4nmdE..AIFBQnFiBsok-1776823354.4088821-1.0.1.1-R4IvRMbNC516EwUSoYahW
+[2026-04-21 21:02:37] [Bot 3] [DEBUG] WS Token present: True
+[2026-04-21 21:02:37] [Bot 1] 🔐 Sent authentication payload
+[2026-04-21 21:02:37] [Bot 3] [DEBUG] Cookies present: True
+[2026-04-21 21:02:37] [Bot 1] 📢 Sent checkin notification
+[2026-04-21 21:02:38] [Bot 3] ✅ frrace2 connected
+[2026-04-21 21:02:38] [Bot 2] 🔐 Sent authentication payload
+[2026-04-21 21:02:38] [Bot 2] 📢 Sent checkin notification
+[2026-04-21 21:02:38] [Bot 3] 🔐 Sent authentication payload
+[2026-04-21 21:02:38] [Bot 3] 📢 Sent checkin notification
+[2026-04-21 21:02:39] [Bot 1] 📤 Join payload sent for tranq_
+[2026-04-21 21:02:39] [Bot 1] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjcxMDg5LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 21:02:40] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 21:02:40] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199150, "username": "frrace0", "displayName": "LbkTJrapzB", "title": "Raw Racing Recruit", "avgSpeed": 6, "tag": null, "tagColor": null
+[2026-04-21 21:02:40] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 21:02:40] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:02:40] [Bot 1] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:02:40] [Bot 2] 📤 Join payload sent for tranq_
+[2026-04-21 21:02:40] [Bot 2] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjcxMDkyLCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 21:02:40] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 21:02:40] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199151, "username": "frrace1", "displayName": "fefifofum", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null,
+[2026-04-21 21:02:40] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 21:02:40] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+fications' msg='None' payload={}
+[2026-04-21 21:02:40] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:02:40] [Bot 1] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:02:41] [Bot 3] 📤 Join payload sent for tranq_
+[2026-04-21 21:02:41] [Bot 3] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjcxMDk3LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 21:02:41] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 21:02:41] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 2, "leaderIsRacing": false}}
+[2026-04-21 21:02:41] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199152, "username": "frrace2", "displayName": "frrace2", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null, "
+[2026-04-21 21:02:41] [Bot 3] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:02:41] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 21:02:41] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:02:41] [Bot 1] ⏳ Waiting for leader to start race... (1s)
+[2026-04-21 21:02:41] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 21:02:41] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:02:51] [Bot 1] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 0}}
+[2026-04-21 21:02:51] [Bot 3] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 2}}
+[2026-04-21 21:02:51] [Bot 2] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 1}}
+[2026-04-21 21:02:51] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 0}
+[2026-04-21 21:02:51] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 1}
+[2026-04-21 21:02:51] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 2}
+[2026-04-21 21:02:53] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": true, "profile": {"userID": 59199150, "inClass": 0, "avgSpeed": 6, "username": "frrace0", "displayName": "LbkT
+[2026-04-21 21:02:53] [Bot 1] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 4720, "id": "1776823371805-1-445836", "status": "open", "scores": [110, 120], "createdStamp": 1776823371805, "startStamp": 0, "serverStamp": 
+[2026-04-21 21:02:53] [Bot 3] ⏳ Waiting for leader to start race... (11s)
+[2026-04-21 21:02:53] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": true, "profile": {"userID": 59199150, "inClass": 0, "avgSpeed": 6, "username": "frrace0", "displayName": "LbkT
+[2026-04-21 21:02:53] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4720, "id": "1776823371805-1-445836", "status": "open", "scores": [110, 120], "createdStamp": 1776823371805, "startStamp": 0, "serverStam
+[2026-04-21 21:02:53] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": true, "profile": {"userID": 59199150, "inClass": 0, "avgSpeed": 6, "username": "frrace0", "displayName": "LbkT
+[2026-04-21 21:02:53] [Bot 2] ⏳ Waiting for leader to start race... (12s)
+[2026-04-21 21:02:53] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823358743, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:02:53] [Bot 3] ⏳ Waiting for leader to start race... (11s)
+[2026-04-21 21:02:53] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823358743, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:02:53] [Bot 2] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 4720, "id": "1776823371805-1-445836", "status": "open", "scores": [110, 120], "createdStamp": 1776823371805, "startStamp": 0, "serverStamp": 
+[2026-04-21 21:02:53] [Bot 3] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 4720, "id": "1776823371805-1-445836", "status": "open", "scores": [110, 120], "createdStamp": 1776823371805, "startStamp": 0, "serverStamp": 
+[2026-04-21 21:02:53] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823359463, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:02:53] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4720, "id": "1776823371805-1-445836", "status": "open", "scores": [110, 120], "createdStamp": 1776823371805, "startStamp": 0, "serverStam
+[2026-04-21 21:02:53] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 4720, "id": "1776823371805-1-445836", "status": "open", "scores": [110, 120], "createdStamp": 1776823371805, "startStamp": 0, "serverStam
+[2026-04-21 21:02:53] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823360176, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:02:53] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823359463, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:02:53] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823359463, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:02:53] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823360176, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:02:53] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823360176, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:02:53] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823359463, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:02:53] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot61631479", "robot": true, "guest": false, "joinStamp": 1776823372720, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 21:02:53] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823360176, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:02:54] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot61631479", "robot": true, "guest": false, "joinStamp": 1776823372720, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 21:02:54] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823360176, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:02:54] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot61631479", "robot": true, "guest": false, "joinStamp": 1776823372720, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 21:02:54] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823360176, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:02:54] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot61631479", "robot": true, "guest": false, "joinStamp": 1776823372720, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 21:02:54] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot61631479", "robot": true, "guest": false, "joinStamp": 1776823372720, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 21:02:54] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot61631479", "robot": true, "guest": false, "joinStamp": 1776823372720, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 21:02:56] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 250, "nitros": 0, "l": "The tax procurement and registration fees required for used cars are less than those proc
+[2026-04-21 21:02:56] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 250, "nitros": 0, "l": "The tax procurement and registration fees required for used cars are less than those proc
+[2026-04-21 21:02:56] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 250, "nitros": 0, "l": "The tax procurement and registration fees required for used cars are less than those proc
+[2026-04-21 21:03:01] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823379732, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 21:03:01] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823379732, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 21:03:01] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823379732, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 21:03:01] [Bot 3] 🏁 Race started!
+[2026-04-21 21:03:01] [Bot 1] 🏁 Race started!
+[2026-04-21 21:03:01] [Bot 2] 🏁 Race started!
+[2026-04-21 21:03:03] [Bot 3] ⚠️  frrace2 DQing after delay
+[2026-04-21 21:03:03] [Bot 2] ⚠️  frrace1 DQing after delay
+[2026-04-21 21:03:03] [Bot 1] ⚠️  frrace0 DQing after delay
+[2026-04-21 21:03:07] [Bot 3] [DEBUG] WS Token present: True
+[2026-04-21 21:03:07] [Bot 3] [DEBUG] Cookies present: True
+[2026-04-21 21:03:07] [Bot 3] ✅ frrace2 connected
+[2026-04-21 21:03:08] [Bot 3] 🔐 Sent authentication payload
+[2026-04-21 21:03:08] [Bot 2] [DEBUG] WS Token present: True
+[2026-04-21 21:03:08] [Bot 2] [DEBUG] Cookies present: True
+[2026-04-21 21:03:08] [Bot 3] 📢 Sent checkin notification
+[2026-04-21 21:03:08] [Bot 1] [DEBUG] WS Token present: True
+[2026-04-21 21:03:08] [Bot 1] [DEBUG] Cookies present: True
+[2026-04-21 21:03:08] [Bot 2] ✅ frrace1 connected
+[2026-04-21 21:03:08] [Bot 1] ✅ frrace0 connected
+[2026-04-21 21:03:09] [Bot 2] 🔐 Sent authentication payload
+[2026-04-21 21:03:09] [Bot 1] 🔐 Sent authentication payload
+[2026-04-21 21:03:09] [Bot 2] 📢 Sent checkin notification
+[2026-04-21 21:03:09] [Bot 1] 📢 Sent checkin notification
+[2026-04-21 21:03:09] [Bot 3] 📤 Join payload sent for tranq_
+[2026-04-21 21:03:09] [Bot 3] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjcxMDk3LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 21:03:09] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 21:03:09] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:03:09] [Bot 3] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:03:11] [Bot 2] 📤 Join payload sent for tranq_
+[2026-04-21 21:03:11] [Bot 2] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjcxMDkyLCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 21:03:11] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 21:03:11] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:03:11] [Bot 3] ⏳ Waiting for leader to start race... (1s)
+[2026-04-21 21:03:11] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 21:03:11] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:03:11] [Bot 1] 📤 Join payload sent for tranq_
+[2026-04-21 21:03:11] [Bot 1] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTYyNjcxMDg5LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-21 21:03:11] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-21 21:03:11] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199152, "username": "frrace2", "displayName": "frrace2", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null, "
+[2026-04-21 21:03:11] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:03:11] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 21:03:11] [Bot 3] ⏳ Waiting for leader to start race... (1s)
+[2026-04-21 21:03:11] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 21:03:11] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:03:11] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199151, "username": "frrace1", "displayName": "fefifofum", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null,
+[2026-04-21 21:03:11] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 21:03:11] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199150, "username": "frrace0", "displayName": "LbkTJrapzB", "title": "Raw Racing Recruit", "avgSpeed": 6, "tag": null, "tagColor": null
+[2026-04-21 21:03:11] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-21 21:03:11] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 2, "leaderIsRacing": false}}
+[2026-04-21 21:03:11] [Bot 1] ⏳ Waiting for leader to start race... (0s)
+[2026-04-21 21:03:25] [Bot 3] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 0}}
+[2026-04-21 21:03:25] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 0}
+[2026-04-21 21:03:25] [Bot 2] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 1}}
+[2026-04-21 21:03:25] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 1}
+[2026-04-21 21:03:25] [Bot 1] 📨 Full response: {"stream": "race", "msg": "leader race ended", "payload": {"waitList": 2}}
+[2026-04-21 21:03:25] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='leader race ended' payload={"waitList": 2}
+[2026-04-21 21:03:26] [Bot 3] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 6142, "id": "1776823405511-1-445976", "status": "open", "scores": [110, 120], "createdStamp": 1776823405511, "startStamp": 0, "serverStamp": 
+[2026-04-21 21:03:26] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 6142, "id": "1776823405511-1-445976", "status": "open", "scores": [110, 120], "createdStamp": 1776823405511, "startStamp": 0, "serverStam
+[2026-04-21 21:03:26] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-21 21:03:26] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:03:26] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823388442, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:03:26] [Bot 1] ⏳ Waiting for leader to start race... (15s)
+[2026-04-21 21:03:26] [Bot 2] ⏳ Waiting for leader to start race... (15s)
+[2026-04-21 21:03:26] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-21 21:03:26] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199152, "robot": false, "guest": false, "joinStamp": 1776823388442, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:03:26] [Bot 2] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 6142, "id": "1776823405511-1-445976", "status": "open", "scores": [110, 120], "createdStamp": 1776823405511, "startStamp": 0, "serverStamp": 
+[2026-04-21 21:03:26] [Bot 1] ⏳ Waiting for leader to start race... (15s)
+[2026-04-21 21:03:26] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823389812, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:03:26] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 6142, "id": "1776823405511-1-445976", "status": "open", "scores": [110, 120], "createdStamp": 1776823405511, "startStamp": 0, "serverStam
+[2026-04-21 21:03:26] [Bot 1] 📨 Full response: {"stream": "race", "msg": "setup", "payload": {"lessonID": 6142, "id": "1776823405511-1-445976", "status": "open", "scores": [110, 120], "createdStamp": 1776823405511, "startStamp": 0, "serverStamp": 
+[2026-04-21 21:03:26] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823389812, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:03:26] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823389812, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:03:26] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823389909, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:03:26] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='setup' payload={"lessonID": 6142, "id": "1776823405511-1-445976", "status": "open", "scores": [110, 120], "createdStamp": 1776823405511, "startStamp": 0, "serverStam
+[2026-04-21 21:03:26] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199151, "robot": false, "guest": false, "joinStamp": 1776823389812, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:03:26] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823389909, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:03:26] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823389909, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:03:26] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823389909, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailable"
+[2026-04-21 21:03:26] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823389909, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:03:26] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": 59199150, "robot": false, "guest": false, "joinStamp": 1776823389909, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvailab
+[2026-04-21 21:03:28] [Bot 3] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot64073662", "robot": true, "guest": false, "joinStamp": 1776823406721, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 21:03:28] [Bot 1] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot64073662", "robot": true, "guest": false, "joinStamp": 1776823406721, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 21:03:28] [Bot 2] 📨 Full response: {"stream": "race", "msg": "joined", "payload": {"userID": "robot64073662", "robot": true, "guest": false, "joinStamp": 1776823406721, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosAvai
+[2026-04-21 21:03:28] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot64073662", "robot": true, "guest": false, "joinStamp": 1776823406721, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 21:03:28] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot64073662", "robot": true, "guest": false, "joinStamp": 1776823406721, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 21:03:28] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='race' msg='joined' payload={"userID": "robot64073662", "robot": true, "guest": false, "joinStamp": 1776823406721, "disqualified": false, "left": false, "nitrosUsed": 0, "nitrosA
+[2026-04-21 21:03:31] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 257, "nitros": 0, "l": "The bikes regularly exceed two hundred miles per hour on high risk tracks, making every t
+[2026-04-21 21:03:31] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 257, "nitros": 0, "l": "The bikes regularly exceed two hundred miles per hour on high risk tracks, making every t
+[2026-04-21 21:03:31] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"status": "countdown", "lessonLength": 257, "nitros": 0, "l": "The bikes regularly exceed two hundred miles per hour on high risk tracks, making every t
+[2026-04-21 21:03:35] [Bot 3] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823413736, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 21:03:35] [Bot 3] 🏁 Race started!
+[2026-04-21 21:03:35] [Bot 1] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823413736, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 21:03:35] [Bot 2] 📨 Full response: {"stream": "race", "msg": "status", "payload": {"startStamp": 1776823413736, "wasAutoStarted": false, "status": "racing"}}
+[2026-04-21 21:03:35] [Bot 2] 🏁 Race started!
+[2026-04-21 21:03:35] [Bot 1] 🏁 Race started!
+[2026-04-21 21:03:37] [Bot 1] ⚠️  frrace0 DQing after delay
+[2026-04-21 21:03:37] [Bot 2] ⚠️  frrace1 DQing after delay
+[2026-04-21 21:03:37] [Bot 3] ⚠️  frrace2 DQing after delay

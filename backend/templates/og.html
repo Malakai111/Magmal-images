@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>{% if competition %}{{ competition.team_tag }} Competition | Magmal{% else %}Competition Not Found | Magmal{% endif %}</title>
+    
+    <!-- Tailwind CSS v3 + Font Awesome Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Space+Grotesk:wght@300;700&family=Bangers&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #050b18;
+            color: #f8fafc;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        /* Cyber Grid Background */
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* Hero Title Style */
+        .hero-title {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 4px;
+            background: linear-gradient(to bottom, #fff 40%, #ff9900);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 10px 30px rgba(255, 153, 0, 0.2);
+        }
+        
+        /* Magmal Card Styling */
+        .magmal-card {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1.5rem;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+        
+        /* Stat Card Accent Bar */
+        .stat-accent {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            border-radius: 1rem 0 0 1rem;
+        }
+        
+        /* Leaderboard Table Styles */
+        .leaderboard-table tbody tr {
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            transition: background 0.2s;
+        }
+        .leaderboard-table tbody tr:hover {
+            background: rgba(30, 41, 59, 0.7);
+            box-shadow: none;
+            border: none;
+            transform: none;
+        }
+        
+        /* Rank Number Styling */
+        .rank-number {
+            font-family: 'Space Grotesk', monospace;
+            font-weight: 900;
+        }
+        
+        .rank-1 {
+            color: #fbbf24;
+            text-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+        }
+        
+        .rank-2 {
+            color: #94a3b8;
+        }
+        
+        .rank-3 {
+            color: #d97706;
+        }
+        
+        /* Racer Name Styling */
+        .racer-name {
+            font-size: 14px;
+            color: #f97316;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .racer-name-gold {
+            font-size: 14px;
+            color: #e0bb2f;
+            font-weight: 600;
+            text-shadow: 3px 2px 0 rgba(46, 49, 66, .4);
+            font-family: 'Outfit', sans-serif;
+
+        }
+        
+        .racer-title {
+            font-size: 12px;
+            font-style: italic;
+            letter-spacing: 0.5px;
+            color: #f9d034;
+        }
+        
+        /* Car Image Styling */
+        .car-img {
+            width: 96px;
+            height: 44px;
+            transform: rotate(180deg) scaleX(-1);
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        
+        .leaderboard-table tbody tr:hover .car-img {
+            filter: drop-shadow(0 0 12px rgba(249, 115, 22, 0.5));
+        }
+        
+        /* Accuracy Value */
+        .accuracy-value {
+            color: #22d3ee;
+            font-weight: 700;
+        }
+        
+        /* Status Badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 1rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 2rem;
+            backdrop-filter: blur(4px);
+        }
+        
+        .status-active {
+            background: rgba(16, 185, 129, 0.15);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        
+        .status-scheduled {
+            background: rgba(249, 115, 22, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(249, 115, 22, 0.3);
+        }
+        
+        .status-completed {
+            background: rgba(100, 116, 139, 0.15);
+            color: #cbd5e1;
+            border: 1px solid rgba(100, 116, 139, 0.3);
+        }
+        
+        /* Live Dot Animation */
+        .live-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #10b981;
+            box-shadow: 0 0 10px #10b981;
+            margin-right: 6px;
+            animation: pulse-dot 1.5s infinite;
+        }
+        
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+        
+        /* Top Score Pulse */
+        @keyframes subtlePulse {
+            0% { text-shadow: 0 0 0px rgba(249, 115, 22, 0); }
+            100% { text-shadow: 0 0 8px rgba(249, 115, 22, 0.5); }
+        }
+        
+        .top-score {
+            animation: subtlePulse 1.5s ease-in-out infinite alternate;
+        }
+        
+        /* Custom Scrollbar */
+        .leaderboard-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: #f97316 #1e293b;
+        }
+        
+        .leaderboard-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        
+        .leaderboard-scroll::-webkit-scrollbar-track {
+            background: #1e293b;
+            border-radius: 10px;
+        }
+        
+        .leaderboard-scroll::-webkit-scrollbar-thumb {
+            background: #f97316;
+            border-radius: 10px;
+        }
+        
+        .leaderboard-scroll::-webkit-scrollbar-thumb:hover {
+            background: #ea580c;
+        }
+        
+        /* Table Header */
+        .table-header {
+            background: rgba(10, 15, 30, 0.8);
+            border-bottom: 2px solid rgba(249, 115, 22, 0.25);
+            letter-spacing: 0.05em;
+        }
+        
+    </style>
+</head>
+
+<body class="antialiased">
+    
+    <!-- Cyber Grid Background -->
+    <div class="cyber-grid"></div>
+    
+    <!-- Navbar Include -->
+    {% include 'navbar.html' %}
+
+    <main class="max-w-7xl mx-auto px-6 py-8 relative z-10">
+        
+        {% if error %}
+        <!-- Error State -->
+        <div class="magmal-card p-12 text-center">
+            <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-amber-500/20 flex items-center justify-center">
+                <i class="fas fa-exclamation-triangle text-5xl text-amber-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-white mb-3">Competition Not Found</h2>
+            <p class="text-slate-400 mb-8">{{ error }}</p>
+            <a href="/" class="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 rounded-xl text-white font-black uppercase tracking-wider transition-all shadow-lg shadow-orange-500/25">
+                <i class="fas fa-home"></i>
+                Return Home
+            </a>
+        </div>
+        
+        {% else %}
+        
+        <!-- Competition Header -->
+        <div class="magmal-card p-6 md:p-8 mb-8">
+            <div class="flex flex-wrap items-center justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-xl shadow-orange-500/30">
+                        <i class="fas fa-flag-checkered text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="hero-title text-4xl md:text-5xl leading-none mb-2">
+                            {% if competition %}{{ competition.team_tag }}{% else %}COMPETITION{% endif %}
+                        </h1>
+                        <div class="flex items-center gap-3 flex-wrap">
+                            {% if competition %}
+                                {% if competition.active %}
+                                <span class="status-badge status-active"><span class="live-dot"></span> LIVE NOW</span>
+                                {% elif start_time_ts > now %}
+                                <span class="status-badge status-scheduled"><i class="fas fa-calendar-alt mr-1"></i> UPCOMING</span>
+                                {% else %}
+                                <span class="status-badge status-completed"><i class="fas fa-check-circle mr-1"></i> COMPLETED</span>
+                                {% endif %}
+                            {% endif %}
+                            <span class="text-xs text-slate-400 flex items-center gap-1">
+                                <i class="fas fa-users"></i>
+                                {{ competitors|length }} Competitors
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                {% if competition %}
+                <div class="flex gap-3">
+                    <div class="bg-slate-800/50 backdrop-blur-sm px-4 py-2 rounded-full border border-white/5">
+                        <span class="text-xs text-slate-400">Duration</span>
+                        <div class="font-bold text-white">{{ competition.duration_hours }} Hours</div>
+                    </div>
+                    <div class="bg-slate-800/50 backdrop-blur-sm px-4 py-2 rounded-full border border-white/5">
+                        <span class="text-xs text-slate-400">Status</span>
+                        <div class="font-bold text-orange-400">
+                            {% if competition.active %}LIVE{% elif competition.start_time > now %}UPCOMING{% else %}FINAL{% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Competition Timeline -->
+            {% if competition %}
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-6 border-t border-white/5">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center">
+                        <i class="fas fa-clock text-orange-400"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500 uppercase tracking-wider">Duration</div>
+                        <div class="font-bold text-white">{{ competition.duration_hours }} hours</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center">
+                        <i class="fas fa-calendar-alt text-blue-400"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500 uppercase tracking-wider">Started</div>
+                        <div class="font-bold text-white">{{ competition.start_time|datetime }}</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center">
+                        <i class="fas fa-hourglass-end text-purple-400"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500 uppercase tracking-wider">Ends</div>
+                        <div class="font-bold text-white">{{ competition.end_time|datetime }}</div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Stats Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+            <!-- Total Races Card -->
+            <div class="magmal-card p-5 relative overflow-hidden">
+                <div class="stat-accent bg-gradient-to-b from-orange-400 to-amber-600"></div>
+                <div class="pl-2">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">TOTAL RACES</p>
+                        <i class="fas fa-flag-checkered text-orange-400/30 text-xl"></i>
+                    </div>
+                    <p class="text-4xl font-black text-white font-['Space_Grotesk'] leading-none">{{ total_races|default(0) }}</p>
+                </div>
+            </div>
+
+            <!-- Avg Speed Card -->
+            <div class="magmal-card p-5 relative overflow-hidden">
+                <div class="stat-accent bg-gradient-to-b from-blue-400 to-cyan-600"></div>
+                <div class="pl-2">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">AVG SPEED</p>
+                        <i class="fas fa-gauge-high text-blue-400/30 text-xl"></i>
+                    </div>
+                    <p class="text-4xl font-black text-white font-['Space_Grotesk'] leading-none">{{ "%.1f"|format(avg_speed|default(0)) }}</p>
+                    <p class="text-xs text-slate-500 mt-1">WPM</p>
+                </div>
+            </div>
+
+            <!-- Avg Accuracy Card -->
+            <div class="magmal-card p-5 relative overflow-hidden">
+                <div class="stat-accent bg-gradient-to-b from-emerald-400 to-green-600"></div>
+                <div class="pl-2">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">AVG ACCURACY</p>
+                        <i class="fas fa-bullseye text-emerald-400/30 text-xl"></i>
+                    </div>
+                    <p class="text-4xl font-black text-white font-['Space_Grotesk'] leading-none">{{ "%.1f"|format(avg_accuracy|default(0)) }}<span class="text-2xl">%</span></p>
+                </div>
+            </div>
+
+            <!-- Competitors Card -->
+            <div class="magmal-card p-5 relative overflow-hidden">
+                <div class="stat-accent bg-gradient-to-b from-purple-400 to-pink-600"></div>
+                <div class="pl-2">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">COMPETITORS</p>
+                        <i class="fas fa-users text-purple-400/30 text-xl"></i>
+                    </div>
+                    <p class="text-4xl font-black text-white font-['Space_Grotesk'] leading-none">{{ competitors|length }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard Table Section -->
+        <div class="magmal-card p-6 md:p-8">
+            
+            <!-- Table Header -->
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-trophy text-orange-400 text-xl"></i>
+                    <h2 class="text-xl font-black italic uppercase tracking-tighter text-white">Race Standings</h2>
+                </div>
+                <div class="text-xs text-slate-500 font-bold uppercase tracking-wider">
+                    {% if competition and competition.active %}
+                    <span class="relative flex h-2 w-2 inline-block mr-1">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <span class="text-emerald-400">Live Updates</span>
+                    {% else %}
+                    <i class="fas fa-lock mr-1"></i>
+                    Final Results
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="overflow-x-auto leaderboard-scroll">
+                <table class="leaderboard-table w-full text-left" style="border-spacing: 0 12px; border-collapse: separate;">
+                    <thead>
+                        <tr class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                            <th class="px-4 py-3">RANK</th>
+                            <th class="px-4 py-3">RACER</th>
+                            <th class="px-4 py-3 text-right hidden sm:table-cell">RACES</th>
+                            <th class="px-4 py-3 text-right hidden md:table-cell">AVG SPEED</th>
+                            <th class="px-4 py-3 text-right hidden lg:table-cell">ACCURACY</th>
+                            <th class="px-4 py-3 text-right">POINTS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for competitor in competitors %}
+                        <tr>
+                            <td class="px-4 py-4 rounded-l-2xl">
+                                <span class="rank-number text-xl md:text-2xl
+                                    {% if competitor.rank == 1 %}rank-1
+                                    {% elif competitor.rank == 2 %}rank-2
+                                    {% elif competitor.rank == 3 %}rank-3
+                                    {% else %}text-slate-400{% endif %}">
+                                    #{{ "%02d"|format(competitor.rank) }}
+                                </span>
+                            </td>
+                            <td class="px-4 py-4">
+                                <div class="flex items-center gap-4">
+                                     <img src="/static/images/cars/{{ competitor.carID|default('carID') }}.png" 
+                                         alt="race car" 
+                                         class="car-img rotate-180"
+                                         onerror="this.src='https://magmal.onrender.com/static/images/cars/153.png'">
+                                    <div>
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            {% if competitor.membership == 'gold' %}
+                                            <span class="inline-block w-5 h-4 racer-name-gold">
+                                                <img src="/static/nt_gold_image_1.webp" alt="Gold Member">
+                                            </span>
+                                            {% endif %}
+                                            <span class="racer-name {% if competitor.membership == 'gold' %}text-yellow-500{% else %}text-white{% endif %}">{{ competitor.displayName|default(competitor.username) }}</span>
+                                            {% if not competitor.still_in_team %}
+                                            <span class="bg-red-500/20 text-red-400 text-[10px] px-2 py-0.5 rounded-full font-bold">
+                                                <i class="fas fa-sign-out-alt mr-1"></i>LEFT
+                                            </span>
+                                            {% endif %}
+                                        </div>
+                                        <div class="racer-title">                                            
+                                          "{{ competitor.title|default('Racer') }}"
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-4 py-4 text-right hidden sm:table-cell">
+                                <span class="text-white font-bold">{{ competitor.races|default(0) }}</span>
+                            </td>
+                            <td class="px-4 py-4 text-right hidden md:table-cell">
+                                <div class="flex items-center justify-end gap-1">
+                                    <span class="text-white font-bold">{{ "%.1f"|format(competitor.wpm|default(0)) }}</span>
+                                    {% if competitor.wpm_diff and competitor.wpm_diff > 0 %}
+                                    <span class="text-emerald-400 text-xs font-bold">▲{{ "%.1f"|format(competitor.wpm_diff) }}</span>
+                                    {% endif %}
+                                </div>
+                            </td>
+                            <td class="px-4 py-4 text-right hidden lg:table-cell">
+                                <div class="flex items-center justify-end gap-1">
+                                    <span class="accuracy-value">{{ "%.1f"|format(competitor.accuracy|default(0)) }}%</span>
+                                    {% if competitor.accuracy_diff and competitor.accuracy_diff > 0 %}
+                                    <span class="text-emerald-400 text-xs font-bold">▲{{ "%.1f"|format(competitor.accuracy_diff) }}</span>
+                                    {% endif %}
+                                </div>
+                            </td>
+                            <td class="px-4 py-4 text-right">
+                                <span class="text-orange-500 font-bold
+                                    {% if competitor.rank == 1 %}top-score{% endif %}">
+                                    {{ "{:,.0f}".format(competitor.points|default(0)|float) if competitor.points|default(0)|float else "0" }}
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        {% else %}
+                        <!-- Empty State -->
+                        <tr>
+                            <td colspan="6" class="px-4 py-16 text-center rounded-2xl">
+                                <div class="max-w-sm mx-auto">
+                                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-slate-800 flex items-center justify-center">
+                                        <i class="fas fa-users-slash text-3xl text-slate-500"></i>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-white mb-2">No Competitors Yet</h3>
+                                    <p class="text-slate-400 text-sm">
+                                        {% if competition and competition.start_time > now %}
+                                        The competition hasn't started. Check back when the race begins!
+                                        {% else %}
+                                        No racers have joined this competition.
+                                        {% endif %}
+                                    </p>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Footer Stats -->
+            <div class="mt-8 pt-6 border-t border-white/5 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap gap-6">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-chart-line text-orange-400 text-sm"></i>
+                        <span class="text-xs text-slate-400">Total Races: {{ total_races|default(0) }}</span>
+                    </div>
+                    <div class="hidden sm:flex items-center gap-2">
+                        <i class="fas fa-gauge-high text-blue-400 text-sm"></i>
+                        <span class="text-xs text-slate-400">Avg Speed: {{ "%.1f"|format(avg_speed|default(0)) }} WPM</span>
+                    </div>
+                    <div class="hidden md:flex items-center gap-2">
+                        <i class="fas fa-bullseye text-emerald-400 text-sm"></i>
+                        <span class="text-xs text-slate-400">Avg Accuracy: {{ "%.1f"|format(avg_accuracy|default(0)) }}%</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                    <i class="fas fa-sync-alt text-slate-500"></i>
+                    <span class="text-slate-500" id="update-timestamp">
+                        {% if competition and competition.active %}
+                        Auto-updates every 60s
+                        {% else %}
+                        Final classification
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        {% endif %}
+    </main>
+
+    <!-- Auto-refresh script for live competitions -->
+    {% if competition and competition.active %}
+    <script>
+        (function() {
+            let refreshInterval = null;
+            let countdown = 60;
+            
+            function updateCountdown() {
+                const timestamp = document.getElementById('update-timestamp');
+                if (timestamp) {
+                    timestamp.textContent = `Auto-updates in ${countdown}s`;
+                }
+            }
+            
+            function refreshData() {
+                fetch(window.location.href + '?ajax=1')
+                    .then(response => response.text())
+                    .then(html => {
+                        const parser = new DOMParser();
+                        const doc = parser.parseFromString(html, 'text/html');
+                        
+                        // Update table body
+                        const newTbody = doc.querySelector('tbody');
+                        const oldTbody = document.querySelector('tbody');
+                        if (newTbody && oldTbody) {
+                            oldTbody.innerHTML = newTbody.innerHTML;
+                        }
+                        
+                        // Update stats cards
+                        const newCards = doc.querySelectorAll('.grid-cols-1.sm\\:grid-cols-2 .magmal-card');
+                        const oldCards = document.querySelectorAll('.grid-cols-1.sm\\:grid-cols-2 .magmal-card');
+                        if (newCards.length && oldCards.length) {
+                            newCards.forEach((card, i) => {
+                                if (oldCards[i]) {
+                                    oldCards[i].innerHTML = card.innerHTML;
+                                }
+                            });
+                        }
+                        
+                        // Update footer stats
+                        const newFooter = doc.querySelector('.border-t .flex-wrap.gap-6');
+                        const oldFooter = document.querySelector('.border-t .flex-wrap.gap-6');
+                        if (newFooter && oldFooter) {
+                            oldFooter.innerHTML = newFooter.innerHTML;
+                        }
+                        
+                        countdown = 60;
+                        updateCountdown();
+                    })
+                    .catch(err => console.error('Refresh failed:', err));
+            }
+            
+            if (window.location.href.indexOf('?ajax=1') === -1) {
+                refreshInterval = setInterval(() => {
+                    countdown--;
+                    updateCountdown();
+                    if (countdown <= 0) {
+                        refreshData();
+                    }
+                }, 1000);
+            }
+            
+            window.addEventListener('beforeunload', () => {
+                if (refreshInterval) clearInterval(refreshInterval);
+            });
+        })();
+    </script> 
+    {% endif %}
+</body>
+</html>

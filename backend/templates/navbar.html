@@ -1,0 +1,274 @@
+<nav class="nav-lux sticky top-0 z-50 w-full transition-all duration-200">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="flex items-center justify-between h-16 lg:h-20">
+            <!-- Logo + Brand -->
+            <!-- Logo Placeholder -->
+            <div class="flex items-center gap-2 cursor-pointer group">
+                <img src="https://cdn.discordapp.com/avatars/1162868251081060422/5488bb808ae397567befb2a5967d4c20.png?size=512" alt="Logo" class="w-10 h-10 rounded-full object-cover">
+            </div>
+
+            <!-- Desktop Navigation with Dropdowns -->
+            <div class="hidden md:flex items-center gap-6">
+                <!-- Home -->
+                <a href="/" class="text-sm font-bold uppercase tracking-wider text-slate-300 hover:text-orange-400 transition flex items-center gap-2">
+                    <i class="fa-solid fa-house-chimney"></i> Home
+                </a>
+                
+                <!-- Leaderboards Dropdown -->
+                <div class="dropdown relative">
+                    <button class="text-sm font-bold uppercase tracking-wider text-slate-300 hover:text-orange-400 transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-chart-line"></i> Leaderboards
+                        <i class="fa-solid fa-chevron-down text-[10px] ml-1 transition-transform duration-200 group-hover:rotate-180"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="/leaderboards/global"><i class="fa-solid fa-globe"></i> Global Rankings</a>
+                        <a href="/leaderboards/teams"><i class="fa-solid fa-people-group"></i> Team Standings</a>
+                        <a href="/leaderboards/season"><i class="fa-regular fa-calendar-alt"></i> Season 9</a>
+                        <a href="/leaderboards/historical"><i class="fa-solid fa-clock-rotate-left"></i> Historical Peaks</a>
+                    </div>
+                </div>
+
+                <!-- Race category removed -->
+
+                <!-- Stats Dropdown -->
+                <div class="dropdown relative">
+                    <button class="text-sm font-bold uppercase tracking-wider text-slate-300 hover:text-orange-400 transition flex items-center gap-2">
+                        <i class="fa-solid fa-chart-simple"></i> Stats
+                        <i class="fa-solid fa-chevron-down text-[10px] ml-1 transition-transform duration-200 group-hover:rotate-180"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="/stats/dashboard"><i class="fa-solid fa-chart-pie"></i> Performance Hub</a>
+                        <a href="/stats/teams"><i class="fa-solid fa-users"></i> Team Analytics</a>
+                        <a href="/stats/racers"><i class="fa-solid fa-user-astronaut"></i> Racer Deep Dive</a>
+                        <a href="/stats/compare"><i class="fa-solid fa-scale-balanced"></i> Compare Racers</a>
+                    </div>
+                </div>
+
+                <!-- Competitions Dropdown -->
+                <div class="dropdown relative">
+                    <button class="text-sm font-bold uppercase tracking-wider text-slate-300 hover:text-orange-400 transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-trophy"></i> Comps
+                        <i class="fa-solid fa-chevron-down text-[10px] ml-1 transition-transform duration-200 group-hover:rotate-180"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="/competition/team/create/"><i class="fa-solid fa-people-group"></i> Team Competition</a>
+                        <a href="/competitions/players"><i class="fa-solid fa-user"></i> Player Competition</a>
+                    </div> 
+                </div>
+
+                <!-- Community -->
+                <a href="/community" class="text-sm font-bold uppercase tracking-wider text-slate-300 hover:text-orange-400 transition flex items-center gap-2">
+                    <i class="fa-brands fa-discord"></i> Hub
+                </a>
+            </div>
+
+            <!-- Auth Buttons Desktop -->
+            <div class="hidden md:flex items-center gap-3">
+                {% if session.discord_user %}
+                    <div class="flex items-center gap-3 px-5 py-2 rounded-md border border-[#334155] bg-[#1e293b] hover:bg-[#334155] transition text-sm font-bold uppercase tracking-wide">
+                        <img src="https://cdn.discordapp.com/avatars/{{ session.discord_user.id }}/{{ session.discord_user.avatar }}.png?size=64" alt="Profile" class="w-8 h-8 rounded-full border-2 border-[#334155] object-cover">
+                        <span class="font-bold text-white">{{ session.discord_user.username }}</span>
+                    </div>
+                {% else %}
+                    <a href="/discord/login" class="px-5 py-2 rounded-md border border-[#5865F2] bg-[#23272A] hover:bg-[#5865F2] hover:text-white transition text-sm font-bold uppercase tracking-wide flex items-center gap-2">
+                        <i class="fa-brands fa-discord"></i> Login with Discord
+                    </a>
+                {% endif %}
+            </div>
+
+            <!-- Mobile menu button -->
+            <button id="mobile-trigger" class="md:hidden text-2xl text-orange-300 focus:outline-none">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-drawer" class="hidden md:hidden border-t border-orange-500/20 bg-[#050b18dd] backdrop-blur-2xl w-full shadow-2xl">
+        <div class="flex flex-col px-5 py-5 gap-3">
+            <!-- Home -->
+            <a href="/" class="py-2 text-base font-bold uppercase tracking-wide text-slate-200 hover:text-orange-400 transition flex items-center gap-3">
+                <i class="fa-solid fa-house w-5"></i> Home
+            </a>
+            
+            <!-- Leaderboards Dropdown -->
+            <div class="mobile-dropdown-item">
+                <button class="mobile-collapse-btn w-full flex justify-between items-center py-2 text-base font-bold uppercase tracking-wide text-slate-200 hover:text-orange-400 transition">
+                    <span><i class="fa-solid fa-chart-line mr-3"></i> Leaderboards</span>
+                    <i class="fa-solid fa-chevron-down text-sm transition-transform"></i>
+                </button>
+                <div class="mobile-submenu mt-1 ml-6 pl-2 border-l border-orange-500/30">
+                    <a href="/leaderboards/global" class="flex items-center gap-2 py-2 text-sm text-slate-300 hover:text-orange-400"><i class="fa-solid fa-globe w-4"></i> Global Rankings</a>
+                    <a href="/leaderboards/teams" class="flex items-center gap-2 py-2 text-sm text-slate-300 hover:text-orange-400"><i class="fa-solid fa-people-group w-4"></i> Team Standings</a>
+                    <a href="/leaderboards/season" class="flex items-center gap-2 py-2 text-sm text-slate-300 hover:text-orange-400"><i class="fa-regular fa-calendar-alt w-4"></i> Season 9</a>
+                    <a href="/leaderboards/historical" class="flex items-center gap-2 py-2 text-sm text-slate-300 hover:text-orange-400"><i class="fa-solid fa-history w-4"></i> Historical</a>
+                </div>
+            </div>
+
+            <!-- Race category removed from mobile -->
+
+            <!-- Stats Dropdown -->
+            <div class="mobile-dropdown-item">
+                <button class="mobile-collapse-btn w-full flex justify-between items-center py-2 text-base font-bold uppercase tracking-wide text-slate-200 hover:text-orange-400 transition">
+                    <span><i class="fa-solid fa-chart-simple mr-3"></i> Stats</span>
+                    <i class="fa-solid fa-chevron-down text-sm transition-transform"></i>
+                </button>
+                <div class="mobile-submenu mt-1 ml-6 pl-2 border-l border-orange-500/30">
+                    <a href="/stats/dashboard" class="flex items-center gap-2 py-2 text-sm text-slate-300 hover:text-orange-400"><i class="fa-solid fa-chart-pie w-4"></i> Performance Hub</a>
+                    <a href="/stats/teams" class="flex items-center gap-2 py-2 text-sm text-slate-300 hover:text-orange-400"><i class="fa-solid fa-users w-4"></i> Team Analytics</a>
+                    <a href="/stats/racers" class="flex items-center gap-2 py-2 text-sm text-slate-300 hover:text-orange-400"><i class="fa-solid fa-user-astronaut w-4"></i> Racer Deep Dive</a>
+                </div>
+            </div>
+            
+            <!-- Competitions -->
+            <a href="/competitions" class="py-2 text-base font-bold uppercase tracking-wide text-slate-200 hover:text-orange-400 transition flex items-center gap-3">
+                <i class="fa-solid fa-trophy w-5"></i> Competitions
+            </a>
+            
+            <!-- Community -->
+            <a href="/community" class="py-2 text-base font-bold uppercase tracking-wide text-slate-200 hover:text-orange-400 transition flex items-center gap-3">
+                <i class="fa-brands fa-discord w-5"></i> Community Hub
+            </a>
+            
+            <hr class="border-white/10 my-1">
+            
+            <div class="flex flex-col gap-3 pt-2">
+                <a href="/discord/login" class="text-center py-3 rounded-xl border border-[#5865F2] bg-[#23272A] font-bold flex items-center justify-center gap-2 hover:bg-[#5865F2] hover:text-white transition">
+                    <i class="fa-brands fa-discord"></i> Login with Discord
+                </a>
+                <a href="/signup" class="text-center py-3 rounded-xl bg-gradient-to-r from-green-500 to-blue-600 font-black tracking-wide flex items-center justify-center gap-2 hover:shadow-[0_0_15px_#38bdf8] transition">
+                    <i class="fa-solid fa-user-plus"></i> Sign Up
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<style>
+    /* Dropdown menu styling */
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 12px);
+            left: 0;
+            background: #101624;
+            backdrop-filter: blur(20px);
+            border: 1.5px solid #334155;
+            border-radius: 18px;
+            min-width: 260px;
+            padding: 1.1rem 0.5rem 1.1rem 0.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            z-index: 100;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.7), 0 0 0 1px #334155;
+        }
+
+    .dropdown:hover .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.7rem 1.2rem;
+            font-size: 1rem;
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: 0.1px;
+            color: #cbd5e1;
+            transition: background 0.18s, color 0.18s, transform 0.18s;
+            border-left: none;
+            border-radius: 8px;
+            margin-bottom: 0.1rem;
+        }
+
+        .dropdown-menu a:last-child {
+            margin-bottom: 0;
+        }
+
+        .dropdown-menu a i {
+            width: 1.2rem;
+            font-size: 1rem;
+            color: #94a3b8;
+            flex-shrink: 0;
+        }
+
+        .dropdown-menu a:hover {
+            background: #181f2e;
+            color: #fff;
+            transform: translateX(3px) scale(1.01);
+            box-shadow: none;
+        }
+
+    /* Mobile submenu animations */
+    .mobile-submenu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        border-radius: 16px;
+    }
+
+    .mobile-submenu.open {
+        max-height: 400px;
+    }
+
+    .mobile-collapse-btn .fa-chevron-down {
+        transition: transform 0.2s ease;
+    }
+</style>
+
+<script>
+    (function() {
+        // Mobile menu toggle
+        const trigger = document.getElementById('mobile-trigger');
+        const drawer = document.getElementById('mobile-drawer');
+        if(trigger && drawer) {
+            trigger.addEventListener('click', () => {
+                const isHidden = drawer.classList.contains('hidden');
+                if(isHidden) {
+                    drawer.classList.remove('hidden');
+                    trigger.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                } else {
+                    drawer.classList.add('hidden');
+                    trigger.innerHTML = '<i class="fa-solid fa-bars-staggered"></i>';
+                }
+            });
+        }
+
+        // Mobile dropdown accordion logic
+        const collapseBtns = document.querySelectorAll('.mobile-collapse-btn');
+        collapseBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const parentItem = btn.closest('.mobile-dropdown-item');
+                if(!parentItem) return;
+                const submenu = parentItem.querySelector('.mobile-submenu');
+                const chevron = btn.querySelector('.fa-chevron-down');
+                if(submenu) {
+                    submenu.classList.toggle('open');
+                    if(chevron) {
+                        if(submenu.classList.contains('open')) {
+                            chevron.style.transform = 'rotate(180deg)';
+                        } else {
+                            chevron.style.transform = 'rotate(0deg)';
+                        }
+                    }
+                }
+            });
+        });
+
+        // Close mobile drawer on window resize if becomes desktop
+        window.addEventListener('resize', function() {
+            if(window.innerWidth >= 768) {
+                if(drawer && !drawer.classList.contains('hidden')) {
+                    drawer.classList.add('hidden');
+                    if(trigger) trigger.innerHTML = '<i class="fa-solid fa-bars-staggered"></i>';
+                }
+            }
+        });
+    })();
+</script>

@@ -18,12 +18,13 @@ def fetch_team_data_from_api(tag):
         return None 
      
     return data if isinstance(data, dict) and data.get("status") == "OK" else None
- 
+    
+    
 def build_activity_history(member_snapshots, hours=24):
     """
     Given a list of member snapshots (each with 'lastActivity'),
     return an array of counts for each hour in the last `hours` hours.
-    """
+    """ 
     now = int(time.time())
     hour_bins = [0] * hours
     for snap in member_snapshots:

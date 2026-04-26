@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Competitions | MAGMAL</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #050b18;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(100, 116, 139, 0.3);
+            box-shadow: 0 0 20px rgba(100, 116, 139, 0.1);
+        }
+
+        .competition-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .competition-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(249, 115, 22, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.85rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 2rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .status-active {
+            background: rgba(16, 185, 129, 0.15);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .status-upcoming {
+            background: rgba(249, 115, 22, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(249, 115, 22, 0.3);
+        }
+
+        .status-completed {
+            background: rgba(100, 116, 139, 0.15);
+            color: #cbd5e1;
+            border: 1px solid rgba(100, 116, 139, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            box-shadow: 0 4px 14px 0 rgba(249,115,22,0.4);
+        }
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(249,115,22,0.5);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #334155, #1e293b);
+            box-shadow: 0 4px 14px 0 rgba(51,65,85,0.4);
+        }
+
+        .delete-btn {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .delete-btn:hover {
+            background: rgba(239, 68, 68, 0.4);
+            border-color: rgba(239, 68, 68, 0.6);
+            transform: scale(1.05);
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(249, 115, 22, 0.3);
+            border-radius: 50%;
+            border-top-color: #f97316;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Tab styling */
+        .tab-button {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tab-button.active {
+            background: rgba(51, 65, 85, 0.7);
+            color: #cbd5e1;
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 2px;
+            background: linear-gradient(90deg, #f97316, #ea580c);
+            border-radius: 2px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Count badges */
+        .count-badge {
+            background: rgba(249, 115, 22, 0.2);
+            color: #f97316;
+            border-radius: 9999px;
+            padding: 0.15rem 0.6rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-left: 0.5rem;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+    
+    <div class="cyber-grid"></div>
+
+    <main class="max-w-7xl mx-auto px-6 py-12 relative z-10">
+        
+        <!-- Header -->
+        <div class="mb-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-black tracking-tight bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent">
+                        My Competitions
+                    </h1>
+                    <p class="text-slate-400 mt-2">Manage and track all your created competitions</p>
+                </div>
+                <a href="/competition/team/create/" class="btn-primary px-6 py-3 rounded-xl font-black text-sm uppercase tracking-wider flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-plus"></i> Create New Competition
+                </a>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading-state" class="glass-card p-12 text-center">
+            <div class="loading-spinner mx-auto mb-4"></div>
+            <p class="text-slate-400">Loading your competitions...</p>
+        </div>
+
+        <!-- Main Content (hidden until loaded) -->
+        <div id="main-content" style="display: none;">
+            
+            <!-- Tab Navigation -->
+            <div class="flex gap-2 bg-slate-900/50 w-fit p-1.5 rounded-xl border border-white/5 mb-6">
+                <button class="tab-button active px-6 py-2 rounded-lg font-bold text-sm transition" data-tab="active">
+                    <i class="fa-solid fa-play mr-2"></i> Active
+                    <span id="active-count" class="count-badge">0</span>
+                </button>
+                <button class="tab-button px-6 py-2 rounded-lg font-bold text-sm transition" data-tab="upcoming">
+                    <i class="fa-solid fa-calendar mr-2"></i> Upcoming
+                    <span id="upcoming-count" class="count-badge">0</span>
+                </button>
+                <button class="tab-button px-6 py-2 rounded-lg font-bold text-sm transition" data-tab="completed">
+                    <i class="fa-solid fa-check-circle mr-2"></i> Completed
+                    <span id="completed-count" class="count-badge">0</span>
+                </button>
+            </div>
+
+            <!-- Active Competitions Tab -->
+            <div id="tab-active" class="tab-content active">
+                <div id="active-competitions" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Competitions will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Upcoming Competitions Tab -->
+            <div id="tab-upcoming" class="tab-content">
+                <div id="upcoming-competitions" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Competitions will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Completed Competitions Tab -->
+            <div id="tab-completed" class="tab-content">
+                <div id="completed-competitions" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Competitions will be loaded here -->
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center" style="display: none;">
+        <div class="glass-card p-6 max-w-md w-full mx-4 transform transition-all">
+            <div class="text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-red-500/20 flex items-center justify-center">
+                    <i class="fa-solid fa-trash-alt text-3xl text-red-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Delete Competition?</h3>
+                <p class="text-slate-400 mb-4">Are you sure you want to delete "<span id="delete-comp-name"></span>"? This action cannot be undone.</p>
+                <div class="flex gap-3">
+                    <button id="cancel-delete" class="flex-1 px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 transition font-bold">
+                        Cancel
+                    </button>
+                    <button id="confirm-delete" class="flex-1 px-4 py-2 rounded-lg bg-red-500 hover:bg-red-600 transition font-bold">
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let competitionsData = {
+            active: [],
+            upcoming: [],
+            completed: []
+        };
+        let compToDelete = null;
+
+        // Fetch competitions from API
+        async function fetchMyCompetitions() {
+            try {
+                const response = await fetch('/api/competitions/my');
+                const data = await response.json();
+                
+                if (data.status === 'OK') {
+                    // Separate competitions by status
+                    const now = Math.floor(Date.now() / 1000);
+                    
+                    competitionsData = {
+                        active: [],
+                        upcoming: [],
+                        completed: []
+                    };
+                    
+                    for (const comp of data.competitions) {
+                        const startTime = comp.start_time;
+                        const endTime = comp.end_time;
+                        
+                        if (comp.ended || endTime < now) {
+                            competitionsData.completed.push(comp);
+                        } else if (startTime > now) {
+                            competitionsData.upcoming.push(comp);
+                        } else if (startTime <= now && endTime >= now) {
+                            competitionsData.active.push(comp);
+                        }
+                    }
+                    
+                    // Update count badges
+                    document.getElementById('active-count').textContent = competitionsData.active.length;
+                    document.getElementById('upcoming-count').textContent = competitionsData.upcoming.length;
+                    document.getElementById('completed-count').textContent = competitionsData.completed.length;
+                    
+                    // Render all tabs
+                    renderActiveCompetitions();
+                    renderUpcomingCompetitions();
+                    renderCompletedCompetitions();
+                    
+                    // Hide loading, show content
+                    document.getElementById('loading-state').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                } else {
+                    throw new Error(data.error || 'Failed to load competitions');
+                }
+            } catch (error) {
+                console.error('Error fetching competitions:', error);
+                document.getElementById('loading-state').innerHTML = `
+                    <div class="text-center">
+                        <i class="fa-solid fa-circle-exclamation text-5xl text-red-400 mb-4"></i>
+                        <p class="text-red-400 font-bold">Failed to load competitions</p>
+                        <p class="text-slate-400 text-sm mt-2">${error.message}</p>
+                        <button onclick="location.reload()" class="mt-4 px-4 py-2 bg-orange-500 rounded-lg font-bold">
+                            Try Again
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // Format time remaining
+        function formatTimeRemaining(endTime) {
+            const now = Math.floor(Date.now() / 1000);
+            const remaining = endTime - now;
+            
+            if (remaining <= 0) return 'Ended';
+            
+            const days = Math.floor(remaining / 86400);
+            const hours = Math.floor((remaining % 86400) / 3600);
+            const minutes = Math.floor((remaining % 3600) / 60);
+            
+            if (days > 0) return `${days}d ${hours}h remaining`;
+            if (hours > 0) return `${hours}h ${minutes}m remaining`;
+            return `${minutes}m remaining`;
+        }
+
+        // Format time until start
+        function formatTimeUntilStart(startTime) {
+            const now = Math.floor(Date.now() / 1000);
+            const until = startTime - now;
+            
+            if (until <= 0) return 'Starting soon';
+            
+            const days = Math.floor(until / 86400);
+            const hours = Math.floor((until % 86400) / 3600);
+            const minutes = Math.floor((until % 3600) / 60);
+            
+            if (days > 0) return `Starts in ${days}d ${hours}h`;
+            if (hours > 0) return `Starts in ${hours}h ${minutes}m`;
+            return `Starts in ${minutes}m`;
+        }
+
+        // Format date
+        function formatDate(timestamp) {
+            const date = new Date(timestamp * 1000);
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        // Format time
+        function formatTime(timestamp) {
+            const date = new Date(timestamp * 1000);
+            return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Render competition card
+        function renderCompetitionCard(comp, status) {
+            const startDate = formatDate(comp.start_time);
+            const startTime = formatTime(comp.start_time);
+            const endDate = formatDate(comp.end_time);
+            
+            let statusBadge = '';
+            let timeInfo = '';
+            
+            if (status === 'active') {
+                statusBadge = '<span class="status-badge status-active"><span class="live-dot"></span> LIVE</span>';
+                timeInfo = `<div class="text-xs text-emerald-400"><i class="fa-regular fa-clock mr-1"></i> ${formatTimeRemaining(comp.end_time)}</div>`;
+            } else if (status === 'upcoming') {
+                statusBadge = '<span class="status-badge status-upcoming"><i class="fa-regular fa-calendar mr-1"></i> UPCOMING</span>';
+                timeInfo = `<div class="text-xs text-amber-400"><i class="fa-regular fa-hourglass-half mr-1"></i> ${formatTimeUntilStart(comp.start_time)}</div>`;
+            } else {
+                statusBadge = '<span class="status-badge status-completed"><i class="fa-solid fa-check-circle mr-1"></i> COMPLETED</span>';
+                timeInfo = `<div class="text-xs text-slate-500"><i class="fa-regular fa-calendar-check mr-1"></i> Ended ${endDate}</div>`;
+            }
+            
+            // Get team tag from comp_id (format: teamtag_timestamp)
+            const teamTag = comp.comp_id.split('_')[0].toUpperCase();
+            
+            return `
+                <div class="competition-card p-5 relative group" data-comp-id="${comp.comp_id}">
+                    <div class="flex justify-between items-start mb-3">
+                        ${statusBadge}
+                        <button class="delete-btn text-red-400 px-2 py-1 rounded-lg text-sm font-bold opacity-0 group-hover:opacity-100 transition-all" onclick="event.stopPropagation(); showDeleteModal('${comp.comp_id}', '${teamTag}')">
+                            <i class="fa-solid fa-trash-alt"></i> Delete
+                        </button>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h3 class="text-xl font-black text-white mb-1">${teamTag}</h3>
+                        <p class="text-slate-400 text-sm line-clamp-2">${comp.description || 'No description provided'}</p>
+                    </div>
+                    
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-center gap-2 text-slate-400">
+                            <i class="fa-regular fa-calendar w-4"></i>
+                            <span>${startDate} at ${startTime}</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-slate-400">
+                            <i class="fa-regular fa-flag-checkered w-4"></i>
+                            <span>Ends ${endDate}</span>
+                        </div>
+                        ${timeInfo}
+                    </div>
+                    
+                    <div class="mt-4 pt-3 border-t border-white/10">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-slate-500">
+                                <i class="fa-regular fa-clock mr-1"></i> Created ${formatDate(comp.created_at || comp.start_time)}
+                            </span>
+                            <span class="text-orange-400 text-sm font-bold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                                View Details <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render empty state
+        function renderEmptyState(type) {
+            const icons = {
+                active: '<i class="fa-solid fa-play-circle text-6xl text-slate-600 mb-4"></i>',
+                upcoming: '<i class="fa-solid fa-calendar-week text-6xl text-slate-600 mb-4"></i>',
+                completed: '<i class="fa-solid fa-trophy text-6xl text-slate-600 mb-4"></i>'
+            };
+            
+            const messages = {
+                active: 'No active competitions right now',
+                upcoming: 'No upcoming competitions scheduled',
+                completed: 'No completed competitions yet'
+            };
+            
+            const suggestions = {
+                active: 'Create a new competition to get started!',
+                upcoming: 'Create a competition and set a future start time',
+                completed: 'Your completed competitions will appear here'
+            };
+            
+            return `
+                <div class="empty-state glass-card col-span-full">
+                    ${icons[type]}
+                    <p class="text-slate-400 font-bold text-lg mb-2">${messages[type]}</p>
+                    <p class="text-slate-500 text-sm">${suggestions[type]}</p>
+                    <a href="/competition/team/create/" class="inline-block mt-4 px-4 py-2 bg-orange-500/20 hover:bg-orange-500/30 rounded-lg text-orange-400 transition">
+                        <i class="fa-solid fa-plus mr-2"></i> Create Competition
+                    </a>
+                </div>
+            `;
+        }
+
+        // Render active competitions
+        function renderActiveCompetitions() {
+            const container = document.getElementById('active-competitions');
+            if (competitionsData.active.length === 0) {
+                container.innerHTML = renderEmptyState('active');
+                return;
+            }
+            
+            container.innerHTML = competitionsData.active.map(comp => 
+                renderCompetitionCard(comp, 'active')
+            ).join('');
+            
+            // Add click handlers
+            document.querySelectorAll('#active-competitions .competition-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const compId = card.dataset.compId;
+                    window.location.href = `/competitions/${compId}`;
+                });
+            });
+        }
+
+        // Render upcoming competitions
+        function renderUpcomingCompetitions() {
+            const container = document.getElementById('upcoming-competitions');
+            if (competitionsData.upcoming.length === 0) {
+                container.innerHTML = renderEmptyState('upcoming');
+                return;
+            }
+            
+            // Sort by start time (closest first)
+            const sorted = [...competitionsData.upcoming].sort((a, b) => a.start_time - b.start_time);
+            
+            container.innerHTML = sorted.map(comp => 
+                renderCompetitionCard(comp, 'upcoming')
+            ).join('');
+            
+            document.querySelectorAll('#upcoming-competitions .competition-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const compId = card.dataset.compId;
+                    window.location.href = `/competitions/${compId}`;
+                });
+            });
+        }
+
+        // Render completed competitions
+        function renderCompletedCompetitions() {
+            const container = document.getElementById('completed-competitions');
+            if (competitionsData.completed.length === 0) {
+                container.innerHTML = renderEmptyState('completed');
+                return;
+            }
+            
+            // Sort by end time (most recent first)
+            const sorted = [...competitionsData.completed].sort((a, b) => b.end_time - a.end_time);
+            
+            container.innerHTML = sorted.map(comp => 
+                renderCompetitionCard(comp, 'completed')
+            ).join('');
+            
+            document.querySelectorAll('#completed-competitions .competition-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const compId = card.dataset.compId;
+                    window.location.href = `/competitions/${compId}`;
+                });
+            });
+        }
+
+        // Show delete confirmation modal
+        function showDeleteModal(compId, compName) {
+            compToDelete = compId;
+            document.getElementById('delete-comp-name').textContent = compName;
+            document.getElementById('delete-modal').style.display = 'flex';
+        }
+
+        // Delete competition
+        async function deleteCompetition() {
+            if (!compToDelete) return;
+            
+            try {
+                const response = await fetch(`/api/competition/${compToDelete}`, {
+                    method: 'DELETE'
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'OK') {
+                    // Close modal
+                    document.getElementById('delete-modal').style.display = 'none';
+                    
+                    // Show success toast
+                    showToast('Competition deleted successfully!', 'success');
+                    
+                    // Refresh the list
+                    await fetchMyCompetitions();
+                } else {
+                    throw new Error(data.error || 'Failed to delete');
+                }
+            } catch (error) {
+                console.error('Error deleting competition:', error);
+                showToast('Failed to delete competition', 'error');
+                document.getElementById('delete-modal').style.display = 'none';
+            }
+            
+            compToDelete = null;
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-6 right-6 px-4 py-2 rounded-lg shadow-lg z-50 animate-pulse ${
+                type === 'success' ? 'bg-green-500' : 'bg-red-500'
+            } text-white`;
+            toast.innerHTML = `<i class="fa-solid fa-${type === 'success' ? 'check' : 'exclamation-triangle'} mr-2"></i> ${message}`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Tab switching
+        function initTabs() {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabId = button.getAttribute('data-tab');
+                    
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    document.getElementById(`tab-${tabId}`).classList.add('active');
+                });
+            });
+        }
+
+        // Modal handlers
+        function initModal() {
+            document.getElementById('cancel-delete').addEventListener('click', () => {
+                document.getElementById('delete-modal').style.display = 'none';
+                compToDelete = null;
+            });
+            
+            document.getElementById('confirm-delete').addEventListener('click', deleteCompetition);
+            
+            // Close modal when clicking outside
+            document.getElementById('delete-modal').addEventListener('click', (e) => {
+                if (e.target === document.getElementById('delete-modal')) {
+                    document.getElementById('delete-modal').style.display = 'none';
+                    compToDelete = null;
+                }
+            });
+        }
+
+        // Initialize page
+        async function init() {
+            initTabs();
+            initModal();
+            await fetchMyCompetitions();
+            
+            // Auto-refresh active competitions every 60 seconds
+            setInterval(async () => {
+                const activeTab = document.querySelector('.tab-button.active').getAttribute('data-tab');
+                await fetchMyCompetitions();
+                // Re-activate the current tab
+                document.querySelector(`.tab-button[data-tab="${activeTab}"]`).click();
+            }, 60000);
+        }
+
+        init();
+    </script>
+
+    <style>
+        .live-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #10b981;
+            box-shadow: 0 0 10px #10b981;
+            margin-right: 6px;
+            animation: pulse-dot 1.5s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+
+</body>
+</html>

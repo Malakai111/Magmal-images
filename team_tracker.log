@@ -1805,3 +1805,58 @@
 2026-03-15 15:52:10,258 - INFO -  * Restarting with stat
 2026-03-16 06:39:51,641 - INFO -  * Restarting with stat
 2026-03-16 06:56:01,623 - INFO -  * Restarting with stat
+2026-04-06 21:25:20,490 - INFO - Starting tracker. Check interval: 600 seconds
+2026-04-06 21:25:20,497 - ERROR - Error decoding competitions JSON: Expecting value: line 1 column 1 (char 0)
+2026-04-06 21:25:20,535 - WARNING -  * Debugger is active!
+2026-04-06 21:25:20,541 - INFO -  * Debugger PIN: 748-550-297
+2026-04-06 21:33:06,883 - INFO -  * Detected change in 'c:\\Users\\Almig\\OneDrive\\Documents\\Desktop\\Magmal-Website\\competition_backend.py', reloading
+2026-04-06 21:35:59,045 - INFO - Starting tracker. Check interval: 600 seconds
+2026-04-06 21:35:59,045 - ERROR - Error decoding competitions JSON: Expecting value: line 1 column 1 (char 0)
+2026-04-06 21:35:59,086 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8000
+ * Running on http://192.168.1.18:8000
+2026-04-06 21:35:59,086 - INFO - [33mPress CTRL+C to quit[0m
+2026-04-06 21:35:59,088 - INFO -  * Restarting with stat
+2026-04-06 21:35:59,523 - INFO - Starting tracker. Check interval: 600 seconds
+2026-04-06 21:35:59,525 - ERROR - Error decoding competitions JSON: Expecting value: line 1 column 1 (char 0)
+2026-04-06 21:35:59,541 - WARNING -  * Debugger is active!
+2026-04-06 21:35:59,545 - INFO -  * Debugger PIN: 748-550-297
+2026-04-06 21:36:33,197 - INFO -  * Detected change in 'c:\\Users\\Almig\\OneDrive\\Documents\\Desktop\\Magmal-Website\\app.py', reloading
+2026-04-06 21:36:33,265 - INFO -  * Restarting with stat
+2026-04-06 21:36:33,679 - INFO - Starting tracker. Check interval: 600 seconds
+2026-04-06 21:36:33,680 - INFO - Competition updater thread started
+2026-04-06 21:36:33,680 - ERROR - Error decoding competitions JSON: Expecting value: line 1 column 1 (char 0)
+2026-04-06 21:36:33,680 - ERROR - Error decoding competitions JSON: Expecting value: line 1 column 1 (char 0)
+2026-04-06 21:36:33,698 - WARNING -  * Debugger is active!
+2026-04-06 21:36:33,702 - INFO -  * Debugger PIN: 748-550-297
+2026-04-06 21:36:46,875 - INFO -  * Detected change in 'c:\\Users\\Almig\\OneDrive\\Documents\\Desktop\\Magmal-Website\\app.py', reloading
+2026-04-06 21:36:46,919 - INFO -  * Restarting with stat
+2026-04-06 21:36:47,402 - INFO - Starting tracker. Check interval: 600 seconds
+2026-04-06 21:36:47,403 - INFO - Competition updater thread started
+2026-04-06 21:36:47,403 - ERROR - Error decoding competitions JSON: Expecting value: line 1 column 1 (char 0)
+2026-04-06 21:36:47,403 - ERROR - Error decoding competitions JSON: Expecting value: line 1 column 1 (char 0)
+2026-04-06 21:36:47,419 - WARNING -  * Debugger is active!
+2026-04-06 21:36:47,422 - INFO -  * Debugger PIN: 748-550-297
+2026-04-06 21:37:26,124 - INFO -  * Detected change in 'c:\\Users\\Almig\\OneDrive\\Documents\\Desktop\\Magmal-Website\\app.py', reloading
+2026-04-06 21:37:26,215 - INFO -  * Restarting with stat
+2026-04-06 21:37:33,536 - INFO - Starting tracker. Check interval: 600 seconds
+2026-04-06 21:37:33,537 - INFO - Competition updater thread started
+2026-04-06 21:37:33,537 - ERROR - Error decoding competitions JSON: Expecting value: line 1 column 1 (char 0)
+2026-04-06 21:37:33,537 - ERROR - Error decoding competitions JSON: Expecting value: line 1 column 1 (char 0)
+2026-04-06 21:37:33,568 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8000
+ * Running on http://192.168.1.18:8000
+2026-04-06 21:37:33,568 - INFO - [33mPress CTRL+C to quit[0m
+2026-04-06 21:37:33,570 - INFO -  * Restarting with stat
+2026-04-06 21:37:34,061 - INFO - Starting tracker. Check interval: 600 seconds
+2026-04-06 21:37:34,062 - INFO - Competition updater thread started
+2026-04-06 21:37:34,063 - ERROR - Error decoding competitions JSON: Expecting value: line 1 column 1 (char 0)
+2026-04-06 21:37:34,064 - ERROR - Error decoding competitions JSON: Expecting value: line 1 column 1 (char 0)
+2026-04-06 21:37:34,085 - WARNING -  * Debugger is active!
+2026-04-06 21:37:34,088 - INFO -  * Debugger PIN: 748-550-297
+2026-04-06 21:38:33,541 - ERROR - Error decoding competitions JSON: Expecting value: line 1 column 1 (char 0)
+2026-04-06 21:38:34,066 - ERROR - Error decoding competitions JSON: Expecting value: line 1 column 1 (char 0)
+2026-04-06 21:39:33,544 - ERROR - Error decoding competitions JSON: Expecting value: line 1 column 1 (char 0)
+2026-04-06 21:39:34,068 - ERROR - Error decoding competitions JSON: Expecting value: line 1 column 1 (char 0)

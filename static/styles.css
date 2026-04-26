@@ -1,3 +1,13 @@
+/* Disabled car image style */
+.car-img-disabled {
+    filter: grayscale(1) brightness(0.5) opacity(0.6);
+}
+
+/* Red username for users not in team */
+.racer-name-left {
+    color: #ef4444 !important; /* Tailwind red-500 */
+    font-weight: bold;
+}
 /* Dropdown hover and icon animation fix */
 .group.dropdown-active > .absolute {
     opacity: 1 !important;
