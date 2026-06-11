@@ -132346,3 +132346,24 @@
 2026-06-10 23:43:12,005 - INFO - 127.0.0.1 - - [10/Jun/2026 23:43:12] "[36mGET /static/styles.css HTTP/1.1[0m" 304 -
 2026-06-10 23:43:12,419 - INFO - 127.0.0.1 - - [10/Jun/2026 23:43:12] "[33mGET /static/js/rain-effect.js HTTP/1.1[0m" 404 -
 2026-06-10 23:43:12,438 - INFO - 127.0.0.1 - - [10/Jun/2026 23:43:12] "GET /api/news/latest HTTP/1.1" 200 -
+2026-06-10 23:44:12,501 - INFO - 127.0.0.1 - - [10/Jun/2026 23:44:12] "GET /api/news/latest HTTP/1.1" 200 -
+2026-06-10 23:45:12,934 - INFO - 127.0.0.1 - - [10/Jun/2026 23:45:12] "GET /api/news/latest HTTP/1.1" 200 -
+2026-06-10 23:46:12,956 - INFO - 127.0.0.1 - - [10/Jun/2026 23:46:12] "GET /api/news/latest HTTP/1.1" 200 -
+2026-06-10 23:47:12,927 - INFO - 127.0.0.1 - - [10/Jun/2026 23:47:12] "GET /api/news/latest HTTP/1.1" 200 -
+2026-06-10 23:48:12,438 - INFO - 127.0.0.1 - - [10/Jun/2026 23:48:12] "GET /api/news/latest HTTP/1.1" 200 -
+2026-06-11 00:01:47,673 - INFO - 127.0.0.1 - - [11/Jun/2026 00:01:47] "[32mGET /discord/callback?code=ySSvZl27A6Nqx0yS2siunR5DsXJd2p HTTP/1.1[0m" 302 -
+2026-06-11 00:01:47,724 - INFO - 127.0.0.1 - - [11/Jun/2026 00:01:47] "GET / HTTP/1.1" 200 -
+2026-06-11 00:01:47,966 - INFO - 127.0.0.1 - - [11/Jun/2026 00:01:47] "[36mGET /static/styles.css HTTP/1.1[0m" 304 -
+2026-06-11 00:01:49,850 - INFO - 127.0.0.1 - - [11/Jun/2026 00:01:49] "[33mGET /static/js/rain-effect.js HTTP/1.1[0m" 404 -
+2026-06-11 00:01:49,896 - INFO - 127.0.0.1 - - [11/Jun/2026 00:01:49] "GET /api/news/latest HTTP/1.1" 200 -
+2026-06-11 00:03:36,175 - INFO - 127.0.0.1 - - [11/Jun/2026 00:03:36] "[32mGET /discord/callback?code=7OT6O62DuMySY2Cxvmlxmw1umNdvVZ HTTP/1.1[0m" 302 -
+2026-06-11 00:03:36,261 - INFO - 127.0.0.1 - - [11/Jun/2026 00:03:36] "GET / HTTP/1.1" 200 -
+2026-06-11 00:03:36,598 - INFO - 127.0.0.1 - - [11/Jun/2026 00:03:36] "[36mGET /static/styles.css HTTP/1.1[0m" 304 -
+2026-06-11 00:03:38,167 - INFO - 127.0.0.1 - - [11/Jun/2026 00:03:38] "[33mGET /static/js/rain-effect.js HTTP/1.1[0m" 404 -
+2026-06-11 00:03:38,213 - INFO - 127.0.0.1 - - [11/Jun/2026 00:03:38] "GET /api/news/latest HTTP/1.1" 200 -
+2026-06-11 00:10:03,239 - INFO -  * Detected change in 'C:\\Users\\Almig\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\filelock\\_util.py', reloading
+2026-06-11 00:10:04,585 - INFO -  * Restarting with stat
+2026-06-11 00:10:09,842 - WARNING -  * Debugger is active!
+2026-06-11 00:10:09,890 - INFO -  * Debugger PIN: 138-053-244
+2026-06-11 01:18:01,683 - INFO -  * Detected change in 'C:\\Users\\Almig\\OneDrive\\Documents\\Desktop\\Magmal-Website\\discord_config.py', reloading
+2026-06-11 01:18:02,427 - INFO -  * Restarting with stat
