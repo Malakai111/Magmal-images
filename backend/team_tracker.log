@@ -132367,3 +132367,5 @@
 2026-06-11 00:10:09,890 - INFO -  * Debugger PIN: 138-053-244
 2026-06-11 01:18:01,683 - INFO -  * Detected change in 'C:\\Users\\Almig\\OneDrive\\Documents\\Desktop\\Magmal-Website\\discord_config.py', reloading
 2026-06-11 01:18:02,427 - INFO -  * Restarting with stat
+2026-06-11 01:18:04,704 - WARNING -  * Debugger is active!
+2026-06-11 01:18:04,712 - INFO -  * Debugger PIN: 138-053-244
