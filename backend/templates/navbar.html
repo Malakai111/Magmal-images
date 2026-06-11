@@ -1,4 +1,12 @@
-<nav class="nav-lux sticky top-0 z-50 w-full transition-all duration-200">
+
+<!-- Loading Spinner Overlay -->
+<div id="loading-spinner-overlay" style="position:fixed;z-index:9999;top:0;left:0;width:100vw;height:100vh;background:rgba(10,14,25,0.95);display:flex;align-items:center;justify-content:center;transition:opacity 0.4s;">
+    <div class="spinner">
+        <div class="lds-dual-ring"></div>
+    </div>
+</div>
+
+<nav class="nav-lux sticky top-0 z-50 w-full transition-all duration-200" style="border-bottom: 1px solid rgba(255, 140, 0, 0.2);">
     <div class="max-w-7xl mx-auto px-5 lg:px-8">
         <div class="flex items-center justify-between h-16 lg:h-20">
             <!-- Logo + Brand -->
@@ -23,26 +31,12 @@
                     <div class="dropdown-menu">
                         <a href="/leaderboards/global"><i class="fa-solid fa-globe"></i> Global Rankings</a>
                         <a href="/leaderboards/teams"><i class="fa-solid fa-people-group"></i> Team Standings</a>
-                        <a href="/leaderboards/season"><i class="fa-regular fa-calendar-alt"></i> Season 9</a>
+                        <a href="/leaderboard/hall_of_fame?all_time"><i class="fa-regular fa-calendar-alt"></i> Hall of Fame</a>
                         <a href="/leaderboards/historical"><i class="fa-solid fa-clock-rotate-left"></i> Historical Peaks</a>
                     </div>
                 </div>
 
                 <!-- Race category removed -->
-
-                <!-- Stats Dropdown -->
-                <div class="dropdown relative">
-                    <button class="text-sm font-bold uppercase tracking-wider text-slate-300 hover:text-orange-400 transition flex items-center gap-2">
-                        <i class="fa-solid fa-chart-simple"></i> Stats
-                        <i class="fa-solid fa-chevron-down text-[10px] ml-1 transition-transform duration-200 group-hover:rotate-180"></i>
-                    </button>
-                    <div class="dropdown-menu">
-                        <a href="/stats/dashboard"><i class="fa-solid fa-chart-pie"></i> Performance Hub</a>
-                        <a href="/stats/teams"><i class="fa-solid fa-users"></i> Team Analytics</a>
-                        <a href="/stats/racers"><i class="fa-solid fa-user-astronaut"></i> Racer Deep Dive</a>
-                        <a href="/stats/compare"><i class="fa-solid fa-scale-balanced"></i> Compare Racers</a>
-                    </div>
-                </div>
 
                 <!-- Competitions Dropdown -->
                 <div class="dropdown relative">
@@ -51,9 +45,24 @@
                         <i class="fa-solid fa-chevron-down text-[10px] ml-1 transition-transform duration-200 group-hover:rotate-180"></i>
                     </button>
                     <div class="dropdown-menu">
+                        <a href="/competitions/"><i class="fa-solid fa-list"></i> Competitions</a>
                         <a href="/competition/team/create/"><i class="fa-solid fa-people-group"></i> Team Competition</a>
                         <a href="/competitions/players"><i class="fa-solid fa-user"></i> Player Competition</a>
                     </div> 
+                </div>
+
+                <!-- Docs Dropdown -->
+                <div class="dropdown relative">
+                    <button class="text-sm font-bold uppercase tracking-wider text-slate-300 hover:text-orange-400 transition flex items-center gap-2">
+                        <i class="fa-solid fa-book"></i> Docs
+                        <i class="fa-solid fa-chevron-down text-[10px] ml-1 transition-transform duration-200 group-hover:rotate-180"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="/stats/dashboard"><i class="fa-solid fa-trophy"></i> Hall of Fame</a>
+                        <a href="/stats/teams"><i class="fa-solid fa-users"></i> Team Analytics</a>
+                        <a href="/stats/racers"><i class="fa-solid fa-user-astronaut"></i> Racer Deep Dive</a>
+                        <a href="/stats/compare"><i class="fa-solid fa-scale-balanced"></i> Compare Racers</a>
+                    </div>
                 </div>
 
                 <!-- Community -->
@@ -100,17 +109,22 @@
                 <div class="mobile-submenu mt-1 ml-6 pl-2 border-l border-orange-500/30">
                     <a href="/leaderboards/global" class="flex items-center gap-2 py-2 text-sm text-slate-300 hover:text-orange-400"><i class="fa-solid fa-globe w-4"></i> Global Rankings</a>
                     <a href="/leaderboards/teams" class="flex items-center gap-2 py-2 text-sm text-slate-300 hover:text-orange-400"><i class="fa-solid fa-people-group w-4"></i> Team Standings</a>
-                    <a href="/leaderboards/season" class="flex items-center gap-2 py-2 text-sm text-slate-300 hover:text-orange-400"><i class="fa-regular fa-calendar-alt w-4"></i> Season 9</a>
+                    <a href="/leaderboard/hall_of_fame?all_time" class="flex items-center gap-2 py-2 text-sm text-slate-300 hover:text-orange-400"><i class="fa-regular fa-calendar-alt w-4"></i> Hall of Fame</a>
                     <a href="/leaderboards/historical" class="flex items-center gap-2 py-2 text-sm text-slate-300 hover:text-orange-400"><i class="fa-solid fa-history w-4"></i> Historical</a>
                 </div>
             </div>
 
             <!-- Race category removed from mobile -->
 
-            <!-- Stats Dropdown -->
+            <!-- Competitions -->
+            <a href="/competitions/" class="py-2 text-base font-bold uppercase tracking-wide text-slate-200 hover:text-orange-400 transition flex items-center gap-3">
+                <i class="fa-solid fa-trophy w-5"></i> Competitions
+            </a>
+
+            <!-- Docs Dropdown -->
             <div class="mobile-dropdown-item">
                 <button class="mobile-collapse-btn w-full flex justify-between items-center py-2 text-base font-bold uppercase tracking-wide text-slate-200 hover:text-orange-400 transition">
-                    <span><i class="fa-solid fa-chart-simple mr-3"></i> Stats</span>
+                    <span><i class="fa-solid fa-book mr-3"></i> Docs</span>
                     <i class="fa-solid fa-chevron-down text-sm transition-transform"></i>
                 </button>
                 <div class="mobile-submenu mt-1 ml-6 pl-2 border-l border-orange-500/30">
@@ -119,11 +133,6 @@
                     <a href="/stats/racers" class="flex items-center gap-2 py-2 text-sm text-slate-300 hover:text-orange-400"><i class="fa-solid fa-user-astronaut w-4"></i> Racer Deep Dive</a>
                 </div>
             </div>
-            
-            <!-- Competitions -->
-            <a href="/competitions" class="py-2 text-base font-bold uppercase tracking-wide text-slate-200 hover:text-orange-400 transition flex items-center gap-3">
-                <i class="fa-solid fa-trophy w-5"></i> Competitions
-            </a>
             
             <!-- Community -->
             <a href="/community" class="py-2 text-base font-bold uppercase tracking-wide text-slate-200 hover:text-orange-400 transition flex items-center gap-3">
@@ -145,6 +154,35 @@
 </nav>
 
 <style>
+    /* Loading Spinner Styles */
+    #loading-spinner-overlay {
+        opacity: 1;
+        pointer-events: all;
+    }
+    #loading-spinner-overlay.hide {
+        opacity: 0;
+        pointer-events: none;
+    }
+    .lds-dual-ring {
+        display: inline-block;
+        width: 80px;
+        height: 80px;
+    }
+    .lds-dual-ring:after {
+        content: " ";
+        display: block;
+        width: 64px;
+        height: 64px;
+        margin: 8px;
+        border-radius: 50%;
+        border: 6px solid #ff8c00;
+        border-color: #ff8c00 transparent #ff8c00 transparent;
+        animation: lds-dual-ring 1.2s linear infinite;
+    }
+    @keyframes lds-dual-ring {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
     /* Dropdown menu styling */
         .dropdown-menu {
             position: absolute;
@@ -222,6 +260,17 @@
 </style>
 
 <script>
+    // Loading spinner logic
+    window.addEventListener('load', function() {
+        const spinner = document.getElementById('loading-spinner-overlay');
+        if (spinner) {
+            spinner.classList.add('hide');
+            setTimeout(() => {
+                if (spinner.parentNode) spinner.parentNode.removeChild(spinner);
+            }, 500);
+        }
+    });
+
     (function() {
         // Mobile menu toggle
         const trigger = document.getElementById('mobile-trigger');
@@ -271,4 +320,139 @@
             }
         });
     })();
+</script>
+<!-- Dynamic News Ticker Section -->
+<div id="news-ticker-container" class="max-w-7xl mx-auto px-6 mt-4 relative z-20">
+    <div id="news-ticker" class="magmal-card overflow-hidden border-l-4 border-l-orange-500 transition-all duration-500" style="display: none;">
+        <div class="flex items-center gap-3 px-5 py-3 bg-gradient-to-r from-orange-500/10 to-transparent">
+            <div class="flex items-center gap-2">
+                <span class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-orange-500"></span>
+                </span>
+                <i class="fas fa-bullhorn text-orange-400 text-lg"></i>
+                <span class="text-xs font-black uppercase tracking-wider text-orange-400">BREAKING</span>
+            </div>
+            <div class="flex-1 overflow-hidden">
+                <div class="news-content whitespace-nowrap animate-marquee">
+                    <span id="news-message" class="text-sm font-medium text-white"></span>
+                </div>
+            </div>
+            <button onclick="closeNews()" class="text-slate-400 hover:text-white transition-colors">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes marquee {
+        0% { transform: translateX(100%); }
+        100% { transform: translateX(-100%); }
+    }
+    
+    .animate-marquee {
+        animation: marquee 15s linear infinite;
+        display: inline-block;
+    }
+    
+    .animate-marquee:hover {
+        animation-play-state: paused;
+    }
+    
+    @keyframes blink-bg {
+        0%, 100% { background-color: rgba(249, 115, 22, 0.05); }
+        50% { background-color: rgba(249, 115, 22, 0.2); }
+    }
+    
+    .news-blinking {
+        animation: blink-bg 1s ease-in-out infinite;
+    }
+</style>
+
+<script>
+    // News data - you can fetch this from an API endpoint
+    let currentNews = null;
+    let newsInterval = null;
+    
+    async function fetchNews() {
+        try {
+            // Fetch from your backend API
+            const response = await fetch('/api/news/latest');
+            const data = await response.json();
+            
+            if (data.active && data.message) {
+                displayNews(data);
+            } else {
+                hideNews();
+            }
+        } catch (error) {
+            console.error('Failed to fetch news:', error);
+            // Fallback to localStorage or hardcoded if API fails
+            checkLocalNews();
+        }
+    }
+    
+    function displayNews(news) {
+        const container = document.getElementById('news-ticker');
+        const messageSpan = document.getElementById('news-message');
+        
+        if (container && messageSpan && news.message) {
+            messageSpan.textContent = news.message;
+            container.style.display = 'block';
+            
+            // Add blinking effect if urgent
+            if (news.is_urgent) {
+                container.classList.add('news-blinking');
+            } else {
+                container.classList.remove('news-blinking');
+            }
+            
+            // Store in localStorage when seen
+            localStorage.setItem('last_news_id', news.id);
+            localStorage.setItem('last_news_time', Date.now());
+        }
+    }
+    
+    function hideNews() {
+        const container = document.getElementById('news-ticker');
+        if (container) {
+            container.style.display = 'none';
+        }
+    }
+    
+    function closeNews() {
+        hideNews();
+        // Store that user dismissed current news
+        if (currentNews) {
+            localStorage.setItem(`dismissed_news_${currentNews.id}`, 'true');
+        }
+    }
+    
+    function checkLocalNews() {
+        // Fallback news from localStorage
+        const localNews = localStorage.getItem('news_message');
+        if (localNews) {
+            try {
+                const news = JSON.parse(localNews);
+                displayNews(news);
+            } catch(e) {}
+        }
+    }
+    
+    // Check for new news every 60 seconds
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchNews();
+            newsInterval = setInterval(fetchNews, 60000);
+        });
+    } else {
+        fetchNews();
+        newsInterval = setInterval(fetchNews, 60000);
+    }
+    
+    // Cleanup on page unload
+    window.addEventListener('beforeunload', () => {
+        if (newsInterval) clearInterval(newsInterval);
+    });
 </script>

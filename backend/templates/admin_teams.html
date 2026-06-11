@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-xl mx-auto mt-12 p-8 magmal-card">
+    <h1 class="text-2xl font-black mb-6">Admin: Track Teams for Season</h1>
+    <form method="POST" class="flex gap-4 mb-6">
+        <input type="text" name="team_tag" placeholder="Enter Team Tag" class="filter-dropdown w-64" required>
+        <button type="submit" class="bg-orange-500 text-white px-4 py-2 rounded font-bold">Add Team</button>
+    </form>
+    <h2 class="text-lg font-bold mb-2">Currently Tracked Teams</h2>
+    <ul class="mb-4">
+        {% for team in teams %}
+        <li class="flex items-center justify-between py-2 border-b border-white/10">
+            <span class="font-mono">{{ team }}</span>
+            <form method="POST" action="{{ url_for('admin.remove_team', team_tag=team) }}" style="display:inline;">
+                <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+            </form>
+        </li>
+        {% else %}
+        <li class="text-slate-500">No teams tracked yet.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

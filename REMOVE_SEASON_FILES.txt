@@ -1,0 +1,20 @@
+Remove all of the following season-related files and templates:
+
+backend/season_utils.py
+backend/season_fetcher.py
+backend/__pycache__/season_utils.cpython-313.pyc
+backend/__pycache__/season_backend.cpython-313.pyc
+backend/templates/admin_season.html
+backend/templates/season_tracker.html
+static/season.css
+static/season_banners/ (entire folder)
+
+Also remove all season-related code blocks from:
+backend/app.py
+backend/admin_panel.py
+backend/competition_backend.py
+
+And all season-related HTML blocks from:
+backend/templates/global_leaderboard.html
+backend/templates/leaderboard.html
+backend/templates/admin_teams.html

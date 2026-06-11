@@ -2,10 +2,8 @@ import time
 from datetime import datetime
 from typing import Dict, List, Any, Optional
 from .competition_backend import (
-    get_competition, 
-    update_competition_live, 
-    load_competitions, 
-    save_competitions,
+    get_competition,
+    update_competition,
     get_leaderboard
 )
 
@@ -39,7 +37,9 @@ def get_competition_view_data(comp_id: str, force_refresh: bool = False) -> Opti
     
     # Refresh with live data if active and requested
     if force_refresh and is_active:
-        competition = update_competition_live(competition)
+        from backend.resources.database import DBClient
+        db_client = DBClient()
+        competition = update_competition(competition, db_client)
         # Update local variables
         players = competition.get('players', [])
         other = competition.get('other', {})
@@ -148,60 +148,8 @@ def get_competition_view_data(comp_id: str, force_refresh: bool = False) -> Opti
     }
 
 
-def get_competitions_list_data(active_only: bool = False, team_tag: Optional[str] = None) -> List[Dict]:
-    """Get list of competitions for display - Database version"""
-    comps = load_competitions()
-    now = time.time()
-    
-    competitions_list = []
-    for comp in comps:
-        other = comp.get('other', {})
-        players = comp.get('players', [])
-        
-        comp_team_tag = other.get('team', '')
-        
-        # Filter by team tag if specified
-        if team_tag and comp_team_tag.upper() != team_tag.upper():
-            continue
-        
-        start_time = other.get('startcomptime', 0)
-        end_time = other.get('endcomptime', 0)
-        ended = other.get('ended', False)
-        
-        # Determine display status
-        if ended or end_time < now:
-            display_status = 'completed'
-            is_active = False
-        elif start_time > now:
-            display_status = 'scheduled'
-            is_active = False
-        else:
-            display_status = 'active'
-            is_active = True
-        
-        # Filter by active_only if needed
-        if active_only and not is_active:
-            continue
-        
-        total_participants = len(players)
-        total_points = sum(float(p.get('points', 0)) for p in players)
-        
-        competitions_list.append({
-            'comp_id': comp.get('compid'),
-            'team_tag': comp_team_tag,
-            'description': other.get('compdesc', 'No description'),
-            'author': other.get('author', 'Unknown'),
-            'start_time': start_time,
-            'end_time': end_time,
-            'start_time_formatted': datetime.fromtimestamp(start_time).strftime('%b %d, %Y') if start_time else 'N/A',
-            'end_time_formatted': datetime.fromtimestamp(end_time).strftime('%b %d, %Y') if end_time else 'N/A',
-            'status': display_status,
-            'active': is_active,
-            'public': other.get('public', True),
-            'total_participants': total_participants,
-            'total_points': int(total_points),
-            'duration_hours': other.get('totalduration', 0) / 3600 if other.get('totalduration') else 0
-        })
+def get_competitions_list_data(*args, **kwargs):
+    raise NotImplementedError("get_competitions_list_data is not implemented. Please update this function as needed.")
     
     # Sort: active first, then scheduled, then completed
     status_order = {'active': 0, 'scheduled': 1, 'completed': 2}

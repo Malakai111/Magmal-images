@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""
+""" 
 Fix script: Set accuracy to 0 for any player with 0 total races in all competitions.
-"""
-
+""" 
+  
 import sys
 import os
 

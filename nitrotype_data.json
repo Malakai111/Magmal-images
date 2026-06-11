@@ -6230,6 +6230,103 @@
       "enterSound": "sport",
       "price": 1200000,
       "lastModified": 1776631607
+    },
+    {
+      "id": 439,
+      "assetKey": "apollof",
+      "carID": 439,
+      "name": "Fonicci Apollo",
+      "shortDescription": "Leave your rivals completely in the dark.",
+      "longDescription": "Featuring a striking matte-black finish and golden sunbursts, this hypercar brings the power of the Greek god of light straight to the track.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "apollof_large.png",
+        "smallSrc": "apollof_small.png"
+      },
+      "enterSound": "sport",
+      "price": 4000000,
+      "lastModified": 1780200549
+    },
+    {
+      "id": 440,
+      "assetKey": "corsaimmortx",
+      "carID": 440,
+      "name": "Corsa Immortal X",
+      "shortDescription": "Reach for victory with ancient power and futuristic tech.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "corsaimmortx_large.png",
+        "smallSrc": "corsaimmortx_small.png"
+      },
+      "enterSound": "sport",
+      "price": 2000000,
+      "lastModified": 1780198119
+    },
+    {
+      "id": 441,
+      "assetKey": "golddddddtygfvm",
+      "carID": 441,
+      "name": "Blitz Goldrush",
+      "shortDescription": "Blind the competition with pure, 24-karat speed.",
+      "longDescription": "Flash your speed, secure the top spot, and leave your rivals chasing a golden blur.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "golddddddtygfvm_large.png",
+        "smallSrc": "golddddddtygfvm_small.png"
+      },
+      "enterSound": "sport",
+      "price": 2000000,
+      "lastModified": 1780198186
+    },
+    {
+      "id": 442,
+      "assetKey": "zeusasdfgh",
+      "carID": 442,
+      "name": "The Thunderstrike",
+      "shortDescription": "Command the lightning with this legendary machine built for storming the track.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "zeusasdfgh_large.png",
+        "smallSrc": "zeusasdfgh_small.png"
+      },
+      "enterSound": "sport",
+      "price": 3000000,
+      "lastModified": 1780198245
+    },
+    {
+      "id": 443,
+      "assetKey": "icarus",
+      "carID": 443,
+      "name": "The Icarus",
+      "shortDescription": "Fly too close to the finish line with a ride built to burn.",
+      "longDescription": "With solar-plated wings and an engine hotter than the sun, this ride is built for ultimate high-flyers. Just don't let your tires melt under pressure.",
+      "options": {
+        "rarity": "legendary",
+        "largeSrc": "icarus_large.png",
+        "smallSrc": "icarus_small.png",
+        "isAnimated": 1
+      },
+      "enterSound": "sport",
+      "price": 10000000,
+      "lastModified": 1780198312,
+      "publicKey": "08a48184cd8a2dbcbdc18457157ff6bcc9ac011c"
+    },
+    {
+      "id": 444,
+      "assetKey": "underworld",
+      "carID": 444,
+      "name": "Hades Eclipse",
+      "shortDescription": "Rule the track with a ride forged in the deepest shadows.",
+      "options": {
+        "rarity": "legendary",
+        "largeSrc": "underworld_large.png",
+        "smallSrc": "underworld_small.png",
+        "isAnimated": 1
+      },
+      "enterSound": "sport",
+      "price": 9999999,
+      "lastModified": 1780198361,
+      "publicKey": "a1416f2117cdb6b58253c31125fa437274699d66"
     }
   ],
   "LOOT": [
@@ -17883,6 +17980,198 @@
       },
       "price": 60000,
       "lastModified": 1776546265
+    },
+    {
+      "lootID": 1069,
+      "type": "sticker",
+      "name": "The Daily Grind",
+      "options": {
+        "src": "/images/loot/sticker_1780198416.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "The grind is eternal.",
+      "price": 50000,
+      "lastModified": 1780198417
+    },
+    {
+      "lootID": 1070,
+      "type": "sticker",
+      "name": "Shockingly Fast",
+      "options": {
+        "src": "/images/loot/sticker_1780198488.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "price": 20000,
+      "lastModified": 1780198488
+    },
+    {
+      "lootID": 1071,
+      "type": "sticker",
+      "name": "Surprise!",
+      "options": {
+        "src": "/images/loot/sticker_1780198545.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Other racers are in for a...",
+      "price": 30000,
+      "lastModified": 1780198545
+    },
+    {
+      "lootID": 1072,
+      "type": "sticker",
+      "name": "Good Luck ;)",
+      "options": {
+        "src": "/images/loot/sticker_1780198623.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Beware the River Styx!",
+      "price": 45000,
+      "lastModified": 1780198623
+    },
+    {
+      "lootID": 1073,
+      "type": "sticker",
+      "name": "Stopped Cold!",
+      "options": {
+        "src": "/images/loot/sticker_1780198652.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Freeze!!",
+      "price": 20000,
+      "lastModified": 1780198652
+    },
+    {
+      "lootID": 1074,
+      "type": "sticker",
+      "name": "Rise Again!",
+      "options": {
+        "src": "/images/loot/sticker_1780198702.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "You're never defeated!",
+      "price": 30000,
+      "lastModified": 1780198702
+    },
+    {
+      "lootID": 1075,
+      "type": "sticker",
+      "name": "BPM (Bolts Per Minute)",
+      "options": {
+        "src": "/images/loot/sticker_1780198748.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "King of the race and of the gods!",
+      "price": 45000,
+      "lastModified": 1780198748
+    },
+    {
+      "lootID": 1076,
+      "type": "title",
+      "name": "Spartan",
+      "options": {
+        "rarity": "rare"
+      },
+      "price": 20000,
+      "lastModified": 1780198829
+    },
+    {
+      "lootID": 1077,
+      "type": "title",
+      "name": "The Oracle",
+      "options": {
+        "rarity": "rare"
+      },
+      "price": 15000,
+      "lastModified": 1780198843
+    },
+    {
+      "lootID": 1078,
+      "type": "title",
+      "name": "Midas Touch",
+      "options": {
+        "rarity": "rare"
+      },
+      "price": 40000,
+      "lastModified": 1780198857
+    },
+    {
+      "lootID": 1079,
+      "type": "title",
+      "name": "Titan",
+      "options": {
+        "rarity": "rare"
+      },
+      "price": 35000,
+      "lastModified": 1780198871
+    },
+    {
+      "lootID": 1080,
+      "type": "title",
+      "name": "Stormbreaker",
+      "options": {
+        "rarity": "rare"
+      },
+      "price": 25000,
+      "lastModified": 1780198888
+    },
+    {
+      "lootID": 1081,
+      "type": "title",
+      "name": "Curse of Achilles",
+      "options": {
+        "rarity": "rare"
+      },
+      "price": 15000,
+      "lastModified": 1780198904
+    },
+    {
+      "lootID": 1082,
+      "assetKey": "nitro_lava",
+      "type": "nitro",
+      "name": "Magma Kick",
+      "options": {
+        "src": "/images/loot/nitro_lava_1780198937.png",
+        "type": "image",
+        "rarity": "legendary"
+      },
+      "price": 3000000,
+      "lastModified": 1780198938,
+      "publicKey": "050655d81f0fc44e7b63b7d4106110b88ac03061"
+    },
+    {
+      "lootID": 1083,
+      "assetKey": "golden_ribbon",
+      "type": "trail",
+      "name": "Helios Ribbons",
+      "options": {
+        "src": "/images/loot/golden_ribbon_1780198995.png",
+        "type": "image",
+        "rarity": "epic"
+      },
+      "price": 2000000,
+      "lastModified": 1780198995,
+      "publicKey": "5b35a8b16493af3ef213bd399d96a3daa37848b6"
+    },
+    {
+      "lootID": 1084,
+      "assetKey": "odyssey_tag",
+      "type": "nametag",
+      "name": "The Wayfarer",
+      "options": {
+        "src": "/images/loot/odyssey_tag_1780199037.png",
+        "type": "image",
+        "rarity": "legendary"
+      },
+      "price": 2000000,
+      "lastModified": 1780199037,
+      "publicKey": "5ba025ce87335cb8608e3acd26bf4d34bda8e072"
     }
   ]
 }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>{% if competition %}{{ competition.team_name or competition.team_tag }} Competition | Magmal{% else %}Competition Not Found | Magmal{% endif %}</title>
+    <title>{% if competition %}{% if competition.competition_type == 'cross' %}Cross Competition | {% else %}{{ competition.team_name or competition.team_tag }} Competition | {% endif %}Magmal{% else %}Competition Not Found | Magmal{% endif %}</title>
     
     <!-- Tailwind CSS v3 + Font Awesome Icons -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -138,11 +138,13 @@
         .car-img {
             width: 96px;
             height: 44px;
+            aspect-ratio: 24/11;
             transform: rotate(180deg) scaleX(-1);
             transition: all 0.3s ease;
             filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
             border-radius: 10px;
-            object-fit: cover;
+            object-fit: contain;
+            background: transparent;
         }
         
         /* Disabled/Greyed out car for users who left */
@@ -281,6 +283,19 @@
             border: 1px solid rgba(100, 116, 139, 0.3);
         }
         
+        /* Team Badge */
+        .team-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            border-radius: 2rem;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+        
         /* Custom Toggle Switch */
         .toggle-switch {
             position: relative;
@@ -340,6 +355,26 @@
             font-size: 10px;
             font-weight: bold;
         }
+        
+        /* Teams Container */
+        .teams-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        
+        .team-tag-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.25rem 0.75rem;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
     </style>
 </head>
 
@@ -374,9 +409,14 @@
                 
                 <div class="flex items-start md:items-center gap-6">
                     <div class="relative shrink-0">
-                        {% if competition and competition.league_tier %}
-                        <div class="flex items-start md:items-center gap-6">
-                            <img src="/static/images/leagues_teams/{{ competition.league_tier }}.webp" alt="League Tier" class="w-14 h-14 object-contain" style="image-rendering: crisp-edges;">
+                        {% if competition.competition_type == 'cross' %}
+                        <div class="w-16 h-16 rounded-[18px] border-[1.5px] flex items-center justify-center shadow-lg">
+                            <i class="fas fa-people-group text-slate-300 text-3xl"></i>
+                        </div>
+                        {% elif competition and competition.league_tier %}
+                        <div class="w-16 h-16 rounded-2xl flex items-center justify-center">
+                            <img src="/static/images/leagues_teams/{{ competition.league_tier }}.webp" alt="League Tier" class="w-12 h-12 object-contain" style="image-rendering: crisp-edges;" onerror="this.onerror=null;this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');">
+                            <i class="fas fa-flag-checkered text-white text-3xl hidden" aria-hidden="true"></i>
                         </div>
                         {% else %}
                         <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 via-amber-500 to-yellow-400 flex items-center justify-center shadow-lg shadow-orange-500/20 transform -rotate-3">
@@ -387,17 +427,48 @@
                     </div>
 
                     <div>
-                        <!-- Team Name with Color -->
-                        <h1 class="text-3xl md:text-5xl font-black tracking-tight mb-3 uppercase flex items-center gap-3"
-                            style="color: #{{ competition.team_tag_color if competition and competition.team_tag_color else 'ff9900' }};">
-                            {% if competition and competition.team_tag %}
-                                <span class="px-3 py-1 rounded-lg font-mono text-base md:text-2xl font-extrabold border border-white/10 bg-white/5" style="color: #{{ competition.team_tag_color if competition.team_tag_color else 'ff9900' }};">
+                        <!-- Competition Title -->
+                        {% set customization = competition.get('other', {}).get('customization', {}) %}
+                        {% set raw_team_color = competition.team_color|default('f97316')|replace('#', '') %}
+                        {% set fallback_team_title_color = '#' ~ raw_team_color %}
+                        {% set selected_title_color = customization.title_color|default(fallback_team_title_color) %}
+                        {% if selected_title_color|lower == '#f97316' and competition and competition.team_color %}
+                        {% set selected_title_color = fallback_team_title_color %}
+                        {% endif %}
+                        <h1 class="text-3xl md:text-5xl font-black tracking-tight mb-3 uppercase"
+                            style="
+                                font-family: {{ customization.font|default('Inter') }}, 'Outfit', sans-serif;
+                                color: {{ selected_title_color }};
+                            ">
+                            {% if competition.competition_type == 'cross' %}
+                            <span class="inline-flex flex-wrap items-center gap-2 md:gap-3">
+                                {% for team_tag in competition.teams %}
+                                    {% set team_color = None %}
+                                    {% for competitor in competitors %}
+                                        {% if competitor.team_tag == team_tag and competitor.team_color and not team_color %}
+                                            {% set team_color = competitor.team_color %}
+                                        {% endif %}
+                                    {% endfor %}
+                                    <span class="inline-flex items-center gap-1 px-3 py-1 rounded-md text-sm md:text-2xl font-extrabold border"
+                                        style="vertical-align: middle; background: #{{ team_color|default('334155') }}22; border: 1.5px solid #{{ team_color|default('334155') }}; color: #{{ team_color|default('cbd5e1') }}; min-width:60px; justify-content:center;">
+                                        {{ team_tag }}
+                                    </span>
+                                {% endfor %}
+                            </span>
+                            {% else %}
+                            <span>
+                                {% if competition and competition.team_tag %}
+                                <span class="px-3 py-1 rounded-lg font-mono text-base md:text-2xl font-extrabold border border-white/10 bg-white/5"
+                                    style="color: {{ customization.accent_color|default('#64748b') }}; font-family: {{ customization.font|default('Inter') }}, 'Outfit', sans-serif;">
                                     {{ competition.team_tag }}
                                 </span>
-                            {% endif %}
-                            <span>
-                                {{ competition.team_name if competition and competition.team_name else competition.team_tag if competition else 'COMPETITION' }}
+                                {% else %}
+                                <span>
+                                    COMPETITION
+                                </span>
+                                {% endif %}
                             </span>
+                            {% endif %}
                         </h1>
 
                         <div class="flex items-center gap-4 flex-wrap">
@@ -420,8 +491,8 @@
                                     </span>
                                 {% endif %}
                                 
-                                <!-- League Tier Badge -->
-                                {% if competition.league_tier %}
+                                <!-- League Tier Badge (only for single team) -->
+                                {% if competition.league_tier and competition.competition_type != 'cross' %}
                                 <span class="inline-flex items-center px-3 py-1 rounded-md text-xs font-bold bg-purple-500/10 text-purple-400 border border-purple-500/20">
                                     <i class="fas fa-trophy mr-1.5 opacity-70"></i> Tier {{ competition.league_tier }}
                                 </span>
@@ -430,7 +501,7 @@
 
                             <span class="flex items-center gap-2 text-sm font-medium text-slate-400 bg-white/5 px-3 py-1 rounded-md">
                                 <i class="fas fa-users text-orange-400/80"></i>
-                                <span class="text-slate-200" id="visible-count">{{ competitors|selectattr('still_in_team', 'ne', false)|list|length }}</span> 
+                                <span class="text-slate-200" id="visible-count">{{ competitors|length }}</span> 
                                 <span class="hidden sm:inline">Participants</span>
                             </span>
                             
@@ -443,39 +514,71 @@
                                 <span class="hidden sm:inline">Left Team</span>
                             </span>
                             {% endif %}
+                            
+                            <!-- Teams count for cross competition with tooltip -->
+                            {% if competition.competition_type == 'cross' and competition.teams %}
+                            <span class="relative group flex items-center gap-2 text-sm font-medium text-slate-300 bg-[#101624] border border-[#334155] px-3 py-1 rounded-md ms-3 mb-2 md:mb-0" style="cursor: pointer;">
+                                <i class="fas fa-people-group text-slate-300/90"></i>
+                                <span class="text-slate-200">{{ competition.teams|length }}</span>
+                                <span class="hidden sm:inline">Cross Competition</span>
+                                <div id="tooltip-right" role="tooltip" class="absolute left-full top-1/2 -translate-y-1/2 z-20 invisible opacity-0 group-hover:visible group-hover:opacity-100 px-3 py-2 text-sm font-medium text-white bg-slate-800 rounded-base shadow-lg border border-slate-700 min-w-max transition-opacity duration-200 tooltip rounded-md">
+                                    <div class="flex flex-col gap-1">
+                                        {% for team_tag in competition.teams %}
+                                            {% set team_color = None %}
+                                            {% for competitor in competitors %}
+                                                {% if competitor.team_tag == team_tag and competitor.team_color and not team_color %}
+                                                    {% set team_color = competitor.team_color %}
+                                                {% endif %} 
+                                            {% endfor %}
+                                            <span class="inline-flex items-center gap-1 px-2 py-2 rounded-md text-xs font-bold border"
+                                                style="vertical-align: middle; background: #{{ team_color|default('222') }}22; border: 1.5px solid #{{ team_color|default('222') }}; color: #{{ team_color|default('fff') }}; min-width:60px; justify-content:center;">
+                                                {{ team_tag }}
+                                            </span>
+                                        {% endfor %}
+                                    </div>
+                                    <div class="tooltip-arrow" data-popper-arrow style="position: absolute; right: 100%; top: 50%; transform: translateY(-50%); width: 8px; height: 16px;">
+                                        <svg width="8" height="16" viewBox="0 0 8 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <polygon points="0,8 8,0 8,16" fill="#1e293b" stroke="#334155" stroke-width="1" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </span>
+                            {% endif %}
                         </div>
+                        
+
                     </div>
                 </div>
             </div>
             
             <!-- Competition Timeline -->
             {% if competition %}
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-6 border-t border-white/5">
-                <div class="flex items-center gap-3">
+            <div class="flex flex-col md:grid md:grid-cols-3 gap-4 mt-6 pt-6 border-t border-white/5">
+                <div class="flex items-center gap-3 flex-1 min-w-0">
                     <div class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center">
                         <i class="fas fa-clock text-orange-400"></i>
                     </div>
                     <div>
                         <div class="text-xs text-slate-500 uppercase tracking-wider">Duration</div>
-                        <div class="font-bold text-white">{{ competition.duration_hours }} hours</div>
+                        <div class="font-bold text-white">{% if competition.duration_hours and competition.duration_hours > 0 %}{{ competition.duration_hours }} hours{% else %}N/A{% endif %}</div>
                     </div>
                 </div>
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-3 flex-1 min-w-0">
                     <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center">
                         <i class="fas fa-calendar-alt text-blue-400"></i>
                     </div>
                     <div>
                         <div class="text-xs text-slate-500 uppercase tracking-wider">Started</div>
-                        <div class="font-bold text-white">{{ competition.start_time|datetime }}</div>
+                        <div class="font-bold text-white">{% if competition.start_time %}{{ competition.start_time|datetime }}{% else %}N/A{% endif %}</div>
                     </div>
                 </div>
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-3 flex-1 min-w-0">
                     <div class="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center">
                         <i class="fas fa-hourglass-end text-purple-400"></i>
                     </div>
                     <div>
                         <div class="text-xs text-slate-500 uppercase tracking-wider">Ends</div>
-                        <div class="font-bold text-white">{{ competition.end_time|datetime }}</div>
+                        <div class="font-bold text-white">{% if competition.end_time %}{{ competition.end_time|datetime }}{% else %}N/A{% endif %}</div>
                     </div>
                 </div>
             </div>
@@ -492,7 +595,7 @@
                         <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">TOTAL RACES</p>
                         <i class="fas fa-flag-checkered text-orange-400/30 text-xl"></i>
                     </div>
-                    <p class="text-4xl font-black text-white font-['Space_Grotesk'] leading-none" id="total-races">{{ total_races|default(0) }}</p>
+                    <p class="text-4xl font-black text-white font-['Space_Grotesk'] leading-none" id="total-races">{{ "{:,}".format(total_races|default(0)|int) }}</p>
                 </div>
             </div>
 
@@ -504,7 +607,9 @@
                         <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">AVG SPEED</p>
                         <i class="fas fa-gauge-high text-blue-400/30 text-xl"></i>
                     </div>
-                    <p class="text-4xl font-black text-white font-['Space_Grotesk'] leading-none" id="avg-speed">{{ "%.1f"|format(avg_speed|default(0)) }}</p>
+                        {% set racers_with_races = competitors|selectattr('races', 'gt', 0)|list %}
+                        {% set avg_speed_filtered = (racers_with_races|map(attribute='wpm')|sum) / (racers_with_races|length if racers_with_races|length > 0 else 1) %}
+                        <p class="text-4xl font-black text-white font-['Space_Grotesk'] leading-none" id="avg-speed">{{ "%.1f"|format(avg_speed_filtered if racers_with_races|length > 0 else 0) }}</p>
                     <p class="text-xs text-slate-500 mt-1">WPM</p>
                 </div>
             </div>
@@ -517,7 +622,8 @@
                         <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">AVG ACCURACY</p>
                         <i class="fas fa-bullseye text-emerald-400/30 text-xl"></i>
                     </div>
-                    <p class="text-4xl font-black text-white font-['Space_Grotesk'] leading-none" id="avg-accuracy">{{ "%.1f"|format(avg_accuracy|default(0)) }}<span class="text-2xl">%</span></p>
+                    {% set avg_accuracy_filtered = (racers_with_races|map(attribute='accuracy')|sum) / (racers_with_races|length if racers_with_races|length > 0 else 1) %}
+                    <p class="text-4xl font-black text-white font-['Space_Grotesk'] leading-none" id="avg-accuracy">{{ "%.1f"|format(avg_accuracy_filtered if racers_with_races|length > 0 else 0) }}<span class="text-2xl">%</span></p>
                 </div>
             </div>
 
@@ -568,6 +674,8 @@
                     </thead>
                     <tbody id="leaderboard-body">
                         {% for competitor in competitors %}
+                        {# CRITICAL FIX: Force display username if displayName matches username exactly #}
+                        {% set finalDisplayName = competitor.displayName if (competitor.displayName and competitor.displayName|trim != competitor.username|trim and competitor.displayName|trim != '') else competitor.username %}
                         <tr class="leaderboard-row {% if not competitor.still_in_team %}leaderboard-row-disabled row-left-team{% endif %}" data-still-in-team="{{ competitor.still_in_team|lower }}">
                             <td class="px-4 py-4 rounded-l-2xl">
                                 <span class="rank-number text-xl md:text-2xl
@@ -581,21 +689,34 @@
                                 </span>
                             </td>
                             <td class="px-4 py-4">
-                                <div class="flex items-center gap-4">
-                                    <img 
-                                        src="{% if competitor.carHueAngle and competitor.carHueAngle != 0 %}/static/images/cars/painted/{{ competitor.carID }}_{{ competitor.carHueAngle }}.png{% else %}/static/images/cars/{{ competitor.carID }}.png{% endif %}"
-                                        alt="race car" 
-                                        class="car-img rotate-180{% if not competitor.still_in_team %} car-img-disabled{% endif %}"
-                                        onerror="this.onerror=null;this.src='/static/images/cars/153.png'">
+                                <div class="flex items-center{% if competition.competition_type == 'cross' %} gap-4{% endif %}">
+                                    <span style="display:inline-block;min-width:100px;max-width:100px;text-align:center;">
+                                        <img 
+                                            src="{% if competitor.carHueAngle and competitor.carHueAngle != 0 %}/static/images/cars/painted/{{ competitor.carID }}_{{ competitor.carHueAngle }}.png{% else %}/static/images/cars/{{ competitor.carID }}.png{% endif %}"
+                                            alt="race car" 
+                                            class="car-img rotate-180{% if not competitor.still_in_team %} car-img-disabled{% endif %}"
+                                            onerror="this.onerror=null;this.src='/static/images/cars/153.png'">
+                                    </span>
+                                    {% if competition.competition_type == 'cross' %}
+                                    <span style="display:inline-block;min-width:80px;max-width:80px;text-align:center;">
+                                    {% if competitor.team_tag %}
+                                        <span class="inline-flex items-center gap-1 px-2 py-2 rounded-md text-xs font-bold"
+                                            style="vertical-align: middle; background: #{{ competitor.team_color|default('222') }}22; border: 1.5px solid #{{ competitor.team_color|default('222') }}; color: #{{ competitor.team_color|default('fff') }};min-width:60px;justify-content:center;">
+                                            <i class="text-xs" style="color: #{{ competitor.team_color|default('fff') }};"></i>
+                                            {{ competitor.team_tag }}
+                                        </span>
+                                    {% endif %}
+                                    </span>
+                                    {% endif %}
                                     <div>
-                                        <div class="flex items-center gap-2 flex-wrap">
+                                        <div class="flex items-center gap-2 flex-wrap ml-2">
                                             {% if competitor.membership == 'gold' and competitor.still_in_team %}
                                             <span class="inline-block w-5 h-4">
                                                 <img src="/static/nt_gold_image_1.webp" alt="Gold Member">
                                             </span>
                                             {% endif %}
                                             <span class="racer-name {% if not competitor.still_in_team %}racer-name-left{% elif competitor.membership == 'gold' %}text-yellow-500{% else %}text-white{% endif %}">
-                                                {{ competitor.displayName|default(competitor.username) }}
+                                                {{ finalDisplayName }}
                                             </span>
                                             {% if not competitor.still_in_team %}
                                             <span class="bg-red-500/20 text-red-400 text-[10px] px-2 py-0.5 rounded-full font-bold left-team-badge">
@@ -603,15 +724,16 @@
                                             </span>
                                             {% endif %}
                                         </div>
-                                        <div class="racer-title {% if not competitor.still_in_team %}racer-title-left{% endif %}">                                            
+                                        <div class="racer-title {% if not competitor.still_in_team %}racer-title-left{% endif %} ml-2">                                            
                                             "{{ competitor.title|default('Racer') }}"
                                         </div>
                                     </div>
                                 </div>
                             </td>
+        
                             <td class="px-4 py-4 text-right hidden sm:table-cell competitor-races-cell">
                                 <span class="{% if not competitor.still_in_team %}text-disabled{% else %}text-white{% endif %} font-bold competitor-races">
-                                    {{ competitor.races|default(0) }}
+                                    {{ "{:,}".format(competitor.races|default(0)|int) }}
                                 </span>
                             </td>
                             <td class="px-4 py-4 text-right hidden md:table-cell competitor-wpm-cell">
@@ -639,7 +761,7 @@
                         {% else %}
                         <!-- Empty State -->
                         <tr>
-                            <td colspan="6" class="px-4 py-16 text-center rounded-2xl">
+                            <td colspan="{% if competition.competition_type == 'cross' %}7{% else %}6{% endif %}" class="px-4 py-16 text-center rounded-2xl">
                                 <div class="max-w-sm mx-auto">
                                     <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-slate-800 flex items-center justify-center">
                                         <i class="fas fa-users-slash text-3xl text-slate-500"></i>
@@ -665,15 +787,16 @@
                 <div class="flex flex-wrap gap-6">
                     <div class="flex items-center gap-2">
                         <i class="fas fa-chart-line text-orange-400 text-sm"></i>
-                        <span class="text-xs text-slate-400">Total Races: <span id="footer-total-races">{{ total_races|default(0) }}</span></span>
+                        <span class="text-xs text-slate-400">Total Races: <span id="footer-total-races">{{ "{:,}".format(total_races|default(0)|int) }}</span></span>
                     </div>
                     <div class="hidden sm:flex items-center gap-2">
                         <i class="fas fa-gauge-high text-blue-400 text-sm"></i>
-                        <span class="text-xs text-slate-400">Avg Speed: <span id="footer-avg-speed">{{ "%.2f"|format(avg_speed|default(0)) }}</span> WPM</span>
+                        {# Use the same filtered values as above for the footer #}
+                        <span class="text-xs text-slate-400">Avg Speed: <span id="footer-avg-speed">{{ "%.2f"|format(avg_speed_filtered if racers_with_races|length > 0 else 0) }}</span> WPM</span>
                     </div>
                     <div class="hidden md:flex items-center gap-2">
                         <i class="fas fa-bullseye text-emerald-400 text-sm"></i>
-                        <span class="text-xs text-slate-400">Avg Accuracy: <span id="footer-avg-accuracy">{{ "%.2f"|format(avg_accuracy|default(0)) }}</span>%</span>
+                        <span class="text-xs text-slate-400">Avg Accuracy: <span id="footer-avg-accuracy">{{ "%.2f"|format(avg_accuracy_filtered if racers_with_races|length > 0 else 0) }}</span>%</span>
                     </div>
                 </div>
                 <div class="flex items-center gap-2 text-xs">
@@ -696,48 +819,56 @@
     <script>
         (function() {
             const toggle = document.getElementById('includeLeftToggle');
-            const rows = document.querySelectorAll('.leaderboard-row');
             const visibleCountSpan = document.getElementById('visible-count');
             const leftCountSpan = document.getElementById('left-count');
             const totalCompetitorsSpan = document.getElementById('total-competitors');
             const totalRacesSpan = document.getElementById('total-races');
+            const totalPointsSpan = document.getElementById('total-points');
             const avgSpeedSpan = document.getElementById('avg-speed');
             const avgAccuracySpan = document.getElementById('avg-accuracy');
             const footerTotalRaces = document.getElementById('footer-total-races');
             const footerAvgSpeed = document.getElementById('footer-avg-speed');
             const footerAvgAccuracy = document.getElementById('footer-avg-accuracy');
             
+
             function updateStats() {
                 const visibleRows = Array.from(document.querySelectorAll('.leaderboard-row:not(.row-hidden)'));
-                const visibleCompetitors = visibleRows.length;
                 const totalCompetitors = document.querySelectorAll('.leaderboard-row').length;
-                
                 let totalRaces = 0;
-                let totalWPM = 0;
-                let totalAccuracy = 0;
-                
+                let totalPoints = 0;
+                let racersWithRaces = [];
+                let visibleCompetitors = 0;
+
                 visibleRows.forEach(row => {
-                    const races = parseInt(row.querySelector('.competitor-races')?.innerText || '0');
+                    const races = parseInt((row.querySelector('.competitor-races')?.innerText || '0').replace(/,/g, ''));
                     const wpm = parseFloat(row.querySelector('.competitor-wpm')?.innerText || '0');
                     const accuracy = parseFloat(row.querySelector('.competitor-accuracy')?.innerText || '0');
-                    
+                    const points = parseFloat((row.querySelector('.competitor-points')?.innerText || '0').replace(/,/g, ''));
                     totalRaces += races;
-                    totalWPM += wpm;
-                    totalAccuracy += accuracy;
+                    totalPoints += points;
+                    if (races > 0) {
+                        racersWithRaces.push({wpm, accuracy});
+                    }
                 });
-                
-                const avgWPM = visibleCompetitors > 0 ? totalWPM / visibleCompetitors : 0;
-                const avgAccuracy = visibleCompetitors > 0 ? totalAccuracy / visibleCompetitors : 0;
-                
+                visibleCompetitors = visibleRows.length;
+
+                let avgWPM = 0;
+                let avgAccuracy = 0;
+                if (racersWithRaces.length > 0) {
+                    avgWPM = racersWithRaces.reduce((a, b) => a + b.wpm, 0) / racersWithRaces.length;
+                    avgAccuracy = racersWithRaces.reduce((a, b) => a + b.accuracy, 0) / racersWithRaces.length;
+                }
+
                 if (visibleCountSpan) visibleCountSpan.innerText = visibleCompetitors;
                 if (totalCompetitorsSpan) totalCompetitorsSpan.innerText = totalCompetitors;
-                if (totalRacesSpan) totalRacesSpan.innerText = totalRaces;
+                if (totalRacesSpan) totalRacesSpan.innerText = totalRaces.toLocaleString();
+                if (totalPointsSpan) totalPointsSpan.innerText = Math.round(totalPoints).toLocaleString();
                 if (avgSpeedSpan) avgSpeedSpan.innerText = avgWPM.toFixed(1);
                 if (avgAccuracySpan) avgAccuracySpan.innerText = avgAccuracy.toFixed(1);
-                if (footerTotalRaces) footerTotalRaces.innerText = totalRaces;
-                if (footerAvgSpeed) footerAvgSpeed.innerText = avgWPM.toFixed(1);
-                if (footerAvgAccuracy) footerAvgAccuracy.innerText = avgAccuracy.toFixed(1);
-                
+                if (footerTotalRaces) footerTotalRaces.innerText = totalRaces.toLocaleString();
+                if (footerAvgSpeed) footerAvgSpeed.innerText = avgWPM.toFixed(2);
+                if (footerAvgAccuracy) footerAvgAccuracy.innerText = avgAccuracy.toFixed(2);
+
                 const leftRows = document.querySelectorAll('.leaderboard-row[data-still-in-team="false"]');
                 const visibleLeftRows = Array.from(leftRows).filter(row => !row.classList.contains('row-hidden'));
                 if (leftCountSpan) leftCountSpan.innerText = visibleLeftRows.length;
@@ -745,6 +876,7 @@
             
             function handleToggle() {
                 const showLeftTeam = toggle.checked;
+                const rows = document.querySelectorAll('.leaderboard-row');
                 
                 rows.forEach(row => {
                     const stillInTeam = row.getAttribute('data-still-in-team') === 'true';
@@ -790,7 +922,7 @@
             
             if (toggle) {
                 toggle.addEventListener('change', handleToggle);
-                toggle.checked = false;
+                toggle.checked = true;
                 handleToggle();
             }
         })();

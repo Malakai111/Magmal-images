@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Competitions | MAGMAL</title>
+    <title>Competitions | MAGMAL</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,7 +56,7 @@
 
         .competition-card:hover {
             transform: translateY(-4px);
-            border-color: rgba(249, 115, 22, 0.4);
+            border-color: rgba(100, 116, 139, 0.4);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
         }
 
@@ -69,7 +69,7 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            border-radius: 2rem;
+            border-radius: 7px;
             backdrop-filter: blur(4px);
         }
 
@@ -86,18 +86,23 @@
         }
 
         .status-completed {
-            background: rgba(100, 116, 139, 0.15);
-            color: #cbd5e1;
-            border: 1px solid rgba(100, 116, 139, 0.3);
+            background: rgba(22, 163, 74, 0.18);
+            color: #86efac;
+            border: 1px solid rgba(22, 163, 74, 0.4);
+            border-radius: 0.375rem;
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #f97316, #ea580c);
-            box-shadow: 0 4px 14px 0 rgba(249,115,22,0.4);
+            background: #101624;
+            color: #cbd5e1;
+            border: 1.5px solid #334155;
+            box-shadow: 0 8px 24px -18px rgba(0, 0, 0, 0.9), 0 0 0 1px #334155;
         }
         .btn-primary:hover {
             transform: scale(1.02);
-            box-shadow: 0 8px 25px rgba(249,115,22,0.5);
+            background: #181f2e;
+            border-color: #475569;
+            box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.9), 0 0 0 1px #475569;
         }
 
         .btn-secondary {
@@ -121,9 +126,9 @@
             display: inline-block;
             width: 40px;
             height: 40px;
-            border: 3px solid rgba(249, 115, 22, 0.3);
+            border: 3px solid rgba(100, 116, 139, 0.3);
             border-radius: 50%;
-            border-top-color: #f97316;
+            border-top-color: #64748b;
             animation: spin 0.8s linear infinite;
         }
 
@@ -150,7 +155,7 @@
             transform: translateX(-50%);
             width: 30px;
             height: 2px;
-            background: linear-gradient(90deg, #f97316, #ea580c);
+            background: linear-gradient(90deg, #64748b, #334155);
             border-radius: 2px;
         }
 
@@ -170,8 +175,8 @@
 
         /* Count badges */
         .count-badge {
-            background: rgba(249, 115, 22, 0.2);
-            color: #f97316;
+            background: rgba(100, 116, 139, 0.2);
+            color: #64748b;
             border-radius: 9999px;
             padding: 0.15rem 0.6rem;
             font-size: 0.75rem;
@@ -183,6 +188,38 @@
         .empty-state {
             text-align: center;
             padding: 4rem 2rem;
+        }
+
+        .selection-toolbar {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.75rem;
+            padding: 0.65rem 0.9rem;
+        }
+
+        .comp-checkbox {
+            width: 1rem;
+            height: 1rem;
+            accent-color: #f97316;
+            cursor: pointer;
+        }
+
+        .share-btn {
+            background: rgba(14, 165, 233, 0.2);
+            border: 1px solid rgba(14, 165, 233, 0.35);
+            color: #7dd3fc;
+            transition: all 0.2s ease;
+        }
+
+        .share-btn:hover {
+            background: rgba(14, 165, 233, 0.35);
+            border-color: rgba(14, 165, 233, 0.6);
+            transform: scale(1.05);
+        }
+
+        .bulk-delete-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
         }
     </style>
 </head>
@@ -199,8 +236,8 @@
         <div class="mb-8">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
-                    <h1 class="text-4xl md:text-5xl font-black tracking-tight bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent">
-                        My Competitions
+                    <h1 class="text-4xl md:text-5xl font-black tracking-tight text-slate-300">
+                        Competitions
                     </h1>
                     <p class="text-slate-400 mt-2">Manage and track all your created competitions</p>
                 </div>
@@ -233,6 +270,19 @@
                     <i class="fa-solid fa-check-circle mr-2"></i> Completed
                     <span id="completed-count" class="count-badge">0</span>
                 </button>
+            </div>
+
+            <div class="selection-toolbar flex flex-wrap items-center justify-between gap-3 mb-6">
+                <label class="inline-flex items-center gap-2 text-sm text-slate-300 font-semibold">
+                    <input id="select-all-comps" type="checkbox" class="comp-checkbox">
+                    Select all in this tab
+                </label>
+                <div class="flex items-center gap-3">
+                    <span id="selected-count" class="text-xs text-slate-400">0 selected</span>
+                    <button id="delete-selected-btn" class="bulk-delete-btn px-3 py-2 rounded-md bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-bold uppercase tracking-wide" disabled>
+                        <i class="fa-solid fa-trash mr-1"></i> Delete selected
+                    </button>
+                </div>
             </div>
 
             <!-- Active Competitions Tab -->
@@ -287,6 +337,8 @@
             upcoming: [],
             completed: []
         };
+        const TAB_STORAGE_KEY = 'competitions.activeTab';
+        let selectedCompetitions = new Set();
         let compToDelete = null;
 
         // Fetch competitions from API
@@ -317,6 +369,14 @@
                             competitionsData.active.push(comp);
                         }
                     }
+
+                    const validIds = new Set(
+                        [...competitionsData.active, ...competitionsData.upcoming, ...competitionsData.completed]
+                            .map(comp => comp.comp_id)
+                    );
+                    selectedCompetitions = new Set(
+                        [...selectedCompetitions].filter(compId => validIds.has(compId))
+                    );
                     
                     // Update count badges
                     document.getElementById('active-count').textContent = competitionsData.active.length;
@@ -327,6 +387,7 @@
                     renderActiveCompetitions();
                     renderUpcomingCompetitions();
                     renderCompletedCompetitions();
+                    refreshSelectionUI();
                     
                     // Hide loading, show content
                     document.getElementById('loading-state').style.display = 'none';
@@ -419,10 +480,27 @@
             return `
                 <div class="competition-card p-5 relative group" data-comp-id="${comp.comp_id}">
                     <div class="flex justify-between items-start mb-3">
-                        ${statusBadge}
-                        <button class="delete-btn text-red-400 px-2 py-1 rounded-lg text-sm font-bold opacity-0 group-hover:opacity-100 transition-all" onclick="event.stopPropagation(); showDeleteModal('${comp.comp_id}', '${teamTag}')">
-                            <i class="fa-solid fa-trash-alt"></i> Delete
-                        </button>
+                        <div class="flex items-center gap-2">
+                            ${statusBadge}
+                            <label class="inline-flex items-center gap-2 text-xs text-slate-400 bg-slate-900/60 px-2 py-1 rounded-md border border-white/10" onclick="event.stopPropagation();">
+                                <input
+                                    type="checkbox"
+                                    class="comp-checkbox comp-select-checkbox"
+                                    data-comp-id="${comp.comp_id}"
+                                    ${selectedCompetitions.has(comp.comp_id) ? 'checked' : ''}
+                                    onchange="toggleSelectedComp('${comp.comp_id}', this.checked)"
+                                >
+                                Select
+                            </label>
+                        </div>
+                        <div class="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-all">
+                            <button class="share-btn px-2 py-1 rounded-lg text-xs font-bold" onclick="event.stopPropagation(); shareCompetition(this, '${comp.comp_id}')">
+                                <i class="fa-solid fa-link"></i> Share
+                            </button>
+                            <button class="delete-btn text-red-400 px-2 py-1 rounded-lg text-xs font-bold" onclick="event.stopPropagation(); showDeleteModal('${comp.comp_id}', '${teamTag}')">
+                                <i class="fa-solid fa-trash-alt"></i> Delete
+                            </button>
+                        </div>
                     </div>
                     
                     <div class="mb-3">
@@ -562,12 +640,128 @@
             document.getElementById('delete-modal').style.display = 'flex';
         }
 
+        function getAllCompetitionIds() {
+            return [...competitionsData.active, ...competitionsData.upcoming, ...competitionsData.completed]
+                .map(comp => comp.comp_id);
+        }
+
+        function getCurrentTabCompetitionIds() {
+            const activeTab = document.querySelector('.tab-button.active')?.getAttribute('data-tab') || 'active';
+            return (competitionsData[activeTab] || []).map(comp => comp.comp_id);
+        }
+
+        function refreshSelectionUI() {
+            const allIds = getAllCompetitionIds();
+            const currentTabIds = getCurrentTabCompetitionIds();
+            const selectedCount = selectedCompetitions.size;
+            const selectedCurrentTabCount = currentTabIds.filter(id => selectedCompetitions.has(id)).length;
+            const selectAllEl = document.getElementById('select-all-comps');
+            const selectedCountEl = document.getElementById('selected-count');
+            const deleteSelectedBtn = document.getElementById('delete-selected-btn');
+
+            if (selectedCountEl) {
+                selectedCountEl.textContent = `${selectedCount} selected (${selectedCurrentTabCount} in tab)`;
+            }
+            if (deleteSelectedBtn) {
+                deleteSelectedBtn.disabled = selectedCount === 0;
+            }
+            if (selectAllEl) {
+                selectAllEl.checked = currentTabIds.length > 0 && selectedCurrentTabCount === currentTabIds.length;
+                selectAllEl.indeterminate = selectedCurrentTabCount > 0 && selectedCurrentTabCount < currentTabIds.length;
+            }
+        }
+
+        function toggleSelectedComp(compId, isChecked) {
+            if (isChecked) {
+                selectedCompetitions.add(compId);
+            } else {
+                selectedCompetitions.delete(compId);
+            }
+            refreshSelectionUI();
+        }
+
+        function toggleSelectAll(checked) {
+            const currentTabIds = getCurrentTabCompetitionIds();
+            if (checked) {
+                currentTabIds.forEach(compId => selectedCompetitions.add(compId));
+            } else {
+                currentTabIds.forEach(compId => selectedCompetitions.delete(compId));
+            }
+
+            document.querySelectorAll('.comp-select-checkbox').forEach(cb => {
+                if (currentTabIds.includes(cb.dataset.compId)) {
+                    cb.checked = checked;
+                }
+            });
+            refreshSelectionUI();
+        }
+
+        async function deleteSelectedCompetitions() {
+            const compIds = [...selectedCompetitions];
+            if (!compIds.length) return;
+
+            const confirmed = window.confirm(`Delete ${compIds.length} selected competition(s)? This cannot be undone.`);
+            if (!confirmed) return;
+
+            let deleted = 0;
+            let failed = 0;
+
+            for (const compId of compIds) {
+                try {
+                    const response = await fetch(`/api/competition/${encodeURIComponent(compId)}`, { method: 'DELETE' });
+                    const payload = await response.json();
+                    if (payload.status === 'OK') {
+                        deleted += 1;
+                    } else {
+                        failed += 1;
+                    }
+                } catch (error) {
+                    failed += 1;
+                }
+            }
+
+            selectedCompetitions.clear();
+            await fetchMyCompetitions();
+            showToast(`Deleted ${deleted} competition(s)${failed ? `, ${failed} failed` : ''}.`, failed ? 'error' : 'success');
+        }
+
+        async function copyTextToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+                return;
+            }
+
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            textArea.remove();
+        }
+
+        async function shareCompetition(button, compId) {
+            const link = `${window.location.origin}/competitions/${encodeURIComponent(compId)}/`;
+            try {
+                await copyTextToClipboard(link);
+                const originalHtml = button.innerHTML;
+                button.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+                showToast('Competition link copied!', 'success');
+                setTimeout(() => {
+                    button.innerHTML = originalHtml;
+                }, 1500);
+            } catch (error) {
+                showToast('Failed to copy link', 'error');
+            } 
+        }
+ 
         // Delete competition
         async function deleteCompetition() {
             if (!compToDelete) return;
             
             try {
-                const response = await fetch(`/api/competition/${compToDelete}`, {
+                const response = await fetch(`/api/competition/${encodeURIComponent(compToDelete)}`, {
                     method: 'DELETE'
                 });
                 
@@ -606,21 +800,35 @@
         }
 
         // Tab switching
-        function initTabs() {
+        function setActiveTab(tabId, persist = true) {
             const tabButtons = document.querySelectorAll('.tab-button');
             const tabContents = document.querySelectorAll('.tab-content');
+            const targetButton = document.querySelector(`.tab-button[data-tab="${tabId}"]`);
+            const targetContent = document.getElementById(`tab-${tabId}`);
+            if (!targetButton || !targetContent) return;
+
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            tabContents.forEach(content => content.classList.remove('active'));
+            targetButton.classList.add('active');
+            targetContent.classList.add('active');
+
+            if (persist) {
+                localStorage.setItem(TAB_STORAGE_KEY, tabId);
+            }
+        }
+
+        function initTabs() {
+            const tabButtons = document.querySelectorAll('.tab-button');
             
             tabButtons.forEach(button => {
                 button.addEventListener('click', () => {
                     const tabId = button.getAttribute('data-tab');
-                    
-                    tabButtons.forEach(btn => btn.classList.remove('active'));
-                    button.classList.add('active');
-                    
-                    tabContents.forEach(content => content.classList.remove('active'));
-                    document.getElementById(`tab-${tabId}`).classList.add('active');
+                    setActiveTab(tabId, true);
                 });
             });
+
+            const savedTab = localStorage.getItem(TAB_STORAGE_KEY) || 'active';
+            setActiveTab(savedTab, false);
         }
 
         // Modal handlers
@@ -645,14 +853,19 @@
         async function init() {
             initTabs();
             initModal();
+            document.getElementById('select-all-comps').addEventListener('change', (event) => {
+                toggleSelectAll(event.target.checked);
+            });
+            document.getElementById('delete-selected-btn').addEventListener('click', deleteSelectedCompetitions);
             await fetchMyCompetitions();
+            const savedTab = localStorage.getItem(TAB_STORAGE_KEY) || 'active';
+            setActiveTab(savedTab, false);
             
             // Auto-refresh active competitions every 60 seconds
             setInterval(async () => {
-                const activeTab = document.querySelector('.tab-button.active').getAttribute('data-tab');
+                const activeTab = document.querySelector('.tab-button.active')?.getAttribute('data-tab') || localStorage.getItem(TAB_STORAGE_KEY) || 'active';
                 await fetchMyCompetitions();
-                // Re-activate the current tab
-                document.querySelector(`.tab-button[data-tab="${activeTab}"]`).click();
+                setActiveTab(activeTab, false);
             }, 60000);
         }
 

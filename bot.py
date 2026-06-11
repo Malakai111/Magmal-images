@@ -32,23 +32,23 @@ ACCOUNTS = [
     {"username": "frrace4", "password": "friendracebot", "type": "dq"},  # Will become racer if last
     {"username": "frrace5", "password": "friendracebot", "type": "dq"}   # Will become racer if last
 ]
-
-# TRACK INFO
+  
+# TRACK INFO 
 TRACK_LEADER = "tranq_"  # Target track leader
 TRACK_LEADER_USER_ID = 24422673  #pbnl user ID: 31687503
 
-# SETTINGS
-JOIN_DELAY = 1.0
+# SETTINGS 
+JOIN_DELAY = 1.0 
 RETRY_DELAY = 3
 RACER_RETRY_DELAY = 5
-RUNNING = True
+RUNNING = True 
 USE_BOT_AS_LEADER = True  # Make one bot the track leader
 
 # RACER BOT SETTINGS
 RACER_STAY_BEHIND_PERCENT = 0.70
 RACER_MIN_WPM = 25
-RACER_MAX_WPM = 45
-RACER_ACCURACY = 0.88
+RACER_MAX_WPM = 45 
+RACER_ACCURACY = 0.88  
 
 # Global variables
 BOT_COUNT = 4  # Default to 4 bots

@@ -12,7 +12,7 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://omnipotent.net/jquery.sparkline/2.1.2/jquery.sparkline.min.js"></script>
 
-    <style>
+            <!-- season-related HTML blocks removed -->
         :root {
             --accent-primary: #00f2ff;
             --accent-secondary: #8c44ff;
@@ -310,9 +310,9 @@
                                                         <span class="px-2 py-1 rounded font-bold text-xs uppercase bg-blue-300 text-black mr-2" title="Officer">OFFICER</span>
                                                     {% endif %}
                                                     {% if member.carHueAngle and member.carHueAngle != 0 %}
-                                                        <img src="https://magmal.onrender.com/static/images/cars/painted/{{ member.carID }}_{{ member.carHueAngle }}.png" alt="Car" class="w-20 h-12 object-contain transform -rotate-180">
+                                                        <img src="/static/images/cars/painted/{{ member.carID }}_{{ member.carHueAngle }}.png" alt="Car" class="w-20 h-12 object-contain transform -rotate-180">
                                                     {% else %}
-                                                        <img src="https://magmal.onrender.com/static/images/cars/{{ member.carID }}.png" alt="Car" class="w-20 h-12 object-contain transform -rotate-180">
+                                                        <img src="/static/images/cars/{{ member.carID }}.png" alt="Car" class="w-20 h-12 object-contain transform -rotate-180">
                                                     {% endif %}
                                                 </div>
                                                 <div>
@@ -1207,9 +1207,9 @@
                 // Car image HTML
                 let carImgHtml = '';
                 if (member.carHueAngle && member.carHueAngle != 0) {
-                    carImgHtml = `<img src="https://magmal.onrender.com/static/images/cars/painted/${member.carID}_${member.carHueAngle}.png" alt="Car" class="w-20 h-12 object-contain transform -rotate-180">`;
+                    carImgHtml = `<img src="/static/images/cars/painted/${member.carID}_${member.carHueAngle}.png" alt="Car" class="w-20 h-12 object-contain transform -rotate-180">`;
                 } else if (member.carID) {
-                    carImgHtml = `<img src="https://magmal.onrender.com/static/images/cars/${member.carID}.png" alt="Car" class="w-20 h-12 object-contain transform -rotate-180">`;
+                    carImgHtml = `<img src="/static/images/cars/${member.carID}.png" alt="Car" class="w-20 h-12 object-contain transform -rotate-180">`;
                 } else {
                     carImgHtml = `<div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-xs font-black">${member.displayName ? member.displayName.substring(0, 2).toUpperCase() : '??'}</div>`;
                 }

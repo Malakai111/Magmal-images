@@ -57,45 +57,62 @@ class TeamTracker:
         return fetch_team_data_from_api(tag)
     
     def process_snapshot(self, tag, data):
-        """Process and store a data snapshot for a specific team"""
+        """Process and store a data snapshot for a specific team, ensuring carID is saved for team and members."""
         if not data:
             return
-        
+
+        # Ensure carID is present in team info
+        info = data.get("info", {})
+        if "carID" not in info:
+            # Try to get carID from captain/owner if available
+            members = data.get("members", [])
+            owner = next((m for m in members if m.get("role", "").lower() in ["captain", "owner"]), None)
+            if owner and "carID" in owner:
+                info["carID"] = owner["carID"]
+            else:
+                info["carID"] = None
+
+        # Ensure carID is present for each member
+        members = data.get("members", [])
+        for m in members:
+            if "carID" not in m:
+                m["carID"] = None
+
         timestamp = int(time.time())
         snapshot = {
             "timestamp": timestamp,
             "datetime": datetime.fromtimestamp(timestamp).isoformat(),
-            "info": data.get("info"),
-            "members": data.get("members", []),
+            "info": info,
+            "members": members,
             "stats": data.get("stats", []),
             "season": data.get("season", [])
         }
-        
+
         db = self.load_database()
         if not db:
             logger.error("Failed to load database")
             return
-        
+
         if tag not in db["teams"]:
             db["teams"][tag] = {
-                "info": data.get("info"),
+                "info": info,
                 "snapshots": [],
                 "member_history": {},
                 "stats_history": []
             }
-        
+
         team_data = db["teams"][tag]
         team_data["snapshots"].append(snapshot)
-        self.update_member_history(team_data, data.get("members", []), timestamp)
+        self.update_member_history(team_data, members, timestamp)
         self.update_stats_history(team_data, data.get("stats", []), timestamp)
-        team_data["info"] = data.get("info")
-        
+        team_data["info"] = info
+
         db["metadata"]["last_update"] = timestamp
         self.save_database(db)
-        
+
         logger.info(f"[{tag}] Snapshot #{len(team_data['snapshots'])} saved at {snapshot['datetime']}")
         self.check_changes(team_data, snapshot, tag)
-        
+
         return snapshot
     
     def update_member_history(self, team_data, members, timestamp):

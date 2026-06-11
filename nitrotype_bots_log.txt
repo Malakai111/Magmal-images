@@ -1290,3 +1290,62 @@ fications' msg='None' payload={}
 [2026-04-21 21:03:37] [Bot 1] ⚠️  frrace0 DQing after delay
 [2026-04-21 21:03:37] [Bot 2] ⚠️  frrace1 DQing after delay
 [2026-04-21 21:03:37] [Bot 3] ⚠️  frrace2 DQing after delay
+[2026-04-27 12:31:30] User selected: 3 Bots (All DQ)
+[2026-04-27 12:31:32] [DEBUG] Login response headers: qualifying=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT; Max-Age=0; path=/; domain=.nitrotype.com,
+[2026-04-27 12:31:32] Successfully logged in: frrace0 (ID: 59199150)
+[2026-04-27 12:31:32] [DEBUG] Cookies extracted: __cf_bm=AIGJkRz3jCg9CApCI_c9XHnJHoOLzC2p.xmkmrkgVEk-1777311090.3922596-1.0.1.1-zwW571KtW9IHlnKKFccm7
+[2026-04-27 12:31:33] [DEBUG] Login response headers: qualifying=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT; Max-Age=0; path=/; domain=.nitrotype.com,
+[2026-04-27 12:31:33] Successfully logged in: frrace1 (ID: 59199151)
+[2026-04-27 12:31:33] [DEBUG] Cookies extracted: __cf_bm=NFJrVgcbfJ9gBw89spG5kpj6lZZ0QRWEa9oKIdeAY38-1777311091.5779681-1.0.1.1-qxTYKt.1BTgwFz0zcIdE4
+[2026-04-27 12:31:35] [DEBUG] Login response headers: qualifying=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT; Max-Age=0; path=/; domain=.nitrotype.com,
+[2026-04-27 12:31:35] Successfully logged in: frrace2 (ID: 59199152)
+[2026-04-27 12:31:35] [DEBUG] Cookies extracted: __cf_bm=Y0AX6Tyd_nDBaCIHzV4HIfN_tZ8o2YBIVXzIrqBgoS8-1777311093.721295-1.0.1.1-unZZY4F3lfua63VrV_wJUi
+[2026-04-27 12:31:38] 🌐 Starting race with frrace0...
+[2026-04-27 12:31:38] 🔐 Logging in as frrace0...
+[2026-04-27 12:31:40] [Bot 1] [DEBUG] WS Token present: True
+[2026-04-27 12:31:40] [Bot 1] [DEBUG] Cookies present: True
+[2026-04-27 12:31:40] [Bot 1] ✅ frrace0 connected
+[2026-04-27 12:31:41] [Bot 1] 🔐 Sent authentication payload
+[2026-04-27 12:31:41] [Bot 1] 📢 Sent checkin notification
+[2026-04-27 12:31:43] [Bot 2] [DEBUG] WS Token present: True
+[2026-04-27 12:31:43] [Bot 2] [DEBUG] Cookies present: True
+[2026-04-27 12:31:43] [Bot 1] 📤 Join payload sent for tranq_
+[2026-04-27 12:31:43] [Bot 1] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTY1NjI3MzQ5LCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-27 12:31:43] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-27 12:31:43] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199150, "username": "frrace0", "displayName": "LbkTJrapzB", "title": "Raw Racing Recruit", "avgSpeed": 6, "tag": null, "tagColor": null
+[2026-04-27 12:31:43] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-27 12:31:43] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-27 12:31:43] [Bot 1] ⏳ Waiting for leader to start race... (0s)
+[2026-04-27 12:31:43] [Bot 2] ✅ frrace1 connected
+[2026-04-27 12:31:43] [Bot 3] [DEBUG] WS Token present: True
+[2026-04-27 12:31:43] [Bot 3] [DEBUG] Cookies present: True
+[2026-04-27 12:31:44] [Bot 3] ✅ frrace2 connected
+[2026-04-27 12:31:44] [Bot 2] 🔐 Sent authentication payload
+[2026-04-27 12:31:44] [Bot 2] 📢 Sent checkin notification
+[2026-04-27 12:31:44] [Bot 3] 🔐 Sent authentication payload
+[2026-04-27 12:31:45] [Bot 3] 📢 Sent checkin notification
+[2026-04-27 12:31:45] [Bot 2] 📤 Join payload sent for tranq_
+[2026-04-27 12:31:45] [Bot 2] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTY1NjI3MzYxLCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-27 12:31:45] [Bot 2] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-27 12:31:46] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199151, "username": "frrace1", "displayName": "fefifofum", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null,
+[2026-04-27 12:31:46] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-27 12:31:46] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-27 12:31:46] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-27 12:31:46] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-27 12:31:46] [Bot 1] ⏳ Waiting for leader to start race... (2s)
+[2026-04-27 12:31:46] [Bot 3] 📤 Join payload sent for tranq_
+[2026-04-27 12:31:46] [Bot 3] 📨 Full response: {"stream": "auth", "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoidXNlcklEIiwidXNlclNlc3Npb25JRCI6OTY1NjI3MzkxLCJ0ZWFtSUQiOm51bGwsInNlY3Rpb25JRCI6bnVsbCwibWVtYmVyc2hpcCI6ImJhc2ljIi
+[2026-04-27 12:31:46] [Bot 3] ⚠️  UNHANDLED SERVER MESSAGE: stream='auth' msg='None' payload={}
+[2026-04-27 12:31:46] [Bot 2] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 1, "leaderIsRacing": false}}
+[2026-04-27 12:31:46] [Bot 2] ⏳ Waiting for leader to start race... (0s)
+[2026-04-27 12:31:46] [Bot 1] 📨 Full response: {"stream": "notifications", "to": 59199150, "data": {"userID": 59199152, "username": "frrace2", "displayName": "frrace2", "title": "Raw Racing Recruit", "avgSpeed": 9, "tag": null, "tagColor": null, "
+[2026-04-27 12:31:46] [Bot 1] ⚠️  UNHANDLED SERVER MESSAGE: stream='notifications' msg='None' payload={}
+[2026-04-27 12:31:46] [Bot 3] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 2, "leaderIsRacing": false}}
+[2026-04-27 12:31:46] [Bot 3] ⏳ Waiting for leader to start race... (0s)
+[2026-04-27 12:31:46] [Bot 1] 📨 Full response: {"stream": "race", "msg": "wait for leader", "payload": {"waitList": 0, "leaderIsRacing": false}}
+[2026-04-27 12:31:46] [Bot 1] ⏳ Waiting for leader to start race... (3s)
+[2026-04-27 12:32:11] ❌ Race start error: Navigation Timeout Exceeded: 30000 ms exceeded.
+[2026-04-27 12:32:15] [Bot 3] 🔄 frrace2 reconnecting after timeout
+[2026-04-27 12:32:15] [Bot 2] 🔄 frrace1 reconnecting after timeout
+[2026-04-27 12:32:15] [Bot 1] 🔄 frrace0 reconnecting after timeout
+[2026-06-04 14:31:25] Program exited by user

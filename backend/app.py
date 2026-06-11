@@ -1,3 +1,5 @@
+# Place this after app is define
+
 from flask import Flask, render_template, request, jsonify, session, redirect, url_for, flash
 
 # Discord OAuth helpers
@@ -12,7 +14,6 @@ import os
 import sys
 import threading
 import time
-
 # Add the parent directory to path for absolute imports
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -30,16 +31,32 @@ from backend.competition_backend import (
     get_competition_summary as db_get_competition_summary,
     find_comps_by_author,
     get_leaderboard,
-    format_duration,
+    format_duration, 
     get_time_remaining,
-    background_updater
+    background_updater,
+    start_live_updater 
 )
 from backend.competition_helpers import get_competition_view_data
 from backend.utils import fetch_team_data_from_api
+from backend.hall_of_fame_fetcher import (
+    add_hall_of_fame_extra_user,
+    fetch_and_add_many_users,
+    fetch_and_add_single_user,
+    load_hall_of_fame_cache,
+    load_hall_of_fame_extra_users,
+    refresh_hall_of_fame_cache,
+    sort_hall_of_fame_racers,
+)
+
+# Register blueprints
+from backend.admin_panel import admin_bp
+ 
 
 # Initialize Flask app
 app = Flask(__name__, template_folder='templates', static_folder='../static')
 app.secret_key = SECRET_KEY
+app.register_blueprint(admin_bp)
+
 
 # Setup logging
 logging.basicConfig(
@@ -68,6 +85,140 @@ def timestamp_filter(timestamp):
     except (ValueError, TypeError):
         return str(timestamp)
 
+import math
+# --- GLOBAL LEADERBOARD API ENDPOINTS ---
+@app.route('/api/global/teams')
+def api_global_teams():
+    """Return leaderboard data for all tracked teams."""
+    tracked_teams_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'tracked_teams.json')
+    try:
+        with open(tracked_teams_path, 'r', encoding='utf-8') as f:
+            tracked_teams = json.load(f)
+    except Exception:
+        tracked_teams = []
+    from backend.utils import fetch_team_data_from_api
+    teams = []
+    for idx, tag in enumerate(tracked_teams):
+        team_data = fetch_team_data_from_api(tag)
+        if not team_data or 'results' not in team_data:
+            continue
+        info = team_data['results'].get('info', {})
+        members = team_data['results'].get('members', [])
+        avg_wpm = 0
+        peak_wpm = 0
+        total_races = 0
+        points = 0
+        if members:
+            avg_wpm = sum(float(m.get('wpm', 0)) for m in members) / len(members)
+            peak_wpm = max(float(m.get('wpm', 0)) for m in members)
+            total_races = sum(int(m.get('races', 0)) for m in members)
+            points = sum(float(m.get('points', 0)) for m in members)
+        teams.append({
+            'rank': idx + 1,
+            'tag': tag,
+            'name': info.get('name', tag),
+            'logo': info.get('logo', ''),
+            'tagColor': info.get('tagColor', 'ffffff'),
+            'member_count': len(members),
+            'avg_wpm': avg_wpm,
+            'peak_wpm': peak_wpm,
+            'total_races': total_races,
+            'points': points,
+            'enrollment': info.get('enrollment', 'open'),
+            'trendUp': True,  # Placeholder
+            'trend': '0%',
+            'carID': info.get('carID', None)  # Add carID for team
+        })
+    # Sort by points descending
+    teams.sort(key=lambda t: t['points'], reverse=True)
+    # Pagination
+    page = int(request.args.get('page', 1))
+    limit = int(request.args.get('limit', 20))
+    start = (page - 1) * limit
+    end = start + limit
+    paged = teams[start:end]
+    return jsonify({
+        'status': 'OK',
+        'teams': paged,
+        'hasMore': end < len(teams)
+    })
+
+@app.route('/api/global/racers')
+def api_global_racers():
+    """Return leaderboard data for all racers across tracked teams."""
+    tracked_teams_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'tracked_teams.json')
+    try:
+        with open(tracked_teams_path, 'r', encoding='utf-8') as f:
+            tracked_teams = json.load(f)
+    except Exception:
+        tracked_teams = []
+    from backend.utils import fetch_team_data_from_api
+    racers = []
+    unique_teams = set()
+    for tag in tracked_teams:
+        team_data = fetch_team_data_from_api(tag)
+        if not team_data or 'results' not in team_data:
+            continue
+        info = team_data['results'].get('info', {})
+        team_color = info.get('tagColor', 'ffffff')
+        members = team_data['results'].get('members', [])
+        for m in members:
+            racers.append({
+                'displayName': m.get('displayName', m.get('username', 'Unknown')),
+                'username': m.get('username', 'Unknown'),
+                'team_tag': tag,
+                'team_color': team_color,
+                'wpm': float(m.get('wpm', 0)),
+                'accuracy': float(m.get('accuracy', 100)),
+                'races': int(m.get('races', 0)),
+                'points': float(m.get('points', 0)),
+                'level': m.get('level', 1),
+                'membership': m.get('membership', 'basic'),
+                'title': m.get('title', ''),
+                'activity': m.get('activity', []),
+                'carID': m.get('carID', None),  # Add carID for racer
+                'carHueAngle': m.get('carHueAngle', 0)  # Add carHueAngle for racer
+            }) 
+            unique_teams.add(tag) 
+    # Sort by points descending
+    racers.sort(key=lambda r: r['points'], reverse=True)
+    # Pagination
+    page = int(request.args.get('page', 1))
+    limit = int(request.args.get('limit', 20))
+    start = (page - 1) * limit 
+    end = start + limit 
+    paged = racers[start:end]
+    return jsonify({
+        'status': 'OK', 
+        'racers': paged,
+        'uniqueTeams': sorted(list(unique_teams)),
+        'hasMore': end < len(racers)
+    })
+
+# ==================== API ROUTE - GLOBAL STATS FOR LEADERBOARD ====================
+
+
+
+@app.route('/api/global/stats')
+def api_global_stats():
+    """Return total tracked teams and racers for global leaderboard."""
+    tracked_teams_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'tracked_teams.json')
+    try: 
+        with open(tracked_teams_path, 'r', encoding='utf-8') as f:
+            tracked_teams = json.load(f)
+    except Exception:
+        tracked_teams = []
+    total_teams = len(tracked_teams)
+    total_racers = 0
+    from backend.utils import fetch_team_data_from_api
+    for tag in tracked_teams:
+        team_data = fetch_team_data_from_api(tag)
+        if team_data and 'results' in team_data and 'members' in team_data['results']:
+            total_racers += len(team_data['results']['members'])
+    return jsonify({
+        "totalTeams": total_teams,
+        "totalRacers": total_racers
+    })
 
 @app.template_filter('datetime')
 def datetime_filter(timestamp):
@@ -108,6 +259,20 @@ def time_remaining_filter(timestamp):
 def landing_page():
     return render_template('index.html')
 
+# ==================== NEWS API ====================
+
+@app.route('/api/news/latest', methods=['GET'])
+def api_news_latest():
+    """Return the latest news item for the news ticker."""
+    # Example: You can replace this with a database or file read
+    # For now, return a static news item
+    news = {
+        "id": 1,
+        "message": "Welcome to Magmal! Check out the new competitions and features.",
+        "is_urgent": False,
+        "timestamp": int(time.time())
+    }
+    return jsonify(news)
 
 @app.route('/discord/login')
 def discord_login_route():
@@ -203,11 +368,11 @@ def profile():
         pass
     
     return render_template('profile.html', 
-                         user_data=user_data, 
-                         cars_data=cars_data, 
-                         owned_cars=user_data.get('owned_cars', []), 
-                         is_developer=is_developer,
-                         discord_id=discord_id)
+                           user_data=user_data, 
+                           cars_data=cars_data, 
+                           owned_cars=user_data.get('owned_cars', []), 
+                           is_developer=is_developer,
+                           discord_id=discord_id)
 
 
 
@@ -260,7 +425,7 @@ def save_profile_customization():
 
 
 
-@app.route('/competitions/<comp_id>')
+@app.route('/competitions/<comp_id>/')
 def competition_view(comp_id):
     """View a specific competition"""
     competition = db_get_competition(comp_id)
@@ -269,13 +434,12 @@ def competition_view(comp_id):
     
     # Get leaderboard data (including left members for toggle functionality)
     leaderboard_data = get_leaderboard(comp_id, "points", include_left=True)
-    
+
     # Format competitors for template
     competitors = []
-    
     import scrape_loots
     for idx, player_data in enumerate(leaderboard_data, 1):
-        username, display, stats, car_image, title, membership, still_in_team, carID, carHueAngle = player_data
+        rank, username, display, stats, title, membership, still_in_team, team_tag, team_color, carID, carHueAngle = player_data
         total_races, points, wpm, accuracy = stats
 
         if carID == 153:
@@ -296,34 +460,62 @@ def competition_view(comp_id):
             'membership': membership,
             'carID': carID,
             'carHueAngle': carHueAngle,
-            'still_in_team': still_in_team
+            'still_in_team': still_in_team,
+            'team_tag': team_tag,
+            'team_color': team_color
         })
-    
+
     # Competition info
     other = competition.get('other', {})
     start_time = other.get('startcomptime', 0)
     end_time = other.get('endcomptime', 0)
     current_time = time.time()
-    
-    # Fetch team info for colors and name
+    # Calculate duration in hours for template
+    duration_hours = 0
+    if start_time and end_time and end_time > start_time:
+        duration_hours = round((end_time - start_time) / 3600, 2)
+    competition['duration_hours'] = duration_hours
+    competition['start_time'] = start_time if start_time else None
+    competition['end_time'] = end_time if end_time else None
+
+    # Cross comp logic
+    competition_type = other.get('competition_type', 'team')
+    teams = other.get('teams', [])
+    if competition_type == 'cross':
+        team_name = other.get('compname') or 'Cross Competition'
+        if not team_name or team_name.lower() == 'none':
+            team_name = ' vs '.join(teams) if teams else 'Cross Competition'
+        competition['competition_type'] = 'cross'
+        competition['teams'] = teams
+        competition['team_name'] = team_name
+    else:
+        competition['competition_type'] = 'team'
+        competition['teams'] = [other.get('team', '')]
+        competition['team_name'] = competition.get('team_name', other.get('team', ''))
+
+    # Fetch team info for colors and name (single team only)
     team_tag = other.get('team', '')
     team_info = None
     team_color = "9a6db0"  # Default purple color
-    team_name = team_tag
-    
     if team_tag:
         from backend.competition_backend import fetch_team_data
         team_data = fetch_team_data(team_tag)
         if team_data and 'results' in team_data:
             team_info = team_data['results'].get('info', {})
             team_color = team_info.get('tagColor', '9a6db0')
-            team_name = team_info.get('name', team_tag)
-    
-    # Determine competition status
+            if competition['competition_type'] != 'cross':
+                competition['team_name'] = team_info.get('name', team_tag)
+                competition['league_tier'] = team_info.get('leagueTier')
+    competition['team_color'] = team_color
+
+
     not_started = start_time > current_time
-    is_active = start_time <= current_time <= end_time and not other.get('ended', False)
-    is_completed = end_time < current_time or other.get('ended', False)
-    
+    is_active = start_time <= current_time <= (end_time + 60) and not other.get('ended', False)
+    is_completed = (end_time + 60) < current_time or other.get('ended', False)
+    competition['active'] = is_active
+    competition['not_started'] = not_started
+    competition['completed'] = is_completed
+
     # Stats (exclude 0-race players from averages)
     total_competitors = len(competitors)
     total_races = sum(c['races'] for c in competitors)
@@ -335,22 +527,7 @@ def competition_view(comp_id):
 
     return render_template(
         'competition_view.html',
-        competition={
-            'comp_id': competition.get('compid'),
-            'team_tag': team_tag,
-            'team_name': team_name,
-            'team_color': team_color,
-            'team_tag_color': other.get('team_tag_color'),
-            'description': other.get('compdesc'),
-            'start_time': start_time,
-            'end_time': end_time,
-            'active': is_active,
-            'public': other.get('public', True),
-            'author': other.get('author'),
-            'created_at': other.get('created_at'),
-            'duration_hours': int((end_time - start_time) / 3600) if end_time and start_time else 0,
-            'league_tier': other.get('team_league_tier'),
-        },
+        competition=competition,
         competitors=competitors,
         total_races=total_races,
         total_competitors=total_competitors,
@@ -358,7 +535,7 @@ def competition_view(comp_id):
         avg_accuracy=avg_accuracy,
         total_points=total_points,
         not_started=not_started,
-        is_active=is_active,
+        is_active=is_active,  
         is_completed=is_completed,
         now=current_time,
         start_time_ts=start_time
@@ -366,15 +543,15 @@ def competition_view(comp_id):
 
 @app.template_filter('css_rgb')
 def hex_to_rgb(hex_color):
-    """Convert hex color to RGB for CSS shadow"""
+    """Convert hex color to RGB for CSS shadow""" 
     hex_color = hex_color.lstrip('#')
     if len(hex_color) == 6:
         r, g, b = int(hex_color[0:2], 16), int(hex_color[2:4], 16), int(hex_color[4:6], 16)
         return f"{r}, {g}, {b}"
     return "255, 153, 0"  # Default orange
 
-@app.route('/my-competitions')
-def my_competitions():
+@app.route('/competitions/') 
+def competitions():
     """Show all competitions created by the logged-in user"""
     if 'discord_user' not in session:
         flash('Please log in to view your competitions', 'warning')
@@ -574,63 +751,420 @@ def logout():
     session.pop('username', None)
     session.pop('discord_user', None)
     return redirect(url_for('landing_page'))
+ 
 
+import subprocess
+import json
+import re
+from flask import render_template
 
-@app.route('/global')
-def global_leaderboard_page():
-    return render_template('global_leaderboard.html')
+def run_curl(url):
+    """Execute curl command and return the response content."""
+    result = subprocess.run(['curl', '-s', '-L', url], capture_output=True, text=True)
+    return result.stdout if result.returncode == 0 else None
 
+def extract_ntbootstrap_data(content):
+    """Extract the data array from NTBOOTSTRAP function."""
+    # Find the start of the data array
+    start_match = re.search(r'function NTBOOTSTRAP\(\)\{\s*var data = (\[)', content)
+    if not start_match:
+        print("Could not find start of data array")
+        return None
+    
+    start_pos = start_match.start(1)
+    
+    # Now find the matching closing bracket
+    bracket_count = 0
+    in_string = False
+    escape_next = False
+    
+    for i in range(start_pos, len(content)):
+        char = content[i]
+        
+        if escape_next:
+            escape_next = False
+            continue
+            
+        if char == '\\':
+            escape_next = True
+            continue
+            
+        if char == '"' and not escape_next:
+            in_string = not in_string
+            continue
+            
+        if not in_string:
+            if char == '[':
+                bracket_count += 1
+            elif char == ']':
+                bracket_count -= 1
+                if bracket_count == 0:
+                    # Found the end of the data array
+                    data_str = content[start_pos:i+1]
+                    try:
+                        data_array = json.loads(data_str)
+                        return {'data': data_array}
+                    except json.JSONDecodeError as e:
+                        print(f"Failed to parse JSON: {e}")
+                        return None
+    
+    print("Could not find end of data array")
+    return None
 
-# ==================== API ROUTES - COMPETITIONS ====================
-
-@app.route('/api/competition/create', methods=['POST'])
-def api_create_competition():
-    """Create a new competition using the database backend"""
+def get_season_name():
+    """Fetch and extract just the active season name from Nitro Type."""
+    url = "https://www.nitrotype.com/index/nitrotype/bootstrap.js"
     try:
-        data = request.json
-        
-        # Validate required fields
-        team_tag = data.get('team_tag')
-        duration_hours = data.get('duration_hours')
-        
-        if not team_tag:
-            return jsonify({"status": "ERROR", "error": "Team tag is required"}), 400
-        
+        content = run_curl(url) 
+        if not content:
+            return {"name": "The Elite", "start": None, "end": None}
+        bootstrap_data = extract_ntbootstrap_data(content)
+        if not bootstrap_data:
+            return {"name": "The Elite", "start": None, "end": None}
+        data_array = bootstrap_data['data']
+        for item in data_array:
+            if item[0] == 'ACTIVE_SEASONS':
+                active_seasons = item[1] if len(item) > 1 else []
+                if active_seasons and len(active_seasons) > 0:
+                    season = active_seasons[0]
+                    return {
+                        "name": season.get('name', 'The Elite'),
+                        "start": season.get('startStamp'),
+                        "end": season.get('endStamp')
+                    }
+        return {"name": "The Elite", "start": None, "end": None}
+    except Exception as e:
+        print(f"Error fetching season data: {e}")
+        return {"name": "The Elite", "start": None, "end": None}
+
+@app.route('/leaderboard/season/')
+@app.route('/leaderboards/season')
+def global_leaderboard_page():
+    """Legacy season leaderboard route -> Hall of Fame."""
+    return redirect('/leaderboard/hall_of_fame?all_time')
+
+
+@app.route('/leaderboard/hall_of_fame')
+def hall_of_fame_page(): 
+    """All-time Hall of Fame view."""
+    season_info = get_season_name()
+    all_time_mode = 'all_time' in request.args or request.args.get('mode') == 'all_time'
+    can_refresh = False
+    if 'discord_user' in session:
+        username = (session['discord_user'].get('username') or '').lower()
+        can_refresh = username == 'malakaii11'
+
+    return render_template(
+        'hall_of_fame.html',
+        season_name=season_info.get('name', 'Hall of Fame'),
+        all_time=all_time_mode,
+        can_refresh=can_refresh,
+        can_add_user=can_refresh,
+    )
+
+
+@app.route('/api/hall_of_fame/racers', methods=['GET'])
+def api_hall_of_fame_racers():
+    """Return cached Hall of Fame racers sorted by category."""
+    try:
+        category = request.args.get('category', 'races')
+        team_filter = request.args.get('team', 'all')
+        membership_filter = request.args.get('membership', 'all').lower()
+        search = (request.args.get('search') or '').strip().lower()
+
+        payload = load_hall_of_fame_cache()
+        racers = payload.get('racers', [])
+
+        # Only show racers that are explicitly in the extra-users list.
+        # This filters out any team members that may be in the old cache.
+        extra_users_set = {u.lower() for u in load_hall_of_fame_extra_users()}
+        racers = [r for r in racers if (r.get('username') or '').lower() in extra_users_set]
+
+        if team_filter and team_filter != 'all':
+            if team_filter == 'none':
+                racers = [r for r in racers if not (r.get('team_tag') or '').strip()]
+            else:
+                racers = [r for r in racers if (r.get('team_tag') or '').upper() == team_filter.upper()]
+        if membership_filter and membership_filter != 'all':
+            racers = [r for r in racers if (r.get('membership') or '').lower() == membership_filter]
+        if search:
+            racers = [
+                r for r in racers
+                if search in (r.get('username') or '').lower() or search in (r.get('displayName') or '').lower()
+            ]
+ 
+        if category == 'races':
+            def _races_value(item):
+                try:
+                    return int(float(item.get('races', 0) or 0))
+                except Exception:
+                    return 0
+            racers = [r for r in racers if _races_value(r) >= 50000]
+
+        sorted_racers = sort_hall_of_fame_racers(racers, category)
+        unique_teams = sorted({r.get('team_tag', '') for r in sorted_racers if r.get('team_tag')})
+
+        return jsonify({
+            'status': 'OK',
+            'category': category,
+            'updated_at': payload.get('updated_at'),
+            'racers': sorted_racers,
+            'uniqueTeams': unique_teams,
+            'extraUsers': load_hall_of_fame_extra_users(),
+            'total': len(sorted_racers),
+        })
+    except Exception as e:
+        logging.error(f"Error loading Hall of Fame racers: {e}")
+        return jsonify({'status': 'ERROR', 'error': str(e)}), 500
+
+ 
+@app.route('/api/hall_of_fame/refresh', methods=['POST'])
+def api_hall_of_fame_refresh():
+    """Refresh Hall of Fame racer cache (owner only)."""
+    try:
+        if 'discord_user' not in session: 
+            return jsonify({'status': 'ERROR', 'error': 'Not authenticated'}), 401
+
+        username = (session['discord_user'].get('username') or '').lower()
+        if username != 'malakaii11':
+            return jsonify({'status': 'ERROR', 'error': 'Forbidden'}), 403
+
+        tracked_teams_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'tracked_teams.json')
+        try: 
+            with open(tracked_teams_path, 'r', encoding='utf-8') as f:
+                tracked_teams = json.load(f)
+        except Exception:
+            tracked_teams = []
+
+        extra_usernames = load_hall_of_fame_extra_users()
+
+        payload = refresh_hall_of_fame_cache(extra_usernames=extra_usernames)
+        return jsonify({
+            'status': 'OK',
+            'updated_at': payload.get('updated_at'),
+            'total_racers': payload.get('total_racers', 0),
+            'failed_racers': payload.get('failed_racers', 0),
+        })
+    except Exception as e:
+        logging.error(f"Error refreshing Hall of Fame cache: {e}")
+        return jsonify({'status': 'ERROR', 'error': str(e)}), 500
+
+
+@app.route('/api/hall_of_fame/add_user', methods=['POST'])
+def api_hall_of_fame_add_user():
+    """Add one or many standalone racers and fetch NitroType data immediately."""
+    try:
+        if 'discord_user' not in session:
+            return jsonify({'status': 'ERROR', 'error': 'Not authenticated'}), 401
+
+        discord_username = (session['discord_user'].get('username') or '').lower()
+        if discord_username != 'malakaii11':
+            return jsonify({'status': 'ERROR', 'error': 'Forbidden'}), 403
+
+        req_payload = request.get_json(silent=True) or {}
+
+        raw_usernames = req_payload.get('usernames')
+        if isinstance(raw_usernames, list):
+            candidates = raw_usernames
+        else:
+            single_username = req_payload.get('username')
+            candidates = [single_username] if single_username else []
+
+        normalized_usernames = []
+        seen = set()
+        for item in candidates:
+            uname = str(item or '').strip()
+            if not uname:
+                continue
+            lower = uname.lower()
+            if lower in seen:
+                continue
+            seen.add(lower)
+            normalized_usernames.append(uname)
+
+        if not normalized_usernames:
+            return jsonify({'status': 'ERROR', 'error': 'Username is required'}), 400
+
+        existing_users = load_hall_of_fame_extra_users()
+        existing_tracked = {u.lower() for u in existing_users}
+
+        newly_tracked = []
+        already_tracked = []
+
+        for uname in normalized_usernames:
+            lower = uname.lower()
+            ok, _, _ = add_hall_of_fame_extra_user(uname)
+            if ok:
+                if lower in existing_tracked:
+                    already_tracked.append(uname)
+                else:
+                    newly_tracked.append(uname)
+                    existing_tracked.add(lower)
+            else:
+                already_tracked.append(uname)
+
+        cache_payload = load_hall_of_fame_cache()
+        already_in_cache = {
+            (r.get('username') or '').strip().lower()
+            for r in cache_payload.get('racers', [])
+            if (r.get('username') or '').strip()
+        }
+
+        fetch_result = fetch_and_add_many_users(
+            normalized_usernames,
+            already_in_cache=already_in_cache,
+        )
+
+        users = load_hall_of_fame_extra_users()
+        fetched_now = fetch_result.get('added', [])
+        fetch_errors = fetch_result.get('errors', [])
+        skipped = fetch_result.get('skipped', [])
+        warnings = fetch_result.get('warnings', [])
+
+        summary = {
+            'requested': len(normalized_usernames),
+            'newly_tracked': len(newly_tracked),
+            'already_tracked': len(already_tracked),
+            'fetched_now': len(fetched_now),
+            'fetch_errors': len(fetch_errors),
+            'skipped': len(skipped),
+            'warnings': len(warnings),
+        }
+
+        message = (
+            f"Tracked {summary['newly_tracked']} new racer(s), "
+            f"fetched {summary['fetched_now']} racer(s) now"
+        )
+        if summary['fetch_errors']:
+            message += f", {summary['fetch_errors']} fetch error(s)"
+        message += '.'
+
+        return jsonify({
+            'status': 'OK',
+            'message': message,
+            'summary': summary,
+            'tracked_new': newly_tracked,
+            'tracked_existing': already_tracked,
+            'fetched': fetched_now,
+            'errors': fetch_errors,
+            'skipped': skipped,
+            'warnings': warnings,
+            'extraUsers': users,
+        })
+    except Exception as e:
+        logging.error(f"Error adding Hall of Fame user: {e}")
+        return jsonify({'status': 'ERROR', 'error': str(e)}), 500
+
+# ==================== API ROUTES - COMPETITIONS ==================== 
+
+  
+# Updated endpoint to handle multipart/form-data for banner upload
+@app.route('/api/competition/create', methods=['POST'])  
+def api_create_competition():
+    """Create a new competition - supports single team OR multiple teams for cross comps, with optional banner upload"""
+    try:
+        # Accept both JSON and form-data 
+        if request.content_type and request.content_type.startswith('multipart/form-data'):
+            form = request.form
+            files = request.files 
+            # Parse fields
+            team_tag = form.get('team_tag')
+            teams = form.getlist('teams[]') or form.getlist('teams')
+            duration_hours = form.get('duration_hours', type=float)
+            comp_id = form.get('comp_id')
+            description = form.get('description')
+            public = form.get('public', 'true').lower() in ['true', '1', 'on']
+            no_data = form.get('no_data', 'false').lower() in ['true', '1', 'on']
+            start_time = form.get('start_time')
+            banner_file = files.get('banner')
+            is_season = form.get('is_season', 'false').lower() in ['true', '1', 'on']
+            season_start = form.get('season_start')
+            season_end = form.get('season_end')
+        else:
+            data = request.json or {}
+            team_tag = data.get('team_tag')
+            teams = data.get('teams')
+            duration_hours = data.get('duration_hours')
+            comp_id = data.get('comp_id')
+            description = data.get('description')
+            public = data.get('public', True)
+            no_data = data.get('no_data', False)
+            start_time = data.get('start_time')
+            banner_file = None
+            is_season = data.get('is_season', False)
+            season_start = data.get('season_start')
+            season_end = data.get('season_end')
+
+        # Normalize teams list in one place regardless of content type.
+        if isinstance(teams, list):
+            teams = [str(t).strip().upper() for t in teams if str(t).strip()]
+        else:
+            teams = []
+
+        # Determine competition type
+        if teams and len(teams) > 1:
+            competition_type = "cross"
+            teams_list = teams
+            if not teams_list or len(teams_list) < 2:
+                return jsonify({"status": "ERROR", "error": "Cross competition requires at least 2 teams"}), 400
+        elif team_tag:
+            competition_type = "team"
+            teams_list = [team_tag]
+        else:
+            return jsonify({"status": "ERROR", "error": "Either team_tag or teams array is required"}), 400
+
         if not duration_hours:
             return jsonify({"status": "ERROR", "error": "Duration hours is required"}), 400
-        
+
         # Get author from session or request
         author = None
         if 'discord_user' in session:
             author = session['discord_user'].get('username')
-        elif data.get('author'):
-            author = data.get('author')
-        
+        # No else: only allow session user for file upload
+
+
+
         # Calculate timestamps
         current_time = time.time()
-        start_time = data.get('start_time', current_time)
-        
-        # Handle different start_time formats
-        if isinstance(start_time, str):
+        if is_season and season_start and season_end:
+            # Season mode: use provided unix timestamps
             try:
-                start_time = datetime.fromisoformat(start_time.replace('Z', '+00:00')).timestamp()
+                start_time_val = float(season_start)
+                end_time = float(season_end)
             except Exception:
-                start_time = current_time
-        elif isinstance(start_time, (int, float)):
-            start_time = float(start_time)
+                return jsonify({"status": "ERROR", "error": "Invalid season timestamps"}), 400
         else:
-            start_time = current_time
+            if start_time:
+                try:
+                    start_time_val = float(datetime.fromisoformat(start_time.replace('Z', '+00:00')).timestamp()) if isinstance(start_time, str) and '-' in start_time else float(start_time)
+                except Exception:
+                    start_time_val = current_time
+            else:
+                start_time_val = current_time
+            end_time = start_time_val + (float(duration_hours) * 3600)
+
+        # Allow start time in the past, but end time must be in the future
+        # Allow start time in the past, but end time must be in the future (with buffer)
+        # Add 60 second buffer to prevent immediate ending
+        if end_time <= current_time + 60:
+            return jsonify({"status": "ERROR", "error": "End time must be at least 1 minute in the future."}), 400
         
-        end_time = start_time + (duration_hours * 3600)
-        
+        # If start time is in the past by more than 1 hour, warn but allow (with note)
+        if start_time_val < current_time - 3600:
+            logging.warning(f"Creating competition with start time {start_time_val} which is more than 1 hour in the past")
+            # Still allow it, but log warning
+            
         # Generate comp_id if not provided
-        comp_id = data.get('comp_id')
         if not comp_id:
-            comp_id = f"{team_tag.lower()}_{int(start_time)}"
-        
-        # Fetch team info for extra fields
+            if competition_type == "cross":
+                comp_id = f"cross_{'_'.join(teams_list)}_{int(start_time_val)}"
+            else:
+                comp_id = f"{team_tag.lower()}_{int(start_time_val)}"
+
+        # Fetch team info for extra fields (use first team for display)
         from backend.utils import fetch_team_data_from_api
-        team_info = fetch_team_data_from_api(team_tag)
+        first_team = teams_list[0]
+        team_info = fetch_team_data_from_api(first_team)
         team_name = None
         team_tag_color = None
         team_league_tier = None
@@ -640,16 +1174,38 @@ def api_create_competition():
             team_tag_color = info.get('tagColor')
             team_league_tier = info.get('leagueTier')
 
+        # Handle banner upload
+        banner_path = None
+        if banner_file:
+            # Save to static/banners/ with comp_id as filename
+            ext = os.path.splitext(banner_file.filename)[1]
+            safe_comp_id = ''.join(c for c in comp_id if c.isalnum() or c in ('_', '-'))
+            banner_folder = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'static', 'banners')
+            os.makedirs(banner_folder, exist_ok=True)
+            banner_filename = f"{safe_comp_id}{ext}"
+            banner_path = os.path.join(banner_folder, banner_filename)
+            banner_file.save(banner_path)
+            # Store as web path
+            banner_path = f"/static/banners/{banner_filename}"
+
         # Create competition using database backend
-        success, message = db_create_competition(
+        from backend.competition_backend import create_competition
+
+        # Pass banner_path in description or as a new field if needed
+        extra_description = description or ""
+        if banner_path:
+            extra_description = (extra_description + f"\n[BANNER]{banner_path}").strip()
+
+        success, message = create_competition(
             compid=comp_id,
-            team=team_tag,
-            startcomptime=start_time,
+            teams=teams_list,
+            startcomptime=start_time_val,
             endcomptime=end_time,
             user=author or "anonymous",
-            no_data=data.get('no_data', False),
-            public=data.get('public', True),
-            description=data.get('description')
+            no_data=no_data,
+            public=public,
+            description=extra_description,
+            competition_type=competition_type
         )
 
         if success:
@@ -658,13 +1214,16 @@ def api_create_competition():
                 "message": message,
                 "competition": {
                     "comp_id": comp_id,
-                    "team_tag": team_tag,
-                    "start_time": start_time,
+                    "teams": teams_list if competition_type == "cross" else None,
+                    "team_tag": team_tag if competition_type == "team" else None,
+                    "competition_type": competition_type,
+                    "start_time": start_time_val,
                     "end_time": end_time,
                     "duration_hours": duration_hours,
                     "team_name": team_name,
                     "team_tag_color": team_tag_color,
-                    "team_league_tier": team_league_tier
+                    "team_league_tier": team_league_tier,
+                    "banner": banner_path
                 }
             })
         else:
@@ -672,12 +1231,18 @@ def api_create_competition():
                 "status": "ERROR",
                 "error": message
             }), 500
-            
+
+
     except Exception as e:
-        logging.error(f"Error creating competition: {e}")
         import traceback
-        traceback.print_exc()
-        return jsonify({"status": "ERROR", "error": str(e)}), 500
+        tb = traceback.format_exc()
+        logging.error(f"Error creating competition: {e}\n{tb}")
+        return jsonify({"status": "ERROR", "error": f"{str(e)}\n{tb}"}), 500
+# Remove legacy /admin/season/create and redirect to global_leaderboard.html
+@app.route('/admin/season/create', methods=['GET', 'POST'])
+def admin_season_create_redirect():
+    # Always redirect to the global leaderboard or competition creation page
+    return redirect(url_for('global_leaderboard_page'))
 
 
 @app.route('/api/competition/<comp_id>', methods=['GET'])
@@ -753,8 +1318,14 @@ def api_delete_competition(comp_id):
     try:
         if 'discord_user' not in session:
             return jsonify({"status": "ERROR", "error": "Not authenticated"}), 401
-        
-        if db_delete_competition(comp_id, session):
+
+        discord_user = session.get('discord_user') or {}
+        session_data = {
+            'username': discord_user.get('username'),
+            'userid': discord_user.get('id'),
+        }
+
+        if db_delete_competition(comp_id, session_data):
             return jsonify({"status": "OK", "message": "Competition deleted"})
         else:
             return jsonify({"status": "ERROR", "error": "Competition not found or unauthorized"}), 404
@@ -839,6 +1410,117 @@ def get_current_team(tag):
     })
 
 
+@app.route('/season/tracker')
+def season_tracker():
+    """Display season tracker page with current season competition"""
+    from backend.competition_backend import fetch_current_season_info, get_cached_comp_data, get_season_banner
+    
+    season_info = fetch_current_season_info() 
+    season_comp_id = f"season_{season_info.get('id', 'current')}"
+    season_comp = get_cached_comp_data(season_comp_id)
+    
+    if not season_comp:
+        # No season competition exists yet
+        return render_template(
+            'season_tracker.html',
+            season_name=season_info.get('name', 'No Active Season'),
+            season_start=None,
+            season_end=None,
+            team_stats=[],
+            total_teams=0,
+            total_racers=0,
+            season_image='/static/season_banners/default.jpg'
+        )
+    
+    # Get competition data
+    other = season_comp.get('other', {})
+    start_time = other.get('startcomptime')
+    end_time = other.get('endcomptime')
+    teams = other.get('teams', [])
+    
+    # Get banner from description
+    banner = get_season_banner(season_comp_id) or '/static/season_banners/default.jpg'
+    
+    # Get team stats from competition players
+    players = season_comp.get('players', [])
+    
+    # Group by team and calculate stats
+    team_stats = {}
+    for player in players:
+        if not player.get('still_in_team', True):
+            continue
+        
+        team_tag = player.get('team_tag', '')
+        if not team_tag:
+            continue
+        
+        if team_tag not in team_stats:
+            team_stats[team_tag] = {
+                'tag': team_tag,
+                'member_count': 0,
+                'total_races': 0,
+                'total_points': 0,
+                'total_wpm': 0,
+                'members': []
+            }
+        
+        team_stats[team_tag]['member_count'] += 1
+        team_stats[team_tag]['total_races'] += player.get('total-races', player.get('total_races', 0))
+        team_stats[team_tag]['total_points'] += float(player.get('points', 0))
+        team_stats[team_tag]['total_wpm'] += float(player.get('wpm', 0))
+        team_stats[team_tag]['members'].append(player)
+    
+    # Calculate averages and prepare leaderboard
+    leaderboard = []
+    for team_tag, stats in team_stats.items():
+        leaderboard.append({
+            'tag': team_tag,
+            'member_count': stats['member_count'],
+            'total_races': stats['total_races'],
+            'points': stats['total_points'],
+            'avg_wpm': stats['total_wpm'] / stats['member_count'] if stats['member_count'] > 0 else 0,
+            'rank': 0
+        })
+    
+    # Sort by points
+    leaderboard.sort(key=lambda x: x['points'], reverse=True)
+    for idx, team in enumerate(leaderboard, 1):
+        team['rank'] = idx
+    
+    total_teams = len(leaderboard)
+    total_racers = sum(t['member_count'] for t in leaderboard)
+    
+    # Format dates
+    def fmt(ts):
+        if not ts:
+            return ""
+        return datetime.fromtimestamp(ts).strftime('%m/%d/%Y')
+    
+    return render_template(
+        'season_tracker.html',
+        season_name=season_info.get('name', 'Season'),
+        season_start=fmt(start_time),
+        season_end=fmt(end_time),
+        team_stats=leaderboard,
+        total_teams=total_teams,
+        total_racers=total_racers,
+        season_image=banner
+    )
+
+
+
+@app.route('/season/<season_name>')
+def season_competition_view(season_name):
+    """Route to view a season competition by season name (lowercase, underscores)"""
+    comp_id = f'season_{season_name}'
+    competition = db_get_competition(comp_id)
+    if not competition:
+        return render_template('competition_view.html', competition=None, error='Season competition not found')
+    leaderboard_data = get_leaderboard(comp_id, "points", include_left=True)
+    return render_template('competition_view.html', competition=competition, leaderboard_data=leaderboard_data)
+
+
+
 # ==================== STARTUP ====================
 
 if __name__ == '__main__':
@@ -849,6 +1531,9 @@ if __name__ == '__main__':
     updater_thread = threading.Thread(target=background_updater, daemon=True)
     updater_thread.start()
     logging.info("Competition background updater started")
+    
+    # REMOVE THIS LINE - we don't need separate season updater:
+    # season_updater_thread = start_season_updater()
     
     # Start Nitro Type data fetcher
     from backend.nt_fetcher import start_nt_fetcher

@@ -8,6 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Space+Grotesk:wght@300;700&family=Bangers&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/season.css">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://omnipotent.net/jquery.sparkline/2.1.2/jquery.sparkline.min.js"></script>
 
@@ -209,35 +210,24 @@
 <body>
     <div class="cyber-grid"></div>
 
-    <!-- Navigation (include your navbar here) -->
-    <nav class="border-b border-white/5 bg-black/20 backdrop-blur-md sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-6 py-4">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-8">
-                    <h1 class="text-2xl font-black tracking-tighter">
-                        <span class="text-orange-500">MAGMAL</span>
-                        <span class="text-xs text-slate-500 ml-2">GLOBAL</span>
-                    </h1>
-                </div>
-            </div>
-        </div>
-    </nav>
+    {% include 'navbar.html' %}
 
     <main class="max-w-7xl mx-auto px-6 py-12">
         
         <header class="mb-12">
-            <div class="flex flex-col md:flex-row justify-between items-end gap-6">
-                <div>
+            <div class="relative rounded-xl overflow-hidden flex flex-col md:flex-row justify-between items-end gap-6"
+                style="min-height:220px; background: url('{{ season_image }}') center center / cover no-repeat, #222; background-size: cover; background-position: center center; background-repeat: no-repeat;">
+                <div class="absolute inset-0 bg-black/60 z-0"></div>
+                <div class="relative z-10 p-8">
                     <div class="inline-block mb-3 bg-orange-500/10 border border-orange-500/20 px-4 py-1 rounded-md">
                         <span class="text-[10px] font-black tracking-[0.2em] uppercase text-orange-400">
                             LIVE GLOBAL RANKINGS
                         </span>
                     </div>
-                    <h1 class="hero-title text-6xl uppercase mb-2">The Elite</h1>
+                    <h1 class="hero-title text-6xl uppercase mb-2" id="season-title">{{ season_name }}</h1>
                     <p class="text-slate-400 text-sm">Top performers across all teams and individual racers</p>
                 </div>
-                
-                <div class="flex gap-3">
+                <div class="relative z-10 flex gap-3 p-8">
                     <div class="magmal-card px-4 py-2 flex items-center gap-2">
                         <i class="fa-solid fa-users text-blue-400"></i>
                         <span class="text-sm font-bold" id="total-teams">0</span>
@@ -313,11 +303,10 @@
                         <thead>
                             <tr class="text-slate-500 uppercase text-[10px] font-black tracking-[0.2em]">
                                 <th class="pb-4 pl-4">Rank</th>
-                                <th class="pb-4">Team</th>
                                 <th class="pb-4">Tag</th>
+                                <th class="pb-4">Name</th>
                                 <th class="pb-4">Members</th>
                                 <th class="pb-4">Avg WPM</th>
-                                <th class="pb-4">Peak WPM</th>
                                 <th class="pb-4">Total Races</th>
                                 <th class="pb-4">Points</th>
                                 <th class="pb-4">Enrollment</th>
@@ -330,11 +319,7 @@
                     </table>
                 </div>
                 
-                <div class="p-6 bg-white/5 border-t border-white/5 text-center">
-                    <button id="load-more-teams" class="text-sm font-black italic uppercase tracking-widest text-slate-400 hover:text-white transition">
-                        Load More Teams <i class="fa-solid fa-chevron-down ml-2"></i>
-                    </button>
-                </div>
+                <!-- No Load More Teams button -->
             </div>
         </div>
 
@@ -349,7 +334,6 @@
                         <option value="accuracy">Sort by: Accuracy</option>
                         <option value="races">Sort by: Races</option>
                         <option value="points">Sort by: Points</option>
-                        <option value="level">Sort by: Level</option>
                     </select>
                     
                     <select id="racer-membership-filter" class="filter-dropdown" title="Filter racers by membership">
@@ -393,17 +377,13 @@
                 <div class="overflow-x-auto p-6">
                     <table class="w-full leaderboard-table text-left">
                         <thead>
-                            <tr class="text-slate-500 uppercase text-[10px] font-black tracking-[0.2em]">
-                                <th class="pb-4 pl-4">Rank</th>
-                                <th class="pb-4">Racer</th>
-                                <th class="pb-4">Team</th>
-                                <th class="pb-4">WPM</th>
-                                <th class="pb-4">Accuracy</th>
-                                <th class="pb-4">Races</th>
-                                <th class="pb-4">Points</th>
-                                <th class="pb-4">Level</th>
-                                <th class="pb-4">Membership</th>
-                                <th class="pb-4 text-right pr-4">Activity</th>
+                            <tr class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                <th class="px-4 py-3">RANK</th>
+                                <th class="px-4 py-3">RACER</th>
+                                <th class="px-4 py-3 text-right hidden sm:table-cell">RACES</th>
+                                <th class="px-4 py-3 text-right hidden md:table-cell">AVG SPEED</th>
+                                <th class="px-4 py-3 text-right hidden lg:table-cell">ACCURACY</th>
+                                <th class="px-4 py-3 text-right">POINTS</th>
                             </tr>
                         </thead>
                         <tbody id="racers-tbody">
@@ -412,11 +392,6 @@
                     </table>
                 </div>
                 
-                <div class="p-6 bg-white/5 border-t border-white/5 text-center">
-                    <button id="load-more-racers" class="text-sm font-black italic uppercase tracking-widest text-slate-400 hover:text-white transition">
-                        Load More Racers <i class="fa-solid fa-chevron-down ml-2"></i>
-                    </button>
-                </div>
             </div>
         </div>
 
@@ -434,7 +409,7 @@
     let racersData = [];
     let teamsPage = 1;
     let racersPage = 1;
-    const pageSize = 20;
+    const pageSize = 10000;
 
     // DOM Elements
     const mainTabs = ['teams', 'racers'];
@@ -548,7 +523,7 @@
             const search = document.getElementById('team-search')?.value || '';
 
             const params = new URLSearchParams({
-                page: teamsPage,
+                page: 1,
                 limit: pageSize,
                 sort: sortBy,
                 category: category,
@@ -564,24 +539,9 @@
             const data = await response.json();
 
             if (data.status === 'OK') {
-                if (reset) {
-                    teamsData = data.teams || [];
-                } else {
-                    teamsData = [...teamsData, ...(data.teams || [])];
-                }
-                
+                teamsData = data.teams || [];
                 renderTeamsTable();
                 renderTeamsPodium();
-                
-                const loadMoreBtn = document.getElementById('load-more-teams');
-                if (loadMoreBtn) {
-                    if (data.hasMore) {
-                        loadMoreBtn.style.display = 'block';
-                    } else {
-                        loadMoreBtn.style.display = 'none';
-                    }
-                }
-                
                 document.getElementById('teams-last-updated').textContent = getCurrentTime();
             }
         } catch (error) {
@@ -617,7 +577,7 @@
             const search = document.getElementById('racer-search')?.value || '';
 
             const params = new URLSearchParams({
-                page: racersPage,
+                page: 1,
                 limit: pageSize,
                 sort: sortBy,
                 category: category,
@@ -635,28 +595,11 @@
             const data = await response.json();
 
             if (data.status === 'OK') {
-                if (reset) {
-                    racersData = data.racers || [];
-                } else {
-                    racersData = [...racersData, ...(data.racers || [])];
-                }
-                
+                racersData = data.racers || [];
                 renderRacersTable();
                 renderRacersPodium();
                 populateTeamFilter(data.uniqueTeams || []);
-                
-                const loadMoreBtn = document.getElementById('load-more-racers');
-                if (loadMoreBtn) {
-                    if (data.hasMore) {
-                        loadMoreBtn.style.display = 'block';
-                    } else {
-                        loadMoreBtn.style.display = 'none';
-                    }
-                }
-                
                 document.getElementById('racers-last-updated').textContent = getCurrentTime();
-                
-                // Initialize sparklines
                 setTimeout(initSparklines, 100);
             }
         } catch (error) {
@@ -686,7 +629,7 @@
         
         podium.innerHTML = `
             <!-- 2nd Place -->
-            <div class="podium-card magmal-card p-6 silver-glow order-1 md:order-1">
+            <div class="podium-card magmal-card p-6 silver-glow order-1 md:order-1" style="background: url('https://media.discordapp.net/attachments/1195910108056653914/1504745504494325760/419638470_0b5b0fad-a1ef-47b3-b31d-910141326272.jpg?ex=6a081af5&is=6a06c975&hm=f919df43b3f1a0c70e747c8a47a3235ee5a02268daef9c66235023b5385ad0ff&=&format=webp&width=1400&height=800') center center / cover no-repeat;">
                 <div class="text-center">
                     <span class="text-4xl mb-2 block">${top3[1]?.logo || '🥈'}</span>
                     <div class="text-slate-400 text-xs mb-1">2ND PLACE</div>
@@ -700,7 +643,7 @@
             </div>
             
             <!-- 1st Place -->
-            <div class="podium-card magmal-card p-8 gold-glow order-0 md:order-2 scale-110 z-10">
+            <div class="podium-card magmal-card p-8 gold-glow order-0 md:order-2 scale-110 z-10" style="background: url('https://media.discordapp.net/attachments/1044047267264483378/1504741113226068029/ABSTRACT_WALLPAPER_Mesa_de_trabajo_1.jpg?ex=6a0816de&is=6a06c55e&hm=82aa24eaf42bd9c7a4ee46e159aa16140a5770b05d4ffb2e5282027beb549879&=&format=webp&width=1240&height=820') center center / cover no-repeat;">
                 <div class="text-center">
                     <span class="text-5xl mb-2 block">${top3[0]?.logo || '🥇'}</span>
                     <div class="text-yellow-400 text-xs mb-1">1ST PLACE</div>
@@ -741,7 +684,7 @@
         
         podium.innerHTML = `
             <!-- 2nd Place -->
-            <div class="podium-card magmal-card p-6 silver-glow order-1 md:order-1">
+            <div class="podium-card magmal-card p-6 silver-glow order-1 md:order-1" style="background: url('https://media.discordapp.net/attachments/1195910108056653914/1504745504494325760/419638470_0b5b0fad-a1ef-47b3-b31d-910141326272.jpg?ex=6a081af5&is=6a06c975&hm=f919df43b3f1a0c70e747c8a47a3235ee5a02268daef9c66235023b5385ad0ff&=&format=webp&width=1400&height=800') center center / cover no-repeat;">
                 <div class="text-center">
                     <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-gradient-to-br from-slate-400 to-slate-600 flex items-center justify-center">
                         <i class="fa-solid fa-user text-2xl"></i>
@@ -757,7 +700,7 @@
             </div>
             
             <!-- 1st Place -->
-            <div class="podium-card magmal-card p-8 gold-glow order-0 md:order-2 scale-110 z-10">
+            <div class="podium-card magmal-card p-8 gold-glow order-0 md:order-2 scale-110 z-10" style="background: url('https://media.discordapp.net/attachments/1044047267264483378/1504741113226068029/ABSTRACT_WALLPAPER_Mesa_de_trabajo_1.jpg?ex=6a0816de&is=6a06c55e&hm=82aa24eaf42bd9c7a4ee46e159aa16140a5770b05d4ffb2e5282027beb549879&=&format=webp&width=1240&height=820') center center / cover no-repeat;">
                 <div class="text-center">
                     <div class="w-20 h-20 mx-auto mb-3 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center border-2 border-yellow-300">
                         <i class="fa-solid fa-crown text-3xl text-yellow-900"></i>
@@ -819,19 +762,17 @@
             row.innerHTML = `
                 <td class="py-4 pl-4 font-black italic team-rank-${team.rank}">#${team.rank.toString().padStart(2, '0')}</td>
                 <td class="py-4">
+                    <span class="team-badge" style="background: linear-gradient(135deg, #${team.tagColor || '3b82f6'}, #1e40af); color: #fff; border: 1.5px solid #${team.tagColor || '3b82f6'}; font-family: 'Space Grotesk', monospace; font-weight: 900; font-size: 1rem; padding: 0.25rem 1rem; border-radius: 2rem; letter-spacing: 0.05em;">${team.tag}</span>
+                </td>
+                <td class="py-4">
                     <div class="flex items-center gap-2">
-                        <span class="text-xl">${team.logo || '🏁'}</span>
                         <div>
                             <div class="font-bold">${team.name}</div>
                         </div>
                     </div>
                 </td>
-                <td class="py-4">
-                    <span class="font-mono font-bold" style="color: #${team.tagColor}">${team.tag}</span>
-                </td>
                 <td class="py-4 font-bold">${team.member_count}</td>
                 <td class="py-4 text-white">${team.avg_wpm?.toFixed(1) || 0}</td>
-                <td class="py-4 text-slate-400">${team.peak_wpm || 0}</td>
                 <td class="py-4 text-slate-400">${team.total_races?.toLocaleString() || 0}</td>
                 <td class="py-4 text-orange-400">${team.points?.toLocaleString() || 0}</td>
                 <td class="py-4">
@@ -868,43 +809,48 @@
             else if (index === 1) rankClass = 'text-slate-400';
             else if (index === 2) rankClass = 'text-amber-600';
 
-            const membershipClass = racer.membership === 'diamond' ? 'text-cyan-400' :
-                                   racer.membership === 'platinum' ? 'text-purple-400' : 
-                                   racer.membership === 'gold' ? 'text-yellow-400' : 'text-slate-400';
-            
+            // Car image path logic (matches competition_view.html)
+            let carImg = '/static/images/cars/153.png';
+            if (racer.carID !== undefined && racer.carID !== null && racer.carID !== "" && !isNaN(Number(racer.carID))) {
+                if (racer.carHueAngle && Number(racer.carHueAngle) !== 0) {
+                    carImg = `/static/images/cars/painted/${racer.carID}_${racer.carHueAngle}.png`;
+                } else {
+                    carImg = `/static/images/cars/${racer.carID}.png`;
+                }
+            }
+
             const row = document.createElement('tr');
             row.className = 'rank-row group';
             row.innerHTML = `
                 <td class="py-4 pl-4 font-black italic ${rankClass}">#${(index + 1).toString().padStart(2, '0')}</td>
                 <td class="py-4">
-                    <div class="flex items-center gap-2">
-                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center">
-                            <i class="fa-solid fa-user text-xs"></i>
-                        </div>
+                    <div class="flex items-center gap-4">
+                        <span style="display:inline-block;min-width:100px;max-width:100px;text-align:center;">
+                            <img src="${carImg}" alt="race car" class="car-img rotate-180" onerror="this.onerror=null;this.src='/static/images/cars/153.png'" style="filter: invert(0);">
+                        </span>
+                        <span style="display:inline-block;min-width:80px;max-width:80px;text-align:center;">
+                            <span class="inline-flex items-center gap-1 px-2 py-2 rounded-md text-xs font-bold"
+                                style="vertical-align: middle; background: #${racer.team_color || '222'}22; border: 1.5px solid #${racer.team_color || '222'}; color: #${racer.team_color || 'fff'};min-width:60px;justify-content:center;">
+                                <i class="text-xs" style="color: #${racer.team_color || 'fff'};"></i>
+                                ${racer.team_tag || ''}
+                            </span>
+                        </span>
                         <div>
-                            <div class="font-bold">${racer.displayName}</div>
-                            <div class="text-[8px] text-slate-500 uppercase">${racer.title || ''}</div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                ${racer.membership === 'gold' ? `<span class='inline-block w-5 h-4'><img src="/static/nt_gold_image_1.webp" alt="Gold Member"></span>` : ''}
+                                <span class="racer-name ${racer.membership === 'gold' ? 'text-yellow-500' : 'text-white'}">${racer.displayName}</span>
+                            </div>
+                            <div class="racer-title">"${racer.title || 'Racer'}"</div>
                         </div>
                     </div>
                 </td>
-                <td class="py-4">
-                    <span class="text-xs font-mono" style="color: #${racer.team_color || 'ffffff'}">${racer.team_tag || ''}</span>
-                </td>
-                <td class="py-4 font-bold text-white">${racer.wpm?.toFixed(1) || 0}</td>
-                <td class="py-4 text-cyan-400">${racer.accuracy?.toFixed(1) || 97}%</td>
-                <td class="py-4 text-slate-400">${racer.races?.toLocaleString() || 0}</td>
-                <td class="py-4 text-orange-400">${racer.points?.toLocaleString() || 0}</td>
-                <td class="py-4">${racer.level || 1}</td>
-                <td class="py-4">
-                    <span class="${membershipClass} text-xs font-bold uppercase">${racer.membership || 'basic'}</span>
-                </td>
-                <td class="py-4 text-right pr-4">
-                    <span class="activity-sparkline" data-activity='${JSON.stringify(racer.activity || [3,4,5,4,6,5,4,3,5,4])}'></span>
-                </td>
+                <td class="py-4 text-right hidden sm:table-cell font-bold text-white">${racer.races?.toLocaleString() || 0}</td>
+                <td class="py-4 text-right hidden md:table-cell text-blue-400 font-bold">${racer.wpm?.toFixed(1) || 0}</td>
+                <td class="py-4 text-right hidden lg:table-cell text-cyan-400 font-bold">${racer.accuracy?.toFixed(1) || 97}%</td>
+                <td class="py-4 text-right text-orange-400 font-bold">${racer.points?.toLocaleString() || 0}</td>
             `;
             tbody.appendChild(row);
         });
-        
         // Initialize sparklines after rows are added
         setTimeout(initSparklines, 100);
     }

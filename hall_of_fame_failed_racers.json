@@ -1,0 +1,11 @@
+{
+  "updated_at": "2026-06-10T17:46:25.957274+00:00",
+  "failed_racers": [
+    {
+      "username": "rungthang1",
+      "error": "Failed after retries",
+      "stage": "fetch_failed"
+    }
+  ],
+  "total_failed": 1
+}

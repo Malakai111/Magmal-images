@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-xl mx-auto mt-12 p-8 magmal-card">
+    <h1 class="text-2xl font-black mb-6">Tracked Teams for Season</h1>
+    <div class="mb-4">
+        <span class="font-bold">Season Dates:</span>
+        <span>{{ season_start | datetime }} - {{ season_end | datetime }}</span>
+    </div>
+    <div class="flex gap-6 mb-6">
+        <div class="magmal-card px-4 py-2 flex items-center gap-2">
+            <i class="fa-solid fa-users text-blue-400"></i>
+            <span class="text-sm font-bold">{{ total_teams }}</span>
+            <span class="text-[10px] text-slate-500">TEAMS</span>
+        </div>
+        <div class="magmal-card px-4 py-2 flex items-center gap-2">
+            <i class="fa-solid fa-user text-green-400"></i>
+            <span class="text-sm font-bold">{{ total_racers }}</span>
+            <span class="text-[10px] text-slate-500">RACERS</span>
+        </div>
+    </div>
+    <h2 class="text-lg font-bold mb-2">Teams</h2>
+    <ul>
+        {% for team in team_stats %}
+        <li class="flex items-center justify-between py-2 border-b border-white/10">
+            <span class="font-mono">{{ team.tag }}</span>
+            <span class="text-xs text-slate-400">{{ team.members }} racers</span>
+        </li>
+        {% else %}
+        <li class="text-slate-500">No teams tracked yet.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

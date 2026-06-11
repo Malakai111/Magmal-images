@@ -173,27 +173,27 @@ def get_customization(discord_id: str) -> Dict:
     # Return defaults
     return {
         'accent_color': '#64748b',
-        'title_color': '#f97316',
-        'font': 'Inter'
-    }
+        'title_color': '#f97316', 
+        'font': 'Inter' 
+    } 
 
-
-def is_nt_data_stale(discord_id: str) -> bool:
-    """
-    Check if Nitro Type data is stale (older than TTL).
+  
+def is_nt_data_stale(discord_id: str) -> bool: 
+    """ 
+    Check if Nitro Type data is stale (older than TTL ).
     
-    Args:
-        discord_id: Discord user ID
-        
+    Args: 
+        discord_id: Discord user ID 
+         
     Returns:
         True if data is stale or missing
-    """
+    """   
     profile = get_user_profile(discord_id)
     if not profile or not profile.get('racer_stats'):
-        return True
-    
+        return True 
+     
     last_fetch = profile.get('last_nt_fetch', 0)
-    return (time.time() - last_fetch) > NT_DATA_TTL
+    return (time.time() - last_fetch) > NT_DATA_TTL 
 
 
 def get_cached_nt_data(discord_id: str) -> Optional[Dict]:
@@ -209,19 +209,19 @@ def get_cached_nt_data(discord_id: str) -> Optional[Dict]:
     profile = get_user_profile(discord_id)
     if profile and not is_nt_data_stale(discord_id):
         return profile.get('racer_stats')
-    return None
-
+    return None 
+ 
 
 def get_all_profiles() -> List[Dict]:
-    """
+    """ 
     Get all user profiles (for background tasks).
     
     Returns:
-        List of all profiles
+        List of all profiles 
     """
     try:
-        collection = dbclient.db[PROFILE_COLLECTION]
+        collection = dbclient.db[PROFILE_COLLECTION]  
         return list(collection.find({}))
     except Exception as e:
         logger.error(f"Error getting all profiles: {e}")
-        return []
+        return [] 

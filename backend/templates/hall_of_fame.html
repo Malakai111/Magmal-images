@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAGMAL // Hall of Fame</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Space+Grotesk:wght@300;700&family=Bangers&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #050b18;
+            color: #f8fafc;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(circle at 8% 20%, rgba(255, 160, 20, 0.07), transparent 35%),
+                radial-gradient(circle at 90% 84%, rgba(0, 180, 255, 0.08), transparent 35%);
+        }
+
+        .cyber-grid {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+        }
+
+        .hero-title {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 3px;
+            background: linear-gradient(to bottom, #fff 35%, #ff9900);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Competition View Table Styles */
+        .leaderboard-table {
+            border-spacing: 0 12px;
+            border-collapse: separate;
+        }
+
+        .leaderboard-table thead tr {
+            background: rgba(10, 15, 30, 0.8);
+            border-bottom: 2px solid rgba(249, 115, 22, 0.25);
+        }
+
+        .leaderboard-table tbody tr {
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            transition: background 0.2s;
+        }
+
+        .leaderboard-table tbody tr:hover {
+            background: rgba(30, 41, 59, 0.7);
+            box-shadow: none;
+            border: none;
+            transform: none;
+        }
+
+        /* Rank Number Styling */
+        .rank-number {
+            font-family: 'Space Grotesk', monospace;
+            font-weight: 900;
+        }
+
+        .rank-1 {
+            color: #fbbf24;
+            text-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+        }
+
+        .rank-2 {
+            color: #94a3b8;
+        }
+
+        .rank-3 {
+            color: #d97706;
+        }
+
+        /* Racer Name Styling */
+        .racer-name {
+            color: #e0bb2f;
+            font-weight: 600;
+            text-shadow: 3px 2px 0 rgba(46, 49, 66, .4);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .racer-title {
+            font-size: 12px;
+            font-style: italic;
+            letter-spacing: 0.5px;
+            color: #f9d034;
+        }
+
+        .car-img {
+            width: 96px;
+            height: 44px;
+            aspect-ratio: 24/11;
+            transform: rotate(180deg) scaleX(-1);
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+            border-radius: 10px;
+            object-fit: contain;
+            background: transparent;
+        }
+
+        /* Custom Scrollbar */
+        .leaderboard-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: #f97316 #1e293b;
+        }
+
+        .leaderboard-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .leaderboard-scroll::-webkit-scrollbar-track {
+            background: #1e293b;
+            border-radius: 10px;
+        }
+
+        .leaderboard-scroll::-webkit-scrollbar-thumb {
+            background: #f97316;
+            border-radius: 10px;
+        }
+
+        .leaderboard-scroll::-webkit-scrollbar-thumb:hover {
+            background: #ea580c;
+        }
+
+        /* Table Header */
+        .table-header {
+            background: rgba(10, 15, 30, 0.8);
+            border-bottom: 2px solid rgba(249, 115, 22, 0.25);
+            letter-spacing: 0.05em;
+        }
+
+        /* Team Badge */
+        .team-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            border-radius: 2rem;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        /* Stats Card Styles */
+        .stat-accent {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            border-radius: 1rem 0 0 1rem;
+        }
+
+        .magmal-card {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1.5rem;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        .hof-select-wrap {
+            position: relative;
+            min-width: 190px;
+        }
+
+        .hof-select-wrap-sm {
+            min-width: 160px;
+        }
+
+        .hof-select {
+            width: 100%;
+            appearance: none;
+            background: #101624;
+            border: 1.5px solid #334155;
+            border-radius: 12px;
+            color: #cbd5e1;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            padding: 0.65rem 2.15rem 0.65rem 0.8rem;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+            box-shadow: 0 8px 24px -18px rgba(0, 0, 0, 0.9), 0 0 0 1px #334155;
+            cursor: pointer;
+        }
+
+        .hof-select:hover {
+            border-color: #475569;
+            background: #181f2e;
+        }
+
+        .hof-select:focus {
+            outline: none;
+            border-color: #fb923c;
+            box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.2);
+        }
+
+        .hof-select-chevron {
+            pointer-events: none;
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 0.72rem;
+        }
+
+        .hof-info-tooltip {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .hof-info-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 7px;
+            border: 1px solid rgba(202, 138, 4, 0.5);   /* yellow-600 with opacity */
+            background: #ca8a04;                         /* yellow-600 */
+            color: #fef08a;                              /* yellow-200 */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+            box-shadow: 0 1px 3px 0 rgba(202, 138, 4, 0.4);
+        }
+
+        .hof-info-btn:hover,
+        .hof-info-btn:focus-visible {
+            transform: translateY(-1px);
+            border-color: rgba(251, 146, 60, 0.85);
+            box-shadow: 0 14px 28px -18px rgba(251, 146, 60, 0.95);
+            outline: none;
+        }
+
+        .hof-info-content {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 10px);
+            width: min(320px, calc(100vw - 3rem));
+            padding: 0.75rem 0.9rem;
+            border-radius: 12px;
+            border: 1px solid rgba(251, 146, 60, 0.35);
+            background: linear-gradient(155deg, rgba(15, 23, 42, 0.97), rgba(2, 6, 23, 0.98));
+            color: #e2e8f0;
+            font-size: 0.78rem;
+            line-height: 1.45;
+            box-shadow: 0 18px 45px -25px rgba(0, 0, 0, 0.95);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-4px) scale(0.98);
+            transform-origin: top right;
+            transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        .hof-info-content::before {
+            content: '';
+            position: absolute;
+            right: 12px;
+            top: -6px;
+            width: 10px;
+            height: 10px;
+            transform: rotate(45deg);
+            border-left: 1px solid rgba(251, 146, 60, 0.35);
+            border-top: 1px solid rgba(251, 146, 60, 0.35);
+            background: rgba(15, 23, 42, 0.96);
+        }
+
+        .hof-info-tooltip:hover .hof-info-content,
+        .hof-info-tooltip:focus-within .hof-info-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .hof-info-title {
+            display: block;
+            color: #fb923c;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.35rem;
+        }
+
+        .hof-info-contact {
+            color: #f8fafc;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="cyber-grid"></div>
+    {% include 'navbar.html' %}
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+        <header class="mb-8 glass p-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                <div>
+                    <div class="text-[10px] uppercase tracking-[0.25em] text-orange-400 font-black mb-2">All-Time Leaderboard</div>
+                    <h1 class="hero-title text-5xl uppercase">Hall of Fame</h1>
+                    <p class="text-slate-400 mt-2">{{ season_name }} all-time racer rankings across tracked teams.</p>
+                    {% if all_time %}
+                    <p class="text-xs text-orange-300 mt-2">Mode: all_time</p>
+                    {% endif %}
+                </div>
+                <div class="flex items-center gap-3">
+                    {% if can_refresh %}
+                    <button id="refresh-cache" class="px-4 py-2 rounded-md bg-orange-500/20 border border-orange-500/40 text-orange-200 hover:bg-orange-500/30 transition text-sm font-bold uppercase tracking-wide">
+                        <i class="fa-solid fa-bolt mr-2"></i>Refresh Hall of Fame
+                    </button>
+                    {% endif %}
+                    <span class="text-xs text-slate-400">Updated: <span id="updated-at">never</span></span>
+                </div>
+            </div>
+        </header>
+
+        <section class="glass p-6 mb-6">
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="hof-select-wrap">
+                    <select id="category" title="Sort category" class="hof-select">
+                        <option value="races">Most Races</option>
+                        <option value="nitro_used">Most Nitro Used</option>
+                        <option value="profile_views">Most Profile Views</option>
+                        <option value="cars_owned">Most Cars Owned</option>
+                        <option value="longest_session">Longest Session</option>
+                        <option value="races_per_day">Races Per Day</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down hof-select-chevron"></i>
+                </div>
+                <input id="search" type="text" placeholder="Search racer..." class="bg-black/40 border border-white/10 rounded-md px-3 py-2 text-sm w-56">
+                <div class="hof-select-wrap hof-select-wrap-sm">
+                    <select id="team-filter" title="Team filter" class="hof-select">
+                        <option value="all">All Teams</option>
+                        <option value="none">No Team</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down hof-select-chevron"></i>
+                </div>
+                <button id="reload" class="px-3 py-2 rounded-md bg-cyan-500/20 border border-cyan-500/40 text-cyan-200 text-sm font-bold uppercase">Reload</button>
+                <div class="hof-info-tooltip">
+                    <button type="button" class="hof-info-btn" aria-label="Hall of Fame add requirement info" title="Hall of Fame requirements">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </button>
+                    <div class="hof-info-content" role="tooltip">
+                        <span class="hof-info-title">Eligibility</span>
+                        Reach <strong>50,000+ races</strong> and then contact <span class="hof-info-contact">malakaii11</span> on Discord to be added.
+                    </div>
+                </div>
+                {% if can_add_user %}
+                <div class="flex items-center gap-2 md:ml-auto md:flex-nowrap shrink-0">
+                    <input id="add-user-input" type="text" placeholder='Add racer(s). Single username or JSON array ["user1","user2"]' class="bg-black/40 border border-white/10 rounded-md px-3 py-2 text-sm w-56 md:w-64" />
+                    <button id="add-user-btn" class="px-3 py-2 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 text-sm font-bold uppercase whitespace-nowrap">Add User</button>
+                </div>
+                {% endif %}
+                <span id="status" class="text-xs text-slate-400"></span>
+            </div>
+        </section>
+
+        <!-- Leaderboard Table Section - Styled like competition_view -->
+        <div class="magmal-card p-6 md:p-8">
+            <div class="flex items-center gap-3 mb-6">
+                <i class="fas fa-trophy text-orange-400 text-xl"></i>
+                <h2 id="hof-rankings-title" class="text-xl font-black uppercase tracking-tighter text-white">Most Races</h2>
+            </div>
+
+            <div class="overflow-x-auto leaderboard-scroll">
+                <table class="leaderboard-table w-full text-left" style="border-spacing: 0 12px; border-collapse: separate;">
+                    <thead>
+                        <tr class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                            <th class="px-4 py-3">RANK</th>
+                            <th class="px-4 py-3">RACER</th>
+                            <th class="px-4 py-3 text-right" id="metric-header">RACES</th>
+                            <th class="px-4 py-3 text-right">GAP TO NEXT</th>
+                        </tr>
+                    </thead>
+                    <tbody id="hof-tbody"></tbody>
+                </table>
+            </div>
+
+            <!-- Footer Stats -->
+            <div class="mt-8 pt-6 border-t border-white/5 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap gap-6">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-flag-checkered text-orange-400 text-sm"></i>
+                        <span class="text-xs text-slate-400">Total Racers: <span id="total-racers">0</span></span>
+                    </div>
+                    <div class="hidden sm:flex items-center gap-2">
+                        <i class="fas fa-chart-line text-blue-400 text-sm"></i>
+                        <span class="text-xs text-slate-400"><span id="metric-total-label">Total Races</span>: <span id="metric-total-value">0</span></span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                    <i class="fas fa-sync-alt text-slate-500"></i>
+                    <span class="text-slate-500">Hall of Fame Records</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const body = document.getElementById('hof-tbody');
+        const statusEl = document.getElementById('status');
+        const updatedAt = document.getElementById('updated-at');
+        const category = document.getElementById('category');
+        const search = document.getElementById('search');
+        const teamFilter = document.getElementById('team-filter');
+        const metricHeader = document.getElementById('metric-header');
+        const rankingsTitle = document.getElementById('hof-rankings-title');
+        const totalRacersSpan = document.getElementById('total-racers');
+        const metricTotalLabel = document.getElementById('metric-total-label');
+        const metricTotalValue = document.getElementById('metric-total-value');
+        const addUserInput = document.getElementById('add-user-input');
+        const addUserBtn = document.getElementById('add-user-btn');
+
+        function fmtNumber(value) {
+            return Number(value || 0).toLocaleString();
+        }
+
+        function fmtMetric(value) {
+            if (category.value === 'races_per_day') {
+                return Number(value || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+            return fmtNumber(value);
+        }
+
+        function fmtGap(value) {
+            if (value === null || value === undefined) {
+                return '---';
+            }
+            if (category.value === 'races_per_day') {
+                return Number(value || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+            return fmtNumber(value);
+        }
+
+        function getMetricValue(racer) {
+            const selected = category.value;
+            if (selected === 'nitro_used') return Number(racer.nitro_used || 0);
+            if (selected === 'profile_views') return Number(racer.profile_views || 0);
+            if (selected === 'cars_owned') return Number(racer.cars_owned || 0);
+            if (selected === 'longest_session') return Number(racer.longestSession ?? racer.longest_session ?? 0);
+            if (selected === 'races_per_day') return Number(racer.races_per_day || 0);
+            return Number(racer.races || 0);
+        }
+
+        function getMetricLabel() {
+            const selected = category.options[category.selectedIndex];
+            if (!selected) return 'RACES';
+            return selected.textContent.replace(/^Most\s+/i, '').toUpperCase();
+        }
+
+        function updateMetricUI() {
+            const label = getMetricLabel();
+            if (metricHeader) metricHeader.textContent = label;
+            if (rankingsTitle) rankingsTitle.textContent = category.options[category.selectedIndex]?.textContent || label;
+            if (metricTotalLabel) {
+                metricTotalLabel.textContent = category.value === 'races_per_day'
+                    ? 'Average Races Per Day'
+                    : `Total ${label.charAt(0) + label.slice(1).toLowerCase()}`;
+            }
+        }
+
+        function getCarImage(racer, rank = 9999) {
+            const hasCarId = racer.carID !== undefined && racer.carID !== null && racer.carID !== '' && !isNaN(Number(racer.carID));
+            if (!hasCarId) return '/static/images/cars/153.png';
+
+            const carId = Number(racer.carID);
+            const hue = Number(racer.carHueAngle || 0);
+
+            // Painted variants are heavier and often miss for long lists.
+            // Keep them for top rows only, use base car for the rest.
+            if (rank <= 25 && hue !== 0) {
+                return `/static/images/cars/painted/${carId}_${hue}.png`;
+            }
+            return `/static/images/cars/${carId}.png`;
+        }
+
+        let carImageObserver = null;
+        function setupCarImageObserver() {
+            if (carImageObserver || !('IntersectionObserver' in window)) return;
+            carImageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    const img = entry.target;
+                    const realSrc = img.dataset.carSrc;
+                    if (realSrc && img.src !== realSrc) {
+                        img.src = realSrc;
+                    }
+                    observer.unobserve(img);
+                });
+            }, {
+                root: null,
+                rootMargin: '300px 0px',
+                threshold: 0.01
+            });
+        }
+
+        function hydrateCarImages() {
+            const imgs = body.querySelectorAll('img[data-car-src]');
+            if (!imgs.length) return;
+
+            if (!('IntersectionObserver' in window)) {
+                imgs.forEach(img => {
+                    img.src = img.dataset.carSrc;
+                });
+                return;
+            }
+
+            setupCarImageObserver();
+            imgs.forEach(img => carImageObserver.observe(img));
+        }
+
+        function getRankClass(rank) {
+            if (rank === 1) return 'rank-1';
+            if (rank === 2) return 'rank-2';
+            if (rank === 3) return 'rank-3';
+            return 'text-slate-400';
+        }
+
+        function renderRows(racers) {
+            if (!racers.length) {
+                body.innerHTML = `<tr><td colspan="4" class="px-4 py-16 text-center rounded-2xl">
+                    <div class="max-w-sm mx-auto">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-slate-800 flex items-center justify-center">
+                            <i class="fas fa-trophy text-3xl text-slate-500"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">No Racers Found</h3>
+                        <p class="text-slate-400 text-sm">No racers match your search criteria.</p>
+                    </div>
+                </td></tr>`;
+                if (totalRacersSpan) totalRacersSpan.innerText = '0';
+                if (metricTotalValue) metricTotalValue.innerText = '0';
+                return;
+            }
+
+            let totalMetric = 0;
+
+            body.innerHTML = racers.map((r, idx) => {
+                const rank = idx + 1;
+                const metric = getMetricValue(r);
+                const gapToNext = r.gap_to_next;
+                totalMetric += metric;
+
+                const carImage = getCarImage(r, rank);
+                return `
+                    <tr class="leaderboard-row">
+                        <td class="px-4 py-4 rounded-l-2xl">
+                            <span class="rank-number text-xl md:text-2xl ${getRankClass(rank)}">#${String(rank).padStart(2, '0')}</span>
+                        </td>
+                        <td class="px-4 py-4">
+                            <div class="flex items-center gap-4">
+                                <span style="display:inline-block;min-width:100px;max-width:100px;text-align:center;">
+                                    <img
+                                        src="/static/images/cars/153.png"
+                                        data-car-src="${carImage}"
+                                        alt="race car"
+                                        class="car-img rotate-180"
+                                        loading="lazy"
+                                        decoding="async"
+                                        fetchpriority="low"
+                                        onerror="this.onerror=null;this.src='/static/images/cars/153.png'"
+                                    >
+                                </span>
+                                <span style="display:inline-block;min-width:80px;max-width:80px;text-align:center;">
+                                    ${r.team_tag ? `<span class="inline-flex items-center gap-1 px-2 py-2 rounded-md text-xs font-bold" style="vertical-align: middle; background: #${r.team_color || '222'}22; border: 1.5px solid #${r.team_color || '222'}; color: #${r.team_color || 'fff'}; min-width:60px; justify-content:center;">${r.team_tag}</span>` : ''}
+                                </span>
+                                <div>
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        ${r.membership === 'gold' ? `<span class="inline-block w-5 h-4"><img src="/static/nt_gold_image_1.webp" alt="Gold Member"></span>` : ''}
+                                        <span class="racer-name ${r.membership === 'gold' ? 'text-yellow-500' : 'text-white'}">${r.displayName || r.username || 'Unknown'}</span>
+                                    </div>
+                                    <div class="racer-title">"${r.title || 'Racer'}"</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-4 py-4 text-right">
+                            <span class="text-orange-500 font-bold ${rank === 1 ? 'top-score' : ''}">${fmtMetric(metric)}</span>
+                        </td>
+                        <td class="px-4 py-4 text-right">
+                            <span class="text-cyan-300 font-semibold">${fmtGap(gapToNext)}</span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            if (totalRacersSpan) totalRacersSpan.innerText = racers.length.toLocaleString();
+            if (metricTotalValue) {
+                metricTotalValue.innerText = category.value === 'races_per_day'
+                    ? (racers.length ? (totalMetric / racers.length).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '0.00')
+                    : totalMetric.toLocaleString();
+            }
+            requestAnimationFrame(hydrateCarImages);
+        }
+
+        function populateTeams(teams) {
+            const current = teamFilter.value;
+            teamFilter.innerHTML = '<option value="all">All Teams</option><option value="none">No Team</option>';
+            teams.forEach(tag => {
+                const opt = document.createElement('option');
+                opt.value = tag;
+                opt.textContent = tag;
+                teamFilter.appendChild(opt);
+            });
+            if ([...teamFilter.options].some(o => o.value === current)) {
+                teamFilter.value = current;
+            }
+        }
+
+        async function loadRacers() {
+            statusEl.textContent = 'Loading...';
+            const params = new URLSearchParams({
+                category: category.value,
+                search: search.value || '',
+                team: teamFilter.value || 'all'
+            });
+            params.append('all_time', '1');
+
+            const response = await fetch(`/api/hall_of_fame/racers?${params.toString()}`);
+            const data = await response.json();
+
+            if (data.status !== 'OK') {
+                statusEl.textContent = data.error || 'Failed to load data';
+                return;
+            }
+
+            updateMetricUI();
+            renderRows(data.racers || []);
+            populateTeams(data.uniqueTeams || []);
+            statusEl.textContent = `Loaded ${data.total || 0} racers`;
+            updatedAt.textContent = data.updated_at ? new Date(data.updated_at).toLocaleString() : 'never';
+        }
+
+        const refreshBtn = document.getElementById('refresh-cache');
+        if (refreshBtn) {
+            refreshBtn.addEventListener('click', async () => {
+                refreshBtn.disabled = true;
+                statusEl.textContent = 'Refreshing cache... this may take a while';
+                try {
+                    const response = await fetch('/api/hall_of_fame/refresh', { method: 'POST' });
+                    const data = await response.json();
+                    if (data.status === 'OK') {
+                        statusEl.textContent = `Refresh completed: ${data.total_racers || 0} racers`;
+                        await loadRacers();
+                    } else {
+                        statusEl.textContent = data.error || 'Refresh failed';
+                    }
+                } catch (err) {
+                    statusEl.textContent = 'Refresh failed';
+                } finally {
+                    refreshBtn.disabled = false;
+                }
+            });
+        }
+
+        if (addUserBtn && addUserInput) {
+            function parseUsernamesInput(rawValue) {
+                const raw = (rawValue || '').trim();
+                if (!raw) return [];
+
+                // Accept JSON arrays pasted directly from user lists.
+                if (raw.startsWith('[')) {
+                    try {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed)) {
+                            return parsed.map(v => String(v || '').trim()).filter(Boolean);
+                        }
+                    } catch (err) {
+                        // Fall through to plain-text splitting below
+                    }
+                }
+
+                // Single username or newline/comma-separated list
+                return raw
+                    .split(/[\n,]+/)
+                    .map(v => v.trim())
+                    .filter(Boolean);
+            }
+
+            async function addStandaloneUser() {
+                const usernames = parseUsernamesInput(addUserInput.value || '');
+                if (!usernames.length) {
+                    statusEl.textContent = 'Enter a username or a valid JSON array first';
+                    return;
+                }
+
+                addUserBtn.disabled = true;
+                statusEl.textContent = `Adding ${usernames.length} racer(s) to list...`;
+                try {
+                    const addResponse = await fetch('/api/hall_of_fame/add_user', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ usernames })
+                    });
+                    const addData = await addResponse.json();
+                    if (addData.status !== 'OK') {
+                        statusEl.textContent = addData.error || 'Failed to add user';
+                        return;
+                    }
+
+                    const summary = addData.summary || {};
+                    statusEl.textContent = `Tracked ${summary.newly_tracked || 0} new racer(s). Fetched ${summary.fetched_now || 0} now.${(summary.fetch_errors || 0) ? ` ${summary.fetch_errors} failed.` : ''}`;
+                    addUserInput.value = '';
+                    await loadRacers();
+                } catch (err) {
+                    statusEl.textContent = 'Failed to add user';
+                } finally {
+                    addUserBtn.disabled = false;
+                }
+            }
+
+            addUserBtn.addEventListener('click', addStandaloneUser);
+            addUserInput.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+                    event.preventDefault();
+                    addStandaloneUser();
+                }
+            });
+        }
+
+        document.getElementById('reload').addEventListener('click', loadRacers);
+        category.addEventListener('change', () => {
+            updateMetricUI();
+            loadRacers();
+        });
+        teamFilter.addEventListener('change', loadRacers);
+        search.addEventListener('input', () => {
+            clearTimeout(window.__hofSearchTimer);
+            window.__hofSearchTimer = setTimeout(loadRacers, 250);
+        });
+
+        updateMetricUI();
+        loadRacers();
+    </script>
+</body>
+</html>

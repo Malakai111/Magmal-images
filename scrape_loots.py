@@ -24,6 +24,7 @@ def ensure_car_image(car_id: int):
     else:
         print_info(f"Car image for ID {car_id} already exists.")
         return True
+    
 import json
 import re
 import os
