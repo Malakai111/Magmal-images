@@ -18,7 +18,7 @@ DISCORD_CLIENT_ID = "1149065234879893504"
 DISCORD_CLIENT_SECRET = "nocM2YbH0v49AG02rzSfsTNkft-ZR6Wc"
 DISCORD_REDIRECT_URI = os.environ.get(
 	"DISCORD_REDIRECT_URI",
-	"https://magmal-bot.onrender.com/discord/callback" 
+	"http://127.0.0.1:8000/discord/callback" 
 )
 DISCORD_BOT_TOKEN = "MTE0OTA2NTIzNDg3OTg5MzUwNA.G4H_yU.cTPTPWssacCTGwvrKz0VrC4fR2yvJl0RuAhkZY"
 DISCORD_API_BASE = "https://discord.com/api"

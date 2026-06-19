@@ -522,6 +522,100 @@ def generate_comp_id() -> str:
     return ''.join(random.choices(string.ascii_uppercase + string.digits, k=8))
 
 
+# Add these functions to your competition_backend.py
+
+def get_all_competitions():
+    """Get all competitions from the database with creator info"""
+    try:
+        collection = dbclient.db.team_comps
+        competitions = list(collection.find({}))
+        
+        # Format the competitions for display
+        formatted_comps = []
+        for comp in competitions:
+            other = comp.get('other', {})
+            formatted_comps.append({
+                'comp_id': comp.get('compid'),
+                'name': other.get('compname') or other.get('team') or 'Untitled Competition',
+                'type': other.get('competition_type', 'team'),
+                'teams': other.get('teams', []),
+                'start_time': other.get('startcomptime'),
+                'end_time': other.get('endcomptime'),
+                'ended': other.get('ended', False),
+                'author': other.get('author', 'Unknown'),
+                'public': other.get('public', True),
+                'player_count': len(comp.get('players', [])),
+                'created_at': comp.get('created_at', other.get('startcomptime'))
+            })
+        
+        # Sort by creation time (newest first)
+        formatted_comps.sort(key=lambda x: x.get('created_at', 0), reverse=True)
+        return formatted_comps
+    except Exception as e:
+        logging.error(f"Error getting all competitions: {e}")
+        return []
+
+def get_all_users_with_roles():
+    """Get all users and their roles from the database"""
+    try:
+        # Get all users from your user database
+        # This assumes you have a users collection
+        collection = dbclient.db.users
+        users = list(collection.find({}))
+        
+        formatted_users = []
+        for user in users:
+            formatted_users.append({
+                'username': user.get('username'),
+                'discord_id': user.get('discord_id'),
+                'display_name': user.get('display_name', user.get('username')),
+                'role': user.get('role', 'user'),  # 'user', 'staff', 'admin'
+                'joined_at': user.get('created_at', user.get('joined_at')),
+                'avatar': user.get('avatar'),
+                'is_active': user.get('is_active', True)
+            })
+        
+        return formatted_users
+    except Exception as e:
+        logging.error(f"Error getting users: {e}")
+        return []
+
+def update_user_role(discord_id, new_role):
+    """Update a user's role"""
+    try:
+        collection = dbclient.db.users
+        result = collection.update_one(
+            {'discord_id': discord_id},
+            {'$set': {'role': new_role}}
+        )
+        return result.modified_count > 0
+    except Exception as e:
+        logging.error(f"Error updating user role: {e}")
+        return False
+
+def get_user_role(discord_id):
+    """Get a user's role"""
+    try:
+        collection = dbclient.db.users
+        user = collection.find_one({'discord_id': discord_id})
+        if user:
+            return user.get('role', 'user')
+        return 'user'
+    except Exception as e:
+        logging.error(f"Error getting user role: {e}")
+        return 'user'
+
+def is_admin(username):
+    """Check if a user is an admin"""
+    # Only malakaii11 is admin
+    return username and username.lower() == 'malakaii11'
+
+def is_staff(discord_id):
+    """Check if a user has staff role"""
+    role = get_user_role(discord_id)
+    return role in ['staff', 'admin']
+
+
 def create_competition(
     compid: str,
     teams: Union[str, List[str]],

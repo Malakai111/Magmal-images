@@ -5,7 +5,7 @@
     </div>
 </div>
 
-<!-- Desktop Navigation (unchanged, hidden on mobile via CSS) -->
+<!-- Desktop Navigation -->
 <nav class="nav-lux sticky top-0 z-50 w-full transition-all duration-200 desktop-nav" style="border-bottom: 1px solid rgba(255, 140, 0, 0.2);">
     <div class="max-w-7xl mx-auto px-5 lg:px-8">
         <div class="flex items-center justify-between h-16 lg:h-20">
@@ -16,26 +16,26 @@
 
             <!-- Desktop Navigation with Dropdowns -->
             <div class="hidden md:flex items-center gap-6">
-                <!-- Home -->
                 <a href="/" class="text-sm font-bold uppercase tracking-wider text-slate-300 hover:text-orange-400 transition flex items-center gap-2">
                     <i class="fa-solid fa-house-chimney"></i> Home
                 </a>
                 
-                <!-- Leaderboards Dropdown -->
                 <div class="dropdown relative">
                     <button class="text-sm font-bold uppercase tracking-wider text-slate-300 hover:text-orange-400 transition flex items-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-chart-line"></i> Leaderboards
                         <i class="fa-solid fa-chevron-down text-[10px] ml-1 transition-transform duration-200 group-hover:rotate-180"></i>
                     </button>
                     <div class="dropdown-menu">
-                        <a href="/leaderboards/global"><i class="fa-solid fa-globe"></i> Global Rankings</a>
+                        <a href="/leaderboards/season"><i class="fa-solid fa-globe"></i> Season</a>
                         <a href="/leaderboards/teams"><i class="fa-solid fa-people-group"></i> Team Standings</a>
-                        <a href="/leaderboard/hall_of_fame?all_time"><i class="fa-regular fa-calendar-alt"></i> Hall of Fame</a>
+                        <a href="/leaderboards/hall_of_fame?all_time" class="flex items-center gap-2">
+                            <i class="fa-regular fa-calendar-alt"></i> Hall of Fame
+                            <span class="text-[10px] font-bold text-orange-400 bg-orange-400/10 px-1.5 py-0.5 rounded-full animate-pulse">NEW</span>
+                        </a>
                         <a href="/leaderboards/historical"><i class="fa-solid fa-clock-rotate-left"></i> Historical Peaks</a>
                     </div>
                 </div>
 
-                <!-- Competitions Dropdown -->
                 <div class="dropdown relative">
                     <button class="text-sm font-bold uppercase tracking-wider text-slate-300 hover:text-orange-400 transition flex items-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-trophy"></i> Comps
@@ -48,7 +48,6 @@
                     </div> 
                 </div>
 
-                <!-- Docs Dropdown -->
                 <div class="dropdown relative">
                     <button class="text-sm font-bold uppercase tracking-wider text-slate-300 hover:text-orange-400 transition flex items-center gap-2">
                         <i class="fa-solid fa-book"></i> Docs
@@ -62,14 +61,60 @@
                     </div>
                 </div>
 
-                <!-- Community -->
                 <a href="/community" class="text-sm font-bold uppercase tracking-wider text-slate-300 hover:text-orange-400 transition flex items-center gap-2">
                     <i class="fa-brands fa-discord"></i> Hub
                 </a>
             </div>
 
-            <!-- Auth Buttons Desktop -->
+            <!-- Auth Buttons Desktop with Notification Bell -->
             <div class="hidden md:flex items-center gap-3">
+                <!-- 🔔 NOTIFICATION BELL -->
+                <div class="notification-wrapper">
+                    <button id="notificationBell" class="notification-bell-btn relative group">
+                        <i class="fa-regular fa-bell text-xl text-slate-300 group-hover:text-orange-400 transition duration-200"></i>
+                        <span id="notificationBadge" class="notification-badge hidden">0</span>
+                        <span class="notification-ring"></span>
+                    </button>
+                    
+                    <!-- Notification Dropdown Panel -->
+                    <div id="notificationPanel" class="notification-panel">
+                        <!-- Header -->
+                        <div class="notification-panel-header">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-regular fa-bell text-orange-400 text-lg"></i>
+                                <span class="font-bold text-white text-sm">Notifications</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <button id="markAllRead" class="notification-mark-read-btn">
+                                    <i class="fa-regular fa-check-circle mr-1"></i> Mark all read
+                                </button>
+                                <button id="closeNotificationPanel" class="notification-close-btn">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Notification List -->
+                        <div class="notification-panel-body" id="notificationList">
+                            <!-- Notifications will be dynamically loaded -->
+                            <div class="notification-empty">
+                                <i class="fa-regular fa-bell-slash"></i>
+                                <div class="empty-title">No notifications</div>
+                                <div class="empty-sub">You're all caught up!</div>
+                            </div>
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="notification-panel-footer">
+                            <a href="/notifications" class="notification-view-all">
+                                View all notifications
+                                <i class="fa-solid fa-arrow-right ml-1 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Profile -->
                 {% if session.discord_user %}
                     <div class="flex items-center gap-3 px-5 py-2 rounded-md border border-[#334155] bg-[#1e293b] hover:bg-[#334155] transition text-sm font-bold uppercase tracking-wide">
                         <img src="https://cdn.discordapp.com/avatars/{{ session.discord_user.id }}/{{ session.discord_user.avatar }}.png?size=64" alt="Profile" class="w-8 h-8 rounded-full border-2 border-[#334155] object-cover">
@@ -82,7 +127,7 @@
                 {% endif %}
             </div>
 
-            <!-- Mobile menu button - now opens bottom drawer? No, bottom navbar replaces it entirely. Keeping for compatibility but hidden on mobile -->
+            <!-- Mobile menu button -->
             <button id="mobile-trigger" class="md:hidden text-2xl text-orange-300 focus:outline-none hidden">
                 <i class="fa-solid fa-bars-staggered"></i>
             </button>
@@ -90,8 +135,7 @@
     </div>
 </nav>
 
-<!-- ========== NEW MOBILE BOTTOM NAVIGATION BAR (icons + text) ========== -->
-<!-- This replaces the old mobile drawer completely -->
+<!-- ========== MOBILE BOTTOM NAVIGATION BAR ========== -->
 <div class="mobile-bottom-nav" id="mobileBottomNav">
     <a href="/" class="nav-item" data-section="home">
         <i class="fa-solid fa-house"></i>
@@ -113,8 +157,14 @@
         <i class="fa-brands fa-discord"></i>
         <span>Hub</span>
     </a>
+    <!-- 🔔 Mobile Notification Bell -->
+    <button class="nav-item" id="mobileNotificationBell">
+        <i class="fa-regular fa-bell"></i>
+        <span>Alerts</span>
+        <span id="mobileNotificationBadge" class="mobile-notification-badge hidden">0</span>
+    </button>
     {% if session.discord_user %}
-        <a href="/dashboard" class="nav-item">
+        <a href="/profile" class="nav-item">
             <i class="fa-solid fa-user"></i>
             <span>Profile</span>
         </a>
@@ -126,7 +176,7 @@
     {% endif %}
 </div>
 
-<!-- Mobile Dropdown Panel (slide-up menu for sub-items) -->
+<!-- Mobile Dropdown Panel -->
 <div id="mobileDropdownPanel" class="mobile-dropdown-panel">
     <div class="dropdown-header">
         <span id="dropdownTitle">Menu</span>
@@ -138,7 +188,24 @@
 </div>
 <div id="dropdownOverlay" class="dropdown-overlay"></div>
 
-<!-- Dynamic News Ticker Section (preserved) -->
+<!-- Mobile Notification Panel -->
+<div id="mobileNotificationPanel" class="mobile-dropdown-panel">
+    <div class="dropdown-header">
+        <span><i class="fa-regular fa-bell mr-2"></i> Notifications</span>
+        <button id="closeMobileNotification" class="close-dropdown-btn"><i class="fa-solid fa-times"></i></button>
+    </div>
+    <div class="dropdown-content" id="mobileNotificationList">
+        <!-- Notifications will be dynamically loaded -->
+        <div class="notification-empty">
+            <i class="fa-regular fa-bell-slash"></i>
+            <div class="empty-title">No notifications</div>
+            <div class="empty-sub">You're all caught up!</div>
+        </div>
+    </div>
+</div>
+<div id="mobileNotificationOverlay" class="dropdown-overlay"></div>
+
+<!-- Dynamic News Ticker -->
 <div id="news-ticker-container" class="max-w-7xl mx-auto px-6 mt-4 relative z-20">
     <div id="news-ticker" class="magmal-card overflow-hidden border-l-4 border-l-orange-500 transition-all duration-500" style="display: none;">
         <div class="flex items-center gap-3 px-5 py-3 bg-gradient-to-r from-orange-500/10 to-transparent">
@@ -163,7 +230,9 @@
 </div>
 
 <style>
-    /* Loading Spinner Styles */
+    /* ============================================================
+       LOADING SPINNER
+    ============================================================ */
     #loading-spinner-overlay {
         opacity: 1;
         pointer-events: all;
@@ -193,7 +262,9 @@
         100% { transform: rotate(360deg); }
     }
 
-    /* Desktop dropdown menu styling (preserved) */
+    /* ============================================================
+       DESKTOP DROPDOWN MENU
+    ============================================================ */
     .dropdown-menu {
         position: absolute;
         top: calc(100% + 12px);
@@ -252,14 +323,441 @@
         box-shadow: none;
     }
 
-    /* ========== MOBILE BOTTOM NAVBAR STYLES ========== */
-    /* Hide desktop nav on mobile, show bottom bar */
+    /* ============================================================
+       NOTIFICATION SYSTEM - RESHAPED CONTAINER
+    ============================================================ */
+    
+    /* Notification Wrapper */
+    .notification-wrapper {
+        position: relative;
+    }
+
+    /* Notification Bell Button */
+    .notification-bell-btn {
+        position: relative;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(30, 41, 59, 0.6);
+        backdrop-filter: blur(10px);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.25s ease;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .notification-bell-btn:hover {
+        background: rgba(249, 115, 22, 0.15);
+        border-color: rgba(249, 115, 22, 0.3);
+        transform: scale(1.05);
+    }
+
+    .notification-bell-btn:active {
+        transform: scale(0.92);
+    }
+
+    /* Notification Badge */
+    .notification-badge {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 5px;
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 800;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 12px rgba(239, 68, 68, 0.5);
+        border: 2px solid #0f1629;
+        animation: badgePulse 2.5s ease-in-out infinite;
+        letter-spacing: 0.3px;
+    }
+
+    .mobile-notification-badge {
+        position: absolute;
+        top: -4px;
+        right: -8px;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 4px;
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        color: #fff;
+        font-size: 9px;
+        font-weight: 800;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 12px rgba(239, 68, 68, 0.4);
+        border: 2px solid rgba(5, 11, 24, 0.9);
+        animation: badgePulse 2.5s ease-in-out infinite;
+        letter-spacing: 0.3px;
+    }
+
+    @keyframes badgePulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.15); }
+    }
+
+    /* Notification Ring Animation */
+    .notification-ring {
+        position: absolute;
+        inset: -3px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+    }
+
+    .notification-bell-btn:hover .notification-ring {
+        border-color: rgba(249, 115, 22, 0.2);
+        animation: ringSpin 3s linear infinite;
+    }
+
+    @keyframes ringSpin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* ============================================================
+       NOTIFICATION PANEL - RESHAPED
+    ============================================================ */
+    .notification-panel {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 12px);
+        width: 400px;
+        max-height: 500px;
+        background: rgba(15, 22, 41, 0.98);
+        backdrop-filter: blur(24px);
+        border: 1px solid rgba(51, 65, 85, 0.4);
+        border-radius: 16px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px) scale(0.96);
+        transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        transform-origin: top right;
+        z-index: 200;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .notification-panel.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+    }
+
+    /* Panel Header - Reshaped */
+    .notification-panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        border-bottom: 1px solid rgba(51, 65, 85, 0.2);
+        flex-shrink: 0;
+        background: rgba(15, 22, 41, 0.95);
+    }
+
+    .notification-panel-header .flex {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .notification-panel-header .font-bold {
+        font-size: 14px;
+        font-weight: 700;
+        color: #f1f5f9;
+    }
+
+    .notification-mark-read-btn {
+        background: none;
+        border: none;
+        color: #94a3b8;
+        font-size: 11px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.04);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .notification-mark-read-btn:hover {
+        color: #f97316;
+        background: rgba(249, 115, 22, 0.1);
+    }
+
+    .notification-close-btn {
+        background: rgba(255, 255, 255, 0.05);
+        border: none;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: #94a3b8;
+        transition: all 0.2s ease;
+        font-size: 14px;
+    }
+
+    .notification-close-btn:hover {
+        background: rgba(239, 68, 68, 0.12);
+        color: #ef4444;
+        transform: rotate(90deg);
+    }
+
+    /* Panel Body - Reshaped */
+    .notification-panel-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 6px 10px;
+        scrollbar-width: thin;
+        scrollbar-color: #2a3448 transparent;
+    }
+
+    .notification-panel-body::-webkit-scrollbar {
+        width: 3px;
+    }
+
+    .notification-panel-body::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .notification-panel-body::-webkit-scrollbar-thumb {
+        background: #2a3448;
+        border-radius: 4px;
+    }
+
+    /* Panel Footer - Reshaped */
+    .notification-panel-footer {
+        padding: 10px 18px 14px;
+        border-top: 1px solid rgba(51, 65, 85, 0.2);
+        text-align: center;
+        flex-shrink: 0;
+        background: rgba(15, 22, 41, 0.95);
+    }
+
+    .notification-view-all {
+        color: #f97316;
+        font-size: 12px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .notification-view-all:hover {
+        color: #fb923c;
+    }
+
+    /* ============================================================
+       NOTIFICATION ITEMS - RESHAPED CONTAINER
+    ============================================================ */
+    .notification-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 14px;
+        margin-bottom: 4px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.02);
+        transition: all 0.2s ease;
+        cursor: pointer;
+        position: relative;
+        border: 1px solid transparent;
+    }
+
+    .notification-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .notification-item:active {
+        transform: scale(0.98);
+    }
+
+    /* Notification Icon - Reshaped */
+    .notification-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 13px;
+        margin-top: 1px;
+    }
+
+    .notification-competition-created .notification-icon {
+        background: rgba(34, 197, 94, 0.1);
+        color: #22c55e;
+    }
+
+    .notification-competition-ended .notification-icon {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+    }
+
+    .notification-staff-granted .notification-icon {
+        background: rgba(59, 130, 246, 0.1);
+        color: #3b82f6;
+    }
+
+    .notification-staff-revoked .notification-icon {
+        background: rgba(234, 179, 8, 0.1);
+        color: #eab308;
+    }
+
+    /* Notification Content - Reshaped */
+    .notification-content {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+    }
+
+    .notification-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #f1f5f9;
+        line-height: 1.3;
+    }
+
+    .notification-message {
+        font-size: 12px;
+        color: #94a3b8;
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-weight: 400;
+    }
+
+    .notification-time {
+        font-size: 10px;
+        color: #64748b;
+        margin-top: 2px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-weight: 400;
+    }
+
+    .notification-time i {
+        font-size: 9px;
+        opacity: 0.6;
+    }
+
+    /* Notification Dismiss Button - Reshaped */
+    .notification-dismiss {
+        background: none;
+        border: none;
+        color: #475569;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+        opacity: 0;
+        font-size: 11px;
+        margin-top: 1px;
+    }
+
+    .notification-item:hover .notification-dismiss {
+        opacity: 1;
+    }
+
+    .notification-dismiss:hover {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+        transform: rotate(90deg);
+    }
+
+    /* Notification Type Color Accents - Thinner */
+    .notification-competition-created {
+        border-left: 3px solid #22c55e;
+    }
+
+    .notification-competition-ended {
+        border-left: 3px solid #ef4444;
+    }
+
+    .notification-staff-granted {
+        border-left: 3px solid #3b82f6;
+    }
+
+    .notification-staff-revoked {
+        border-left: 3px solid #eab308;
+    }
+
+    /* Empty State - Reshaped */
+    .notification-empty {
+        text-align: center;
+        padding: 32px 20px;
+    }
+
+    .notification-empty i {
+        font-size: 36px;
+        color: #334155;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .notification-empty .empty-title {
+        color: #94a3b8;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .notification-empty .empty-sub {
+        color: #64748b;
+        font-size: 11px;
+        margin-top: 3px;
+    }
+
+    /* ============================================================
+       MOBILE RESPONSIVE
+    ============================================================ */
     @media (max-width: 767px) {
         .desktop-nav {
             display: none !important;
         }
+
+        .notification-panel {
+            width: 100%;
+            right: auto;
+            left: 0;
+            top: calc(100% + 8px);
+            max-height: 80vh;
+            border-radius: 14px;
+        }
     }
-    
+
     @media (min-width: 768px) {
         .mobile-bottom-nav {
             display: none !important;
@@ -269,6 +767,9 @@
         }
     }
 
+    /* ============================================================
+       MOBILE BOTTOM NAV
+    ============================================================ */
     .mobile-bottom-nav {
         position: fixed;
         bottom: 0;
@@ -306,6 +807,7 @@
         background: transparent;
         border: none;
         text-decoration: none;
+        position: relative;
     }
 
     .nav-item i {
@@ -332,7 +834,9 @@
         transform: scale(0.94);
     }
 
-    /* Mobile Dropdown Panel (slide-up) */
+    /* ============================================================
+       MOBILE DROPDOWN PANEL
+    ============================================================ */
     .mobile-dropdown-panel {
         position: fixed;
         bottom: 0;
@@ -376,13 +880,11 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 18px 20px 12px;
+        padding: 16px 20px 12px;
         border-bottom: 1px solid rgba(255, 140, 0, 0.2);
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 1px;
+        font-weight: 700;
         color: #f97316;
-        font-size: 14px;
+        font-size: 13px;
     }
 
     .close-dropdown-btn {
@@ -405,10 +907,10 @@
     }
 
     .dropdown-content {
-        padding: 12px 16px;
+        padding: 10px 14px;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 6px;
     }
 
     .dropdown-content a {
@@ -417,17 +919,18 @@
         gap: 14px;
         padding: 12px 16px;
         background: rgba(255, 255, 255, 0.04);
-        border-radius: 16px;
+        border-radius: 14px;
         color: #e2e8f0;
         font-weight: 500;
         text-decoration: none;
         transition: all 0.2s;
         border: 1px solid transparent;
+        font-size: 13px;
     }
 
     .dropdown-content a i {
         width: 24px;
-        font-size: 18px;
+        font-size: 16px;
         color: #f97316;
     }
 
@@ -437,7 +940,46 @@
         transform: scale(0.98);
     }
 
-    /* News ticker animations (preserved) */
+    /* Mobile notification items - Reshaped */
+    .mobile-dropdown-panel .notification-item {
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 12px;
+        padding: 10px 12px;
+        transition: all 0.2s;
+        border-left-width: 3px;
+        border-left-style: solid;
+        margin-bottom: 4px;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .mobile-dropdown-panel .notification-item:active {
+        background: rgba(255, 255, 255, 0.08);
+        transform: scale(0.98);
+    }
+
+    .mobile-dropdown-panel .notification-item .notification-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+    }
+
+    .mobile-dropdown-panel .notification-item .notification-title {
+        font-size: 12px;
+    }
+
+    .mobile-dropdown-panel .notification-item .notification-message {
+        font-size: 11px;
+    }
+
+    .mobile-dropdown-panel .notification-item .notification-time {
+        font-size: 9px;
+    }
+
+    /* ============================================================
+       NEWS TICKER
+    ============================================================ */
     @keyframes marquee {
         0% { transform: translateX(100%); }
         100% { transform: translateX(-100%); }
@@ -461,7 +1003,6 @@
         animation: blink-bg 1s ease-in-out infinite;
     }
 
-    /* adjust body padding for mobile bottom nav */
     body {
         padding-bottom: 0;
     }
@@ -473,7 +1014,9 @@
 </style>
 
 <script>
-    // Loading spinner logic
+    // ============================================================
+    // LOADING SPINNER
+    // ============================================================
     window.addEventListener('load', function() {
         const spinner = document.getElementById('loading-spinner-overlay');
         if (spinner) {
@@ -484,16 +1027,474 @@
         }
     });
 
-    // Mobile bottom nav + dropdown panel logic (replaces old drawer)
+    // ============================================================
+    // NOTIFICATION SYSTEM - FULL REAL-TIME SUPPORT
+    // ============================================================
     (function() {
-        // Dropdown panel elements
+        // Notification types
+        const NOTIFICATION_TYPES = {
+            COMPETITION_CREATED: 'competition-created',
+            COMPETITION_ENDED: 'competition-ended',
+            STAFF_GRANTED: 'staff-granted',
+            STAFF_REVOKED: 'staff-revoked'
+        };
+
+        // Get notification icon and color based on type
+        function getNotificationStyle(type) {
+            const styles = {
+                'competition-created': {
+                    icon: 'fa-solid fa-trophy',
+                    bg: 'rgba(34, 197, 94, 0.1)',
+                    color: '#22c55e',
+                    border: '3px solid #22c55e'
+                },
+                'competition-ended': {
+                    icon: 'fa-solid fa-flag-checkered',
+                    bg: 'rgba(239, 68, 68, 0.1)',
+                    color: '#ef4444',
+                    border: '3px solid #ef4444'
+                },
+                'staff-granted': {
+                    icon: 'fa-solid fa-user-shield',
+                    bg: 'rgba(59, 130, 246, 0.1)',
+                    color: '#3b82f6',
+                    border: '3px solid #3b82f6'
+                },
+                'staff-revoked': {
+                    icon: 'fa-solid fa-user-slash',
+                    bg: 'rgba(234, 179, 8, 0.1)',
+                    color: '#eab308',
+                    border: '3px solid #eab308'
+                }
+            };
+            return styles[type] || {
+                icon: 'fa-regular fa-bell',
+                bg: 'rgba(100, 116, 139, 0.1)',
+                color: '#94a3b8',
+                border: '3px solid #94a3b8'
+            };
+        }
+
+        // Format time ago
+        function timeAgo(timestamp) {
+            const seconds = Math.floor((Date.now() - timestamp) / 1000);
+            if (seconds < 60) return 'Just now';
+            const minutes = Math.floor(seconds / 60);
+            if (minutes < 60) return `${minutes}m ago`;
+            const hours = Math.floor(minutes / 60);
+            if (hours < 24) return `${hours}h ago`;
+            const days = Math.floor(hours / 24);
+            return `${days}d ago`;
+        }
+
+        // Load notifications from localStorage
+        function loadNotifications() {
+            try {
+                const saved = localStorage.getItem('notifications');
+                if (saved) {
+                    return JSON.parse(saved);
+                }
+            } catch (e) {}
+            return [];
+        }
+
+        // Save notifications to localStorage
+        function saveNotifications(notifications) {
+            try {
+                localStorage.setItem('notifications', JSON.stringify(notifications));
+            } catch (e) {}
+        }
+
+        // Add a new notification
+        function addNotification(type, title, message, link = null) {
+            const notifications = loadNotifications();
+            const newNotif = {
+                id: Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                type: type,
+                title: title,
+                message: message,
+                link: link,
+                timestamp: Date.now(),
+                read: false
+            };
+            notifications.unshift(newNotif);
+            // Keep only last 50 notifications
+            if (notifications.length > 50) {
+                notifications.length = 50;
+            }
+            saveNotifications(notifications);
+            renderNotifications();
+            updateBadgeCount();
+            return newNotif;
+        }
+
+        // Mark notification as read
+        function markAsRead(id) {
+            const notifications = loadNotifications();
+            const notif = notifications.find(n => n.id === id);
+            if (notif) {
+                notif.read = true;
+                saveNotifications(notifications);
+                renderNotifications();
+                updateBadgeCount();
+            }
+        }
+
+        // Mark all as read
+        function markAllAsRead() {
+            const notifications = loadNotifications();
+            notifications.forEach(n => n.read = true);
+            saveNotifications(notifications);
+            renderNotifications();
+            updateBadgeCount();
+        }
+
+        // Dismiss notification (remove it)
+        function dismissNotification(id) {
+            let notifications = loadNotifications();
+            notifications = notifications.filter(n => n.id !== id);
+            saveNotifications(notifications);
+            renderNotifications();
+            updateBadgeCount();
+        }
+
+        // Render notifications in panel
+        function renderNotifications() {
+            const notifications = loadNotifications();
+            const panel = document.getElementById('notificationList');
+            const mobilePanel = document.getElementById('mobileNotificationList');
+            
+            if (!panel) return;
+
+            if (notifications.length === 0) {
+                const emptyHTML = `
+                    <div class="notification-empty">
+                        <i class="fa-regular fa-bell-slash"></i>
+                        <div class="empty-title">All caught up!</div>
+                        <div class="empty-sub">No new notifications</div>
+                    </div>
+                `;
+                panel.innerHTML = emptyHTML;
+                if (mobilePanel) mobilePanel.innerHTML = emptyHTML;
+                return;
+            }
+
+            let html = '';
+            let mobileHtml = '';
+            
+            notifications.forEach(notif => {
+                const style = getNotificationStyle(notif.type);
+                const timeAgoStr = timeAgo(notif.timestamp);
+                const isRead = notif.read ? '' : 'font-bold';
+                
+                const itemHTML = `
+                    <div class="notification-item notification-${notif.type} ${isRead}" data-id="${notif.id}">
+                        <div class="notification-icon" style="background: ${style.bg}; color: ${style.color};">
+                            <i class="${style.icon}"></i>
+                        </div>
+                        <div class="notification-content">
+                            <div class="notification-title">${notif.title}</div>
+                            <div class="notification-message">${notif.message}</div>
+                            <div class="notification-time">
+                                <i class="fa-regular fa-clock"></i> ${timeAgoStr}
+                            </div>
+                        </div>
+                        <button class="notification-dismiss" data-id="${notif.id}">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                `;
+                
+                html += itemHTML;
+                mobileHtml += itemHTML;
+            });
+
+            panel.innerHTML = html;
+            if (mobilePanel) mobilePanel.innerHTML = mobileHtml;
+
+            // Add event listeners for dismiss buttons
+            document.querySelectorAll('.notification-dismiss').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const id = this.dataset.id;
+                    dismissNotification(id);
+                });
+            });
+
+            // Click to mark as read
+            document.querySelectorAll('.notification-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const id = this.dataset.id;
+                    if (id) markAsRead(id);
+                    const link = this.dataset.link;
+                    if (link) {
+                        window.location.href = link;
+                    }
+                });
+            });
+        }
+
+        // Update badge count
+        function updateBadgeCount() {
+            const notifications = loadNotifications();
+            const unread = notifications.filter(n => !n.read).length;
+            
+            const badge = document.getElementById('notificationBadge');
+            const mobileBadge = document.getElementById('mobileNotificationBadge');
+            
+            if (badge) {
+                if (unread > 0) {
+                    badge.textContent = unread;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+            
+            if (mobileBadge) {
+                if (unread > 0) {
+                    mobileBadge.textContent = unread;
+                    mobileBadge.classList.remove('hidden');
+                } else {
+                    mobileBadge.classList.add('hidden');
+                }
+            }
+        }
+
+        // ============================================================
+        // EVENT LISTENERS FOR NOTIFICATION TRIGGERS
+        // ============================================================
+        
+        // Listen for competition created events
+        window.addEventListener('competitionCreated', function(e) {
+            const { compName, author, compId } = e.detail || {};
+            addNotification(
+                NOTIFICATION_TYPES.COMPETITION_CREATED,
+                '🏆 Competition Created',
+                `${author || 'Someone'} created "${compName || 'a new competition'}"`,
+                compId ? `/competitions/${compId}/` : null
+            );
+            // Also update news ticker
+            updateNewsTicker(`${author || 'Someone'} created "${compName || 'a new competition'}"`);
+        });
+
+        // Listen for competition ended events
+        window.addEventListener('competitionEnded', function(e) {
+            const { compName, compId } = e.detail || {};
+            addNotification(
+                NOTIFICATION_TYPES.COMPETITION_ENDED,
+                '🏁 Competition Ended',
+                `"${compName || 'A competition'}" has ended! Check the final standings.`,
+                compId ? `/competitions/${compId}/` : null
+            );
+            updateNewsTicker(`"${compName || 'A competition'}" has ended!`);
+        });
+
+        // Listen for staff granted events
+        window.addEventListener('staffGranted', function(e) {
+            const { username, grantedBy } = e.detail || {};
+            addNotification(
+                NOTIFICATION_TYPES.STAFF_GRANTED,
+                '👑 Staff Role Granted',
+                `${grantedBy || 'Admin'} granted staff privileges to @${username || 'a user'}`,
+                '/admin/dashboard#staff'
+            );
+        });
+
+        // Listen for staff revoked events
+        window.addEventListener('staffRevoked', function(e) {
+            const { username, revokedBy } = e.detail || {};
+            addNotification(
+                NOTIFICATION_TYPES.STAFF_REVOKED,
+                '🔒 Staff Role Revoked',
+                `${revokedBy || 'Admin'} revoked staff privileges from @${username || 'a user'}`,
+                '/admin/dashboard#staff'
+            );
+        });
+
+        // ============================================================
+        // POLL FOR UPDATES (Real-time simulation)
+        // ============================================================
+        let lastCheckTime = Date.now();
+
+        async function checkForUpdates() {
+            try {
+                const response = await fetch('/api/notifications/check', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ lastCheck: lastCheckTime })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.events && data.events.length > 0) {
+                        data.events.forEach(event => {
+                            switch(event.type) {
+                                case 'competition_created':
+                                    window.dispatchEvent(new CustomEvent('competitionCreated', {
+                                        detail: {
+                                            compName: event.compName,
+                                            author: event.author,
+                                            compId: event.compId
+                                        }
+                                    }));
+                                    break;
+                                case 'competition_ended':
+                                    window.dispatchEvent(new CustomEvent('competitionEnded', {
+                                        detail: {
+                                            compName: event.compName,
+                                            compId: event.compId
+                                        }
+                                    }));
+                                    break;
+                                case 'staff_granted':
+                                    window.dispatchEvent(new CustomEvent('staffGranted', {
+                                        detail: {
+                                            username: event.username,
+                                            grantedBy: event.grantedBy
+                                        }
+                                    }));
+                                    break;
+                                case 'staff_revoked':
+                                    window.dispatchEvent(new CustomEvent('staffRevoked', {
+                                        detail: {
+                                            username: event.username,
+                                            revokedBy: event.revokedBy
+                                        }
+                                    }));
+                                    break;
+                            }
+                        });
+                    }
+                }
+                lastCheckTime = Date.now();
+            } catch (error) {
+                console.debug('Notification check failed:', error);
+            }
+        }
+
+        // ============================================================
+        // NEWS TICKER UPDATE
+        // ============================================================
+        function updateNewsTicker(message) {
+            const container = document.getElementById('news-ticker');
+            const messageSpan = document.getElementById('news-message');
+            if (container && messageSpan) {
+                messageSpan.textContent = message;
+                container.style.display = 'block';
+                // Auto-hide after 30 seconds
+                clearTimeout(window.newsTimeout);
+                window.newsTimeout = setTimeout(() => {
+                    container.style.display = 'none';
+                }, 30000);
+            }
+        }
+
+        // ============================================================
+        // TOGGLE NOTIFICATION PANEL
+        // ============================================================
+        const bell = document.getElementById('notificationBell');
+        const panel = document.getElementById('notificationPanel');
+        const closePanel = document.getElementById('closeNotificationPanel');
+
+        if (bell) {
+            bell.addEventListener('click', function(e) {
+                e.stopPropagation();
+                panel.classList.toggle('open');
+            });
+        }
+
+        if (closePanel) {
+            closePanel.addEventListener('click', function() {
+                panel.classList.remove('open');
+            });
+        }
+
+        // Close panel when clicking outside
+        document.addEventListener('click', function(e) {
+            if (panel && panel.classList.contains('open')) {
+                const wrapper = document.querySelector('.notification-wrapper');
+                if (wrapper && !wrapper.contains(e.target)) {
+                    panel.classList.remove('open');
+                }
+            }
+        });
+
+        // Mark all read button
+        document.getElementById('markAllRead')?.addEventListener('click', function() {
+            markAllAsRead();
+        });
+
+        // ============================================================
+        // MOBILE NOTIFICATION PANEL
+        // ============================================================
+        const mobileBell = document.getElementById('mobileNotificationBell');
+        const mobilePanel = document.getElementById('mobileNotificationPanel');
+        const mobileOverlay = document.getElementById('mobileNotificationOverlay');
+        const closeMobileNotif = document.getElementById('closeMobileNotification');
+
+        function openMobileNotifications() {
+            if (mobilePanel) mobilePanel.classList.add('open');
+            if (mobileOverlay) mobileOverlay.classList.add('open');
+            const otherPanel = document.getElementById('mobileDropdownPanel');
+            if (otherPanel) otherPanel.classList.remove('open');
+            const otherOverlay = document.getElementById('dropdownOverlay');
+            if (otherOverlay) otherOverlay.classList.remove('open');
+        }
+
+        function closeMobileNotifications() {
+            if (mobilePanel) mobilePanel.classList.remove('open');
+            if (mobileOverlay) mobileOverlay.classList.remove('open');
+        }
+
+        if (mobileBell) {
+            mobileBell.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                openMobileNotifications();
+            });
+        }
+
+        if (closeMobileNotif) {
+            closeMobileNotif.addEventListener('click', closeMobileNotifications);
+        }
+
+        if (mobileOverlay) {
+            mobileOverlay.addEventListener('click', closeMobileNotifications);
+        }
+
+        // ============================================================
+        // INITIALIZATION
+        // ============================================================
+        renderNotifications();
+        updateBadgeCount();
+
+        // Start polling for updates every 30 seconds
+        setInterval(checkForUpdates, 30000);
+
+        // Initial check after 5 seconds
+        setTimeout(checkForUpdates, 5000);
+
+        // Make functions available globally
+        window.addNotification = addNotification;
+        window.markAllAsRead = markAllAsRead;
+        window.dismissNotification = dismissNotification;
+        window.updateNewsTicker = updateNewsTicker;
+
+    })();
+
+    // ============================================================
+    // MOBILE BOTTOM NAV + DROPDOWN PANEL
+    // ============================================================
+    (function() {
         const panel = document.getElementById('mobileDropdownPanel');
         const overlay = document.getElementById('dropdownOverlay');
         const dropdownTitle = document.getElementById('dropdownTitle');
         const dropdownContent = document.getElementById('dropdownContent');
         const closeBtn = document.getElementById('closeDropdownPanel');
 
-        // Define dropdown menus
         const dropdownMenus = {
             leaderboards: {
                 title: 'Leaderboards',
@@ -545,9 +1546,7 @@
             overlay.classList.remove('open');
         }
 
-        // Attach click handlers to nav items with data-dropdown
-        const dropdownTriggers = document.querySelectorAll('.nav-item[data-dropdown]');
-        dropdownTriggers.forEach(trigger => {
+        document.querySelectorAll('.nav-item[data-dropdown]').forEach(trigger => {
             trigger.addEventListener('click', (e) => {
                 e.preventDefault();
                 const dropdownId = trigger.getAttribute('data-dropdown');
@@ -555,64 +1554,40 @@
             });
         });
 
-        // Close panel when clicking overlay or close button
         if (closeBtn) closeBtn.addEventListener('click', closeDropdown);
         if (overlay) overlay.addEventListener('click', closeDropdown);
 
-        // Handle active state based on current URL (simple)
+        // Active state
         const currentPath = window.location.pathname;
-        const navItems = document.querySelectorAll('.nav-item');
-        navItems.forEach(item => {
+        document.querySelectorAll('.nav-item').forEach(item => {
             const href = item.getAttribute('href');
             if (href && href !== '#' && currentPath === href) {
                 item.classList.add('active');
-            } else if (item.getAttribute('data-dropdown') && 
-                      (currentPath.includes('/leaderboards') || 
-                       currentPath.includes('/competitions') ||
-                       currentPath.includes('/stats'))) {
-                // optional: highlight Rankings if on leaderboard page etc.
-                if (currentPath.includes('/leaderboards') && item.getAttribute('data-dropdown') === 'leaderboards') {
-                    item.classList.add('active');
-                }
-                if (currentPath.includes('/competitions') && item.getAttribute('data-dropdown') === 'comps') {
-                    item.classList.add('active');
-                }
-                if ((currentPath.includes('/stats') || currentPath.includes('/dashboard')) && item.getAttribute('data-dropdown') === 'docs') {
-                    item.classList.add('active');
-                }
             }
         });
 
-        // Prevent body scroll when panel open
+        // Body scroll lock
         function toggleBodyScroll(disable) {
-            if (disable) {
-                document.body.style.overflow = 'hidden';
-            } else {
-                document.body.style.overflow = '';
-            }
+            document.body.style.overflow = disable ? 'hidden' : '';
         }
         
         const observer = new MutationObserver((mutations) => {
             mutations.forEach((mutation) => {
                 if (mutation.attributeName === 'class') {
-                    if (panel.classList.contains('open')) {
-                        toggleBodyScroll(true);
-                    } else {
-                        toggleBodyScroll(false);
-                    }
+                    toggleBodyScroll(panel.classList.contains('open'));
                 }
             });
         });
         observer.observe(panel, { attributes: true });
         
-        // Cleanup on page unload
         window.addEventListener('beforeunload', () => {
             observer.disconnect();
         });
     })();
 
-    // News functions (preserved)
-    let currentNews = null;
+    // ============================================================
+    // NEWS FUNCTIONS
+    // ============================================================
     let newsInterval = null;
     
     async function fetchNews() {
@@ -653,7 +1628,6 @@
     
     function closeNews() {
         hideNews();
-        if (currentNews) localStorage.setItem(`dismissed_news_${currentNews.id}`, 'true');
     }
     
     function checkLocalNews() {

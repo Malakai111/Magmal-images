@@ -50,7 +50,30 @@ from backend.hall_of_fame_fetcher import (
 
 # Register blueprints
 from backend.admin_panel import admin_bp
- 
+
+# In your app.py, update the import section at the top:
+from backend.competition_backend import (
+    create_competition as db_create_competition,
+    get_competition as db_get_competition,
+    get_active_competitions as db_get_active_competitions,
+    get_scheduled_competitions as db_get_scheduled_competitions,
+    get_completed_competitions as db_get_completed_competitions,
+    delete_competition as db_delete_competition,
+    get_competition_summary as db_get_competition_summary,
+    find_comps_by_author,
+    get_leaderboard,
+    format_duration, 
+    get_time_remaining,
+    background_updater,
+    start_live_updater,
+    # These functions are already in your competition_backend.py
+    get_all_competitions,
+    get_all_users_with_roles,
+    get_user_role,
+    update_user_role,
+    is_admin,
+    is_staff
+) 
 
 # Initialize Flask app
 app = Flask(__name__, template_folder='templates', static_folder='../static')
@@ -948,6 +971,164 @@ def api_hall_of_fame_refresh():
     except Exception as e:
         logging.error(f"Error refreshing Hall of Fame cache: {e}")
         return jsonify({'status': 'ERROR', 'error': str(e)}), 500
+
+
+@app.route('/admin/dashboard')
+def admin_dashboard():
+    """Admin dashboard with tab persistence"""
+    if 'discord_user' not in session:
+        flash('Please log in to access the admin dashboard', 'warning')
+        return redirect(url_for('discord_login_route'))
+    
+    discord_user = session['discord_user']
+    username = discord_user.get('username', '').lower()
+    discord_id = str(discord_user.get('id'))
+    
+    # Check if user is admin (malakaii11 only)
+    is_admin_user = is_admin(username)
+    
+    # Get all competitions
+    all_comps = get_all_competitions()
+    
+    # Get all users with roles
+    all_users = get_all_users_with_roles()
+    
+    # Get current user's role
+    user_role = get_user_role(discord_id)
+    
+    # Calculate stats
+    total_comps = len(all_comps)
+    current_time = time.time()
+    active_comps = sum(1 for c in all_comps if not c.get('ended', False) and c.get('start_time', 0) <= current_time <= c.get('end_time', 0))
+    upcoming_comps = sum(1 for c in all_comps if c.get('start_time', 0) > current_time)
+    completed_comps = sum(1 for c in all_comps if c.get('ended', False) or c.get('end_time', 0) < current_time)
+    
+    # Get recent activity (last 5 competitions)
+    recent_comps = all_comps[:5]
+    
+    # Get unique teams from competitions
+    teams = []
+    for comp in all_comps:
+        comp_teams = comp.get('teams', [])
+        for team in comp_teams:
+            if team and team not in teams:
+                teams.append(team)
+    
+    return render_template(
+        'admin_dashboard.html',
+        competitions=all_comps,
+        users=all_users,
+        teams=teams,
+        total_comps=total_comps,
+        active_comps=active_comps,
+        upcoming_comps=upcoming_comps,
+        completed_comps=completed_comps,
+        recent_comps=recent_comps,
+        is_admin=is_admin_user,
+        user_role=user_role,
+        current_user=discord_user,
+        now=current_time
+    )
+
+@app.route('/api/notifications/check', methods=['POST'])
+def check_notifications():
+    """Check for new notifications since last check"""
+    if 'discord_user' not in session:
+        return jsonify({'status': 'ERROR', 'error': 'Not authenticated'}), 401
+    
+    data = request.json
+    last_check = data.get('lastCheck', 0)
+    
+    # Get recent events from your database
+    events = []
+    
+    # Check for new competitions created since last check
+    recent_comps = get_all_competitions()
+    for comp in recent_comps:
+        created_at = comp.get('created_at', 0)
+        if created_at > last_check / 1000:  # Convert to seconds
+            events.append({
+                'type': 'competition_created',
+                'compName': comp.get('name'),
+                'author': comp.get('author'),
+                'compId': comp.get('comp_id'),
+                'timestamp': created_at
+            })
+    
+    # Check for competitions that just ended
+    for comp in recent_comps:
+        end_time = comp.get('end_time', 0)
+        if end_time > last_check / 1000 and end_time < time.time() + 60:
+            events.append({
+                'type': 'competition_ended',
+                'compName': comp.get('name'),
+                'compId': comp.get('comp_id'),
+                'timestamp': end_time
+            })
+    
+    # Check for staff role changes
+    users = get_all_users_with_roles()
+    for user in users:
+        # You'll need to track when roles were changed in your database
+        # This is a simplified example
+        pass
+    
+    return jsonify({
+        'status': 'OK',
+        'events': events
+    })
+
+
+@app.route('/api/admin/users', methods=['GET'])
+def api_get_users():
+    """Get all users for admin panel"""
+    if 'discord_user' not in session:
+        return jsonify({'status': 'ERROR', 'error': 'Not authenticated'}), 401
+    
+    discord_user = session['discord_user']
+    username = discord_user.get('username', '').lower()
+    
+    # Only admin can view all users
+    if username != 'malakaii11':
+        return jsonify({'status': 'ERROR', 'error': 'Unauthorized'}), 403
+    
+    users = get_all_users_with_roles()
+    return jsonify({'status': 'OK', 'users': users})
+
+@app.route('/api/admin/users/<discord_id>/role', methods=['PUT'])
+def api_update_user_role(discord_id):
+    """Update a user's role"""
+    if 'discord_user' not in session:
+        return jsonify({'status': 'ERROR', 'error': 'Not authenticated'}), 401
+    
+    discord_user = session['discord_user']
+    username = discord_user.get('username', '').lower()
+    
+    # Only admin can update roles
+    if username != 'malakaii11':
+        return jsonify({'status': 'ERROR', 'error': 'Unauthorized'}), 403
+    
+    data = request.json
+    new_role = data.get('role')
+    
+    if new_role not in ['user', 'staff', 'admin']:
+        return jsonify({'status': 'ERROR', 'error': 'Invalid role'}), 400
+    
+    if update_user_role(discord_id, new_role):
+        return jsonify({'status': 'OK', 'message': f'Role updated to {new_role}'})
+    else:
+        return jsonify({'status': 'ERROR', 'error': 'Failed to update role'}), 500
+    
+
+@app.route('/api/admin/users/<discord_id>/role', methods=['GET'])
+def api_get_user_role(discord_id):
+    """Get a user's role"""
+    if 'discord_user' not in session:
+        return jsonify({'status': 'ERROR', 'error': 'Not authenticated'}), 401
+    
+    role = get_user_role(discord_id)
+    return jsonify({'status': 'OK', 'role': role})
+
 
 
 @app.route('/api/hall_of_fame/add_user', methods=['POST'])
