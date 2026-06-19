@@ -137910,3 +137910,5 @@ jinja2.exceptions.TemplateRuntimeError: No test named 'contains'.
 2026-06-19 14:35:00,919 - INFO - 127.0.0.1 - - [19/Jun/2026 14:35:00] "GET /api/news/latest HTTP/1.1" 200 -
 2026-06-19 14:35:01,262 - INFO - 127.0.0.1 - - [19/Jun/2026 14:35:01] "POST /api/notifications/check HTTP/1.1" 200 -
 2026-06-19 14:35:31,920 - INFO - 127.0.0.1 - - [19/Jun/2026 14:35:31] "POST /api/notifications/check HTTP/1.1" 200 -
+2026-06-19 14:36:01,091 - INFO - 127.0.0.1 - - [19/Jun/2026 14:36:01] "GET /api/news/latest HTTP/1.1" 200 -
+2026-06-19 14:36:01,317 - INFO - 127.0.0.1 - - [19/Jun/2026 14:36:01] "POST /api/notifications/check HTTP/1.1" 200 -
