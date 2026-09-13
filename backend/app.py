@@ -34,8 +34,18 @@ from backend.competition_backend import (
     format_duration, 
     get_time_remaining,
     background_updater,
-    start_live_updater 
+    start_live_updater,
+    get_all_competitions,
+    get_all_users_with_roles,
+    get_user_role,
+    update_user_role,
+    is_admin,
+    is_staff,
+    add_bot_user,      # Add this
+    remove_bot_user,   # Add this
+    get_all_bots       # Add this
 )
+
 from backend.competition_helpers import get_competition_view_data
 from backend.utils import fetch_team_data_from_api
 from backend.hall_of_fame_fetcher import (
@@ -51,29 +61,6 @@ from backend.hall_of_fame_fetcher import (
 # Register blueprints
 from backend.admin_panel import admin_bp
 
-# In your app.py, update the import section at the top:
-from backend.competition_backend import (
-    create_competition as db_create_competition,
-    get_competition as db_get_competition,
-    get_active_competitions as db_get_active_competitions,
-    get_scheduled_competitions as db_get_scheduled_competitions,
-    get_completed_competitions as db_get_completed_competitions,
-    delete_competition as db_delete_competition,
-    get_competition_summary as db_get_competition_summary,
-    find_comps_by_author,
-    get_leaderboard,
-    format_duration, 
-    get_time_remaining,
-    background_updater,
-    start_live_updater,
-    # These functions are already in your competition_backend.py
-    get_all_competitions,
-    get_all_users_with_roles,
-    get_user_role,
-    update_user_role,
-    is_admin,
-    is_staff
-) 
 
 # Initialize Flask app
 app = Flask(__name__, template_folder='templates', static_folder='../static')
@@ -94,6 +81,16 @@ logging.basicConfig(
 # Initialize tracker
 tracker = TeamTracker()
 
+# Hall of Fame refresh status tracking
+hall_of_fame_refresh_status = {
+    'in_progress': False,
+    'started_at': None,
+    'completed_at': None,
+    'total_racers': 0,
+    'failed_racers': 0,
+    'error': None,
+    'message': ''
+}
 
 # ==================== TEMPLATE FILTERS ====================
 
@@ -107,6 +104,90 @@ def timestamp_filter(timestamp):
         return datetime.fromtimestamp(float(timestamp)).strftime('%b %d, %Y')
     except (ValueError, TypeError):
         return str(timestamp)
+    
+@app.route('/api/admin/bots', methods=['GET'])
+def api_get_bots():
+    """Get all bot accounts"""
+    if 'discord_user' not in session:
+        return jsonify({'status': 'ERROR', 'error': 'Not authenticated'}), 401
+    
+    discord_user = session['discord_user']
+    username = discord_user.get('username', '').lower()
+    
+    # Only admin can view bots
+    if not is_admin(username):
+        return jsonify({'status': 'ERROR', 'error': 'Unauthorized'}), 403
+    
+    bots = get_all_bots()
+    return jsonify({'status': 'OK', 'bots': bots})
+
+
+@app.route('/api/admin/bots', methods=['POST'])
+def api_add_bot():
+    """Add a bot account"""
+    if 'discord_user' not in session:
+        return jsonify({'status': 'ERROR', 'error': 'Not authenticated'}), 401
+    
+    discord_user = session['discord_user']
+    username = discord_user.get('username', '').lower()
+    
+    # Only admin can add bots
+    if not is_admin(username):
+        return jsonify({'status': 'ERROR', 'error': 'Unauthorized'}), 403
+    
+    data = request.json
+    bot_username = data.get('username')
+    
+    if not bot_username:
+        return jsonify({'status': 'ERROR', 'error': 'Username is required'}), 400
+    
+    success, message = add_bot_user(bot_username, added_by=discord_user.get('username'))
+    
+    if success:
+        return jsonify({'status': 'OK', 'message': message})
+    else:
+        return jsonify({'status': 'ERROR', 'error': message}), 400
+
+
+@app.route('/api/admin/bots/<username>', methods=['DELETE'])
+def api_remove_bot(username):
+    """Remove a bot account"""
+    if 'discord_user' not in session:
+        return jsonify({'status': 'ERROR', 'error': 'Not authenticated'}), 401
+    
+    discord_user = session['discord_user']
+    admin_username = discord_user.get('username', '').lower()
+    
+    # Only admin can remove bots
+    if not is_admin(admin_username):
+        return jsonify({'status': 'ERROR', 'error': 'Unauthorized'}), 403
+    
+    success, message = remove_bot_user(username)
+    
+    if success:
+        return jsonify({'status': 'OK', 'message': message})
+    else:
+        return jsonify({'status': 'ERROR', 'error': message}), 404
+    
+@app.route('/debug/session')
+def debug_session():
+    """Debug endpoint to check session data"""
+    if 'discord_user' not in session:
+        return jsonify({"error": "Not logged in"}), 401
+    
+    discord_user = session['discord_user']
+    
+    return jsonify({
+        "discord_user": {
+            "username": discord_user.get('username'),
+            "global_name": discord_user.get('global_name'),
+            "id": discord_user.get('id'),
+            "avatar": discord_user.get('avatar'),
+            "all_keys": list(discord_user.keys())  # Show all available keys
+        },
+        "is_admin": is_admin(discord_user.get('username', '')),
+        "full_user": discord_user  # Show everything in the session
+    })
 
 import math
 # --- GLOBAL LEADERBOARD API ENDPOINTS ---
@@ -941,9 +1022,19 @@ def api_hall_of_fame_racers():
         return jsonify({'status': 'ERROR', 'error': str(e)}), 500
 
  
+@app.route('/api/hall_of_fame/refresh/status', methods=['GET'])
+def api_hall_of_fame_refresh_status():
+    """Get the status of the Hall of Fame refresh process."""
+    return jsonify({
+        'status': 'OK',
+        'refresh_status': hall_of_fame_refresh_status
+    })
+
 @app.route('/api/hall_of_fame/refresh', methods=['POST'])
 def api_hall_of_fame_refresh():
     """Refresh Hall of Fame racer cache (owner only)."""
+    global hall_of_fame_refresh_status
+    
     try:
         if 'discord_user' not in session: 
             return jsonify({'status': 'ERROR', 'error': 'Not authenticated'}), 401
@@ -952,24 +1043,71 @@ def api_hall_of_fame_refresh():
         if username != 'malakaii11':
             return jsonify({'status': 'ERROR', 'error': 'Forbidden'}), 403
 
-        tracked_teams_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'tracked_teams.json')
-        try: 
-            with open(tracked_teams_path, 'r', encoding='utf-8') as f:
-                tracked_teams = json.load(f)
-        except Exception:
-            tracked_teams = []
+        # Check if refresh is already in progress
+        if hall_of_fame_refresh_status['in_progress']:
+            return jsonify({
+                'status': 'OK',
+                'message': 'Refresh already in progress',
+                'refresh_status': hall_of_fame_refresh_status
+            })
 
-        extra_usernames = load_hall_of_fame_extra_users()
+        # Reset status
+        hall_of_fame_refresh_status = {
+            'in_progress': True,
+            'started_at': time.time(),
+            'completed_at': None,
+            'total_racers': 0,
+            'failed_racers': 0,
+            'error': None,
+            'message': 'Refresh started'
+        }
 
-        payload = refresh_hall_of_fame_cache(extra_usernames=extra_usernames)
+        # Start refresh in background thread
+        def do_refresh():
+            global hall_of_fame_refresh_status
+            try:
+                hall_of_fame_refresh_status['message'] = 'Loading tracked teams...'
+                
+                tracked_teams_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'tracked_teams.json')
+                try: 
+                    with open(tracked_teams_path, 'r', encoding='utf-8') as f:
+                        tracked_teams = json.load(f)
+                except Exception:
+                    tracked_teams = []
+
+                hall_of_fame_refresh_status['message'] = f'Fetching data for {len(tracked_teams)} teams...'
+                extra_usernames = load_hall_of_fame_extra_users()
+                
+                hall_of_fame_refresh_status['message'] = 'Refreshing Hall of Fame cache...'
+                payload = refresh_hall_of_fame_cache(extra_usernames=extra_usernames)
+                
+                hall_of_fame_refresh_status['total_racers'] = payload.get('total_racers', 0)
+                hall_of_fame_refresh_status['failed_racers'] = payload.get('failed_racers', 0)
+                hall_of_fame_refresh_status['completed_at'] = time.time()
+                hall_of_fame_refresh_status['in_progress'] = False
+                hall_of_fame_refresh_status['message'] = f'Completed! {payload.get("total_racers", 0)} racers loaded'
+                
+                logging.info(f"Hall of Fame refresh completed: {hall_of_fame_refresh_status['total_racers']} racers")
+            except Exception as e:
+                hall_of_fame_refresh_status['error'] = str(e)
+                hall_of_fame_refresh_status['in_progress'] = False
+                hall_of_fame_refresh_status['message'] = f'Error: {str(e)}'
+                logging.error(f"Error in background Hall of Fame refresh: {e}")
+
+        # Start the refresh in a background thread
+        import threading
+        thread = threading.Thread(target=do_refresh, daemon=True)
+        thread.start()
+
         return jsonify({
             'status': 'OK',
-            'updated_at': payload.get('updated_at'),
-            'total_racers': payload.get('total_racers', 0),
-            'failed_racers': payload.get('failed_racers', 0),
+            'message': 'Refresh started in the background. Check /api/hall_of_fame/refresh/status for progress.',
+            'started_at': hall_of_fame_refresh_status['started_at']
         })
     except Exception as e:
-        logging.error(f"Error refreshing Hall of Fame cache: {e}")
+        logging.error(f"Error starting Hall of Fame refresh: {e}")
+        hall_of_fame_refresh_status['error'] = str(e)
+        hall_of_fame_refresh_status['in_progress'] = False
         return jsonify({'status': 'ERROR', 'error': str(e)}), 500
 
 
@@ -992,6 +1130,9 @@ def admin_dashboard():
     
     # Get all users with roles
     all_users = get_all_users_with_roles()
+    
+    # Get all bots from the bots collection
+    bots = get_all_bots()
     
     # Get current user's role
     user_role = get_user_role(discord_id)
@@ -1018,6 +1159,7 @@ def admin_dashboard():
         'admin_dashboard.html',
         competitions=all_comps,
         users=all_users,
+        bots=bots,
         teams=teams,
         total_comps=total_comps,
         active_comps=active_comps,

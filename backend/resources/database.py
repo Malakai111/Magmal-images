@@ -1,6 +1,10 @@
 import pymongo
 import os
-client = pymongo.MongoClient(f'mongodb+srv://malakai:malakai@cluster0.ckflbow.mongodb.net/?appName=Cluster0')
+
+MONGODB_URI = os.getenv('MONGODB_URI', 'mongodb+srv://malakai:malakai@cluster0.ckflbow.mongodb.net/?appName=Cluster0')
+
+client = pymongo.MongoClient(MONGODB_URI)
+
 class DBClient:
     def __init__(self):
         self.client = client

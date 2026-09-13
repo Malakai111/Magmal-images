@@ -98,7 +98,6 @@
             border-radius: 1rem 0 0 1rem;
         }
         
-        /* Custom Scrollbar */
         .custom-scroll {
             scrollbar-width: thin;
             scrollbar-color: #f97316 #1e293b;
@@ -151,6 +150,12 @@
             background: rgba(100, 116, 139, 0.15);
             color: #cbd5e1;
             border: 1px solid rgba(100, 116, 139, 0.3);
+        }
+
+        .role-bot {
+            background: rgba(234, 179, 8, 0.15);
+            color: #fcd34d;
+            border: 1px solid rgba(234, 179, 8, 0.3);
         }
 
         .toast {
@@ -213,6 +218,40 @@
         @keyframes pulse-dot {
             0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .staff-table tr {
+            transition: all 0.2s ease;
+        }
+
+        .staff-table tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .promote-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promote-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .promote-btn:hover::after {
+            opacity: 1;
+        }
+
+        .user-avatar {
+            transition: transform 0.2s ease;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.1);
         }
     </style>
 </head>
@@ -324,6 +363,9 @@
                 <button class="tab-button px-6 py-3 rounded-xl text-sm text-slate-400 hover:text-white hover:bg-white/5 transition-all" data-tab="staff">
                     <i class="fas fa-user-shield mr-2"></i>Staff Management
                 </button>
+                <button class="tab-button px-6 py-3 rounded-xl text-sm text-slate-400 hover:text-white hover:bg-white/5 transition-all" data-tab="bots">
+                    <i class="fas fa-robot mr-2"></i>Bot Management
+                </button>
                 {% endif %}
                 <button class="tab-button px-6 py-3 rounded-xl text-sm text-slate-400 hover:text-white hover:bg-white/5 transition-all" data-tab="settings">
                     <i class="fas fa-gear mr-2"></i>Settings
@@ -336,7 +378,6 @@
             <!-- Overview Tab -->
             <div class="tab-content active" id="tab-overview">
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <!-- Recent Activity -->
                     <div class="magmal-card p-6">
                         <h3 class="text-lg font-bold text-white mb-4">
                             <i class="fas fa-clock text-orange-400 mr-2"></i>Recent Competitions
@@ -379,7 +420,6 @@
                         </div>
                     </div>
                     
-                    <!-- Quick Stats -->
                     <div class="magmal-card p-6">
                         <h3 class="text-lg font-bold text-white mb-4">
                             <i class="fas fa-chart-simple text-orange-400 mr-2"></i>Quick Stats
@@ -406,8 +446,8 @@
                                 <span class="text-white font-bold text-lg">{{ users|selectattr('role', 'equalto', 'staff')|list|length }}</span>
                             </div>
                             <div class="flex justify-between items-center p-3 rounded-xl bg-white/5">
-                                <span class="text-slate-400"><i class="fas fa-people-group text-orange-400 mr-2"></i>Unique Teams</span>
-                                <span class="text-white font-bold text-lg">{{ teams|length }}</span>
+                                <span class="text-slate-400"><i class="fas fa-robot text-yellow-400 mr-2"></i>Bot Accounts</span>
+                                <span class="text-white font-bold text-lg">{{ bots|length }}</span>
                             </div>
                         </div>
                     </div>
@@ -549,7 +589,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="userGrid">
                         {% for user in users %}
                         <div class="p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-all flex items-center gap-4 user-card" data-username="{{ user.username|lower }}">
-                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0 user-avatar">
                                 {% if user.avatar %}
                                 <img src="{{ user.avatar }}" alt="{{ user.username }}" class="w-full h-full rounded-full object-cover">
                                 {% else %}
@@ -561,7 +601,7 @@
                                 <p class="text-xs text-slate-400 truncate">@{{ user.username }}</p>
                                 <div class="flex flex-wrap gap-1 mt-1">
                                     <span class="role-badge role-{{ user.role }}">
-                                        <i class="fas {% if user.role == 'admin' %}fa-crown{% elif user.role == 'staff' %}fa-shield{% else %}fa-user{% endif %}"></i>
+                                        <i class="fas {% if user.role == 'admin' %}fa-crown{% elif user.role == 'staff' %}fa-shield{% elif user.role == 'bot' %}fa-robot{% else %}fa-user{% endif %}"></i>
                                         {{ user.role|capitalize }}
                                     </span>
                                     {% if user.is_active %}
@@ -569,14 +609,6 @@
                                     {% endif %}
                                 </div>
                             </div>
-                            {% if is_admin and user.role != 'admin' %}
-                            <div class="relative">
-                                <select class="role-select bg-white/10 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-orange-500/50 transition-all" data-user-id="{{ user.discord_id }}">
-                                    <option value="user" {% if user.role == 'user' %}selected{% endif %}>User</option>
-                                    <option value="staff" {% if user.role == 'staff' %}selected{% endif %}>Staff</option>
-                                </select>
-                            </div>
-                            {% endif %}
                         </div>
                         {% else %}
                         <div class="col-span-full text-center text-slate-400 py-8">
@@ -627,27 +659,155 @@
                 </div>
             </div>
             
+
+            <!-- Bot Management Tab -->
+            <div class="tab-content" id="tab-bots">
+                <div class="magmal-card p-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">
+                                <i class="fas fa-robot text-orange-400 mr-2"></i>Bot Management
+                            </h3>
+                            <p class="text-sm text-slate-400 mt-1">Manually add Nitro Type bot accounts</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="text-xs px-3 py-1 bg-yellow-500/20 text-yellow-400 rounded-full border border-yellow-500/20">
+                                <i class="fas fa-robot mr-1"></i> {{ bots|length }} Bots
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4 mb-6">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-info-circle text-blue-400 text-xl mt-0.5"></i>
+                            <div>
+                                <p class="text-blue-400 font-bold">Bot Accounts</p>
+                                <p class="text-sm text-blue-400/70">These are Nitro Type usernames that are tracked as bots in competitions. They are separate from Discord users and Hall of Fame entries.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Add Bot Form -->
+                    <div class="mb-6 p-4 rounded-xl bg-white/5 border border-white/5">
+                        <h4 class="text-sm font-bold text-white mb-3">Add New Bot</h4>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="text" id="botUsernameInput" placeholder="Enter Nitro Type username..." 
+                                class="flex-1 px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500/50 transition-all">
+                            <button id="addBotBtn" class="px-4 py-2 bg-orange-500 hover:bg-orange-600 rounded-xl text-sm font-bold text-white transition-all shadow-lg shadow-orange-500/20">
+                                <i class="fas fa-plus mr-2"></i>Add Bot
+                            </button>
+                        </div>
+                        <div class="mt-2">
+                            <p class="text-xs text-slate-500">Add Nitro Type usernames that should be treated as bots in competitions.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Bot List -->
+                    <div class="overflow-x-auto custom-scroll">
+                        <table class="w-full text-left staff-table">
+                            <thead>
+                                <tr class="text-xs font-bold text-slate-500 uppercase tracking-wider border-b border-white/5">
+                                    <th class="px-4 py-3">Bot Username</th>
+                                    <th class="px-4 py-3 hidden md:table-cell">Added By</th>
+                                    <th class="px-4 py-3 hidden lg:table-cell">Added At</th>
+                                    <th class="px-4 py-3 text-center">Status</th>
+                                    <th class="px-4 py-3 text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="botListBody">
+                                {% for bot in bots %}
+                                <tr class="border-b border-white/5 hover:bg-white/5 transition-all">
+                                    <td class="px-4 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400 font-bold text-xs flex-shrink-0">
+                                                <i class="fas fa-robot"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-white">{{ bot.username }}</p>
+                                                <p class="text-xs text-slate-400">Nitro Type Account</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4 hidden md:table-cell text-slate-400 text-sm">{{ bot.added_by or 'Unknown' }}</td>
+                                    <td class="px-4 py-4 hidden lg:table-cell text-slate-400 text-sm">
+                                        {% if bot.added_at %}
+                                        {{ bot.added_at|datetime }}
+                                        {% else %}
+                                        N/A
+                                        {% endif %}
+                                    </td>
+                                    <td class="px-4 py-4 text-center">
+                                        <span class="text-xs px-3 py-1 bg-emerald-500/20 text-emerald-400 rounded-full border border-emerald-500/20">
+                                            <i class="fas fa-circle text-[6px] mr-1.5 text-emerald-400"></i> Active
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-4 text-center">
+                                        {% if is_admin %}
+                                        <button class="remove-bot-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-red-500/20 text-red-400 hover:bg-red-500/30 border border-red-500/20" 
+                                                data-username="{{ bot.username }}">
+                                            <i class="fas fa-trash mr-1"></i>Remove
+                                        </button>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="5" class="px-4 py-8 text-center text-slate-400">
+                                        <i class="fas fa-robot-slash text-2xl mb-1 block"></i>
+                                        No bot accounts found. Add your first bot above!
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="mt-4 pt-4 border-t border-white/5 flex justify-between items-center">
+                        <span class="text-sm text-slate-500">{{ bots|length }} total bots</span>
+                        <div class="flex items-center gap-2 text-xs text-slate-500">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Bots are Nitro Type usernames tracked in competitions</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
             {% if is_admin %}
             <!-- Staff Management Tab (Admin Only) -->
             <div class="tab-content" id="tab-staff">
                 <div class="magmal-card p-6">
-                    <h3 class="text-lg font-bold text-white mb-6">
-                        <i class="fas fa-user-shield text-orange-400 mr-2"></i>Staff Management
-                        <span class="text-sm font-normal text-slate-400 ml-2">Only you (malakaii11) can manage staff roles</span>
-                    </h3>
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">
+                                <i class="fas fa-user-shield text-orange-400 mr-2"></i>Staff Management
+                            </h3>
+                            <p class="text-sm text-slate-400 mt-1">Only you (malakaii11) can manage staff roles</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="text-xs px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full border border-blue-500/20">
+                                <i class="fas fa-shield mr-1"></i> {{ users|selectattr('role', 'equalto', 'staff')|list|length }} Staff
+                            </span>
+                            <span class="text-xs px-3 py-1 bg-yellow-500/20 text-yellow-400 rounded-full border border-yellow-500/20">
+                                <i class="fas fa-robot mr-1"></i> {{ bots|length }} Bots
+                            </span>
+                        </div>
+                    </div>
                     
                     <div class="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4 mb-6">
                         <div class="flex items-start gap-3">
                             <i class="fas fa-info-circle text-amber-400 text-xl mt-0.5"></i>
                             <div>
                                 <p class="text-amber-400 font-bold">Administrator Privileges</p>
-                                <p class="text-sm text-amber-400/70">You have full control over staff management. Grant or revoke staff roles to trusted users.</p>
+                                <p class="text-sm text-amber-400/70">You have full control over staff management. Grant staff roles to trusted users.</p>
                             </div>
                         </div>
                     </div>
-                    
-                    <div class="overflow-x-auto custom-scroll">
-                        <table class="w-full text-left">
+
+                    <!-- Staff Users Section -->
+                    <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Staff Members</h4>
+                    <div class="overflow-x-auto custom-scroll mb-6">
+                        <table class="w-full text-left staff-table">
                             <thead>
                                 <tr class="text-xs font-bold text-slate-500 uppercase tracking-wider border-b border-white/5">
                                     <th class="px-4 py-3">User</th>
@@ -657,11 +817,11 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                {% for user in users %}
+                                {% for user in users if user.role in ['admin', 'staff'] %}
                                 <tr class="border-b border-white/5 hover:bg-white/5 transition-all">
                                     <td class="px-4 py-4">
                                         <div class="flex items-center gap-3">
-                                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center text-white font-bold text-xs flex-shrink-0">
+                                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center text-white font-bold text-xs flex-shrink-0 user-avatar">
                                                 {% if user.avatar %}
                                                 <img src="{{ user.avatar }}" alt="{{ user.username }}" class="w-full h-full rounded-full object-cover">
                                                 {% else %}
@@ -677,23 +837,19 @@
                                     <td class="px-4 py-4 hidden md:table-cell text-slate-400 text-sm font-mono">{{ user.discord_id }}</td>
                                     <td class="px-4 py-4 text-center">
                                         <span class="role-badge role-{{ user.role }}">
-                                            <i class="fas {% if user.role == 'admin' %}fa-crown{% elif user.role == 'staff' %}fa-shield{% else %}fa-user{% endif %}"></i>
+                                            <i class="fas {% if user.role == 'admin' %}fa-crown{% else %}fa-shield{% endif %}"></i>
                                             {{ user.role|capitalize }}
                                         </span>
                                     </td>
                                     <td class="px-4 py-4 text-center">
-                                        {% if user.username != 'malakaii11' %}
-                                        <button class="staff-action-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all {% if user.role == 'staff' %}bg-red-500/20 text-red-400 hover:bg-red-500/30 border border-red-500/20{% else %}bg-blue-500/20 text-blue-400 hover:bg-blue-500/30 border border-blue-500/20{% endif %}" 
+                                        {% if user.username != 'malakaii11' and user.role == 'staff' %}
+                                        <button class="staff-action-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-red-500/20 text-red-400 hover:bg-red-500/30 border border-red-500/20" 
                                                 data-user-id="{{ user.discord_id }}" 
                                                 data-username="{{ user.username }}"
-                                                data-action="{% if user.role == 'staff' %}revoke{% else %}grant{% endif %}">
-                                            {% if user.role == 'staff' %}
+                                                data-action="revoke">
                                             <i class="fas fa-user-minus mr-1"></i>Revoke Staff
-                                            {% else %}
-                                            <i class="fas fa-user-plus mr-1"></i>Grant Staff
-                                            {% endif %}
                                         </button>
-                                        {% else %}
+                                        {% elif user.username == 'malakaii11' %}
                                         <span class="text-xs text-amber-400 font-bold">
                                             <i class="fas fa-crown mr-1"></i>Owner
                                         </span>
@@ -702,9 +858,110 @@
                                 </tr>
                                 {% else %}
                                 <tr>
-                                    <td colspan="4" class="px-4 py-16 text-center text-slate-400">
-                                        <i class="fas fa-users-slash text-4xl mb-2 block"></i>
-                                        No users found
+                                    <td colspan="4" class="px-4 py-8 text-center text-slate-400">
+                                        <i class="fas fa-user-slash text-2xl mb-1 block"></i>
+                                        No staff members found
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Regular Users Section (Can be promoted) -->
+                    <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Regular Users (Can be promoted)</h4>
+                    <div class="overflow-x-auto custom-scroll">
+                        <table class="w-full text-left staff-table">
+                            <thead>
+                                <tr class="text-xs font-bold text-slate-500 uppercase tracking-wider border-b border-white/5">
+                                    <th class="px-4 py-3">User</th>
+                                    <th class="px-4 py-3 hidden md:table-cell">Discord ID</th>
+                                    <th class="px-4 py-3 text-center">Current Role</th>
+                                    <th class="px-4 py-3 text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for user in users if user.role == 'user' %}
+                                <tr class="border-b border-white/5 hover:bg-white/5 transition-all">
+                                    <td class="px-4 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center text-white font-bold text-xs flex-shrink-0 user-avatar">
+                                                {% if user.avatar %}
+                                                <img src="{{ user.avatar }}" alt="{{ user.username }}" class="w-full h-full rounded-full object-cover">
+                                                {% else %}
+                                                {{ user.username[:2]|upper }}
+                                                {% endif %}
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-white">{{ user.display_name or user.username }}</p>
+                                                <p class="text-xs text-slate-400">@{{ user.username }}</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4 hidden md:table-cell text-slate-400 text-sm font-mono">{{ user.discord_id }}</td>
+                                    <td class="px-4 py-4 text-center">
+                                        <span class="role-badge role-user">
+                                            <i class="fas fa-user"></i> User
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-4 text-center">
+                                        <button class="staff-action-btn promote-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-blue-500/20 text-blue-400 hover:bg-blue-500/30 border border-blue-500/20" 
+                                                data-user-id="{{ user.discord_id }}" 
+                                                data-username="{{ user.username }}"
+                                                data-action="grant">
+                                            <i class="fas fa-user-plus mr-1"></i>Grant Staff
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="4" class="px-4 py-8 text-center text-slate-400">
+                                        <i class="fas fa-users text-2xl mb-1 block"></i>
+                                        No regular users found
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Bot Accounts Section (Read-only) -->
+                    <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mt-6 mb-3">Bot Accounts (Nitro Type)</h4>
+                    <div class="overflow-x-auto custom-scroll">
+                        <table class="w-full text-left staff-table">
+                            <thead>
+                                <tr class="text-xs font-bold text-slate-500 uppercase tracking-wider border-b border-white/5">
+                                    <th class="px-4 py-3">Username</th>
+                                    <th class="px-4 py-3 hidden md:table-cell">Added By</th>
+                                    <th class="px-4 py-3 text-center">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for bot in bots %}
+                                <tr class="border-b border-white/5 hover:bg-white/5 transition-all">
+                                    <td class="px-4 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400 font-bold text-xs flex-shrink-0">
+                                                <i class="fas fa-robot"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-white">{{ bot.username }}</p>
+                                                <p class="text-xs text-slate-400">Nitro Type Account</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4 hidden md:table-cell text-slate-400 text-sm">{{ bot.added_by or 'Unknown' }}</td>
+                                    <td class="px-4 py-4 text-center">
+                                        <span class="text-xs px-3 py-1 bg-yellow-500/20 text-yellow-400 rounded-full border border-yellow-500/20">
+                                            <i class="fas fa-circle text-[6px] mr-1.5 text-yellow-400"></i> Bot
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="3" class="px-4 py-8 text-center text-slate-400">
+                                        <i class="fas fa-robot-slash text-2xl mb-1 block"></i>
+                                        No bot accounts found
                                     </td>
                                 </tr>
                                 {% endfor %}
@@ -714,9 +971,11 @@
                     
                     <div class="mt-4 pt-4 border-t border-white/5 flex justify-between items-center">
                         <span class="text-sm text-slate-500">{{ users|length }} total users</span>
-                        <span class="text-sm text-slate-500">
-                            <span class="text-blue-400">{{ users|selectattr('role', 'equalto', 'staff')|list|length }}</span> staff members
-                        </span>
+                        <div class="flex items-center gap-4 text-sm text-slate-500">
+                            <span><span class="text-blue-400">{{ users|selectattr('role', 'equalto', 'staff')|list|length }}</span> staff members</span>
+                            <span><span class="text-yellow-400">{{ bots|length }}</span> bot accounts</span>
+                            <span><span class="text-slate-400">{{ users|selectattr('role', 'equalto', 'user')|list|length }}</span> regular users</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -890,6 +1149,7 @@
                     
                     // Disable button while processing
                     this.disabled = true;
+                    const originalText = this.innerHTML;
                     this.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i>Processing...';
                     
                     try {
@@ -906,73 +1166,35 @@
                         
                         if (data.status === 'OK') {
                             showToast('success', `✅ Successfully ${actionText}ed staff privileges for @${username}`);
+                            
+                            // Dispatch staff event for notifications
+                            if (action === 'grant') {
+                                window.dispatchEvent(new CustomEvent('staffGranted', {
+                                    detail: {
+                                        username: username,
+                                        grantedBy: '{{ current_user.username }}'
+                                    }
+                                }));
+                            } else {
+                                window.dispatchEvent(new CustomEvent('staffRevoked', {
+                                    detail: {
+                                        username: username,
+                                        revokedBy: '{{ current_user.username }}'
+                                    }
+                                }));
+                            }
+                            
                             setTimeout(() => location.reload(), 1500);
                         } else {
                             showToast('error', '❌ Error: ' + data.error);
                             this.disabled = false;
-                            this.innerHTML = action === 'grant' ? 
-                                '<i class="fas fa-user-plus mr-1"></i>Grant Staff' : 
-                                '<i class="fas fa-user-minus mr-1"></i>Revoke Staff';
+                            this.innerHTML = originalText;
                         }
                     } catch (error) {
                         console.error('Error updating role:', error);
                         showToast('error', '❌ Failed to update user role. Please try again.');
                         this.disabled = false;
-                        this.innerHTML = action === 'grant' ? 
-                            '<i class="fas fa-user-plus mr-1"></i>Grant Staff' : 
-                            '<i class="fas fa-user-minus mr-1"></i>Revoke Staff';
-                    }
-                });
-            });
-            
-            // Role select dropdown for user cards (Admin only)
-            const roleSelects = document.querySelectorAll('.role-select');
-            roleSelects.forEach(select => {
-                // Store original value
-                select.dataset.originalValue = select.value;
-                
-                select.addEventListener('change', async function() {
-                    const userId = this.dataset.userId;
-                    const newRole = this.value;
-                    const oldRole = this.dataset.originalValue;
-                    
-                    if (newRole === oldRole) {
-                        return;
-                    }
-                    
-                    const confirmMsg = `Change user's role from ${oldRole} to ${newRole}?`;
-                    if (!confirm(confirmMsg)) {
-                        this.value = oldRole;
-                        return;
-                    }
-                    
-                    // Disable select
-                    this.disabled = true;
-                    
-                    try {
-                        const response = await fetch(`/api/admin/users/${userId}/role`, {
-                            method: 'PUT',
-                            headers: {
-                                'Content-Type': 'application/json',
-                            },
-                            body: JSON.stringify({ role: newRole })
-                        });
-                        
-                        const data = await response.json();
-                        
-                        if (data.status === 'OK') {
-                            showToast('success', `✅ Role updated to ${newRole}`);
-                            setTimeout(() => location.reload(), 1500);
-                        } else {
-                            showToast('error', '❌ Error: ' + data.error);
-                            this.value = oldRole;
-                            this.disabled = false;
-                        }
-                    } catch (error) {
-                        console.error('Error updating role:', error);
-                        showToast('error', '❌ Failed to update role. Please try again.');
-                        this.value = oldRole;
-                        this.disabled = false;
+                        this.innerHTML = originalText;
                     }
                 });
             });
@@ -1024,6 +1246,94 @@
                     showToast('error', '❌ Failed to delete competition');
                 });
             };
+        });
+    </script>
+    <script>
+        // Bot Management
+        const addBotBtn = document.getElementById('addBotBtn');
+        const botUsernameInput = document.getElementById('botUsernameInput');
+
+        if (addBotBtn && botUsernameInput) {
+            addBotBtn.addEventListener('click', async function() {
+                const input = botUsernameInput.value.trim();
+                if (!input) {
+                    showToast('error', '❌ Please enter a Nitro Type username');
+                    return;
+                }
+                
+                this.disabled = true;
+                this.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i>Adding...';
+                
+                try {
+                    const response = await fetch('/api/admin/bots', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ username: input })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.status === 'OK') {
+                        showToast('success', `✅ Bot "${input}" added successfully!`);
+                        botUsernameInput.value = '';
+                        setTimeout(() => location.reload(), 1500);
+                    } else {
+                        showToast('error', '❌ Error: ' + data.error);
+                        this.disabled = false;
+                        this.innerHTML = '<i class="fas fa-plus mr-2"></i>Add Bot';
+                    }
+                } catch (error) {
+                    console.error('Error adding bot:', error);
+                    showToast('error', '❌ Failed to add bot. Please try again.');
+                    this.disabled = false;
+                    this.innerHTML = '<i class="fas fa-plus mr-2"></i>Add Bot';
+                }
+            });
+            
+            // Allow Enter key to submit
+            botUsernameInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addBotBtn.click();
+                }
+            });
+        }
+
+        // Remove bot functionality
+        document.querySelectorAll('.remove-bot-btn').forEach(btn => {
+            btn.addEventListener('click', async function() {
+                const username = this.dataset.username;
+                
+                if (!confirm(`Are you sure you want to remove bot "${username}"?`)) {
+                    return;
+                }
+                
+                this.disabled = true;
+                this.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i>Removing...';
+                
+                try {
+                    const response = await fetch(`/api/admin/bots/${encodeURIComponent(username)}`, {
+                        method: 'DELETE'
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.status === 'OK') {
+                        showToast('success', `✅ Removed bot "${username}"`);
+                        setTimeout(() => location.reload(), 1500);
+                    } else {
+                        showToast('error', '❌ Error: ' + data.error);
+                        this.disabled = false;
+                        this.innerHTML = '<i class="fas fa-trash mr-1"></i>Remove';
+                    }
+                } catch (error) {
+                    console.error('Error removing bot:', error);
+                    showToast('error', '❌ Failed to remove bot');
+                    this.disabled = false;
+                    this.innerHTML = '<i class="fas fa-trash mr-1"></i>Remove';
+                }
+            });
         });
     </script>
 </body>

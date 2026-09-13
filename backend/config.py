@@ -2,7 +2,7 @@ import os
 
 # ============= APPLICATION CONFIGURATION =============
 SECRET_KEY = os.getenv('SECRET_KEY', 'your_secret_key_here')
-DEBUG = os.getenv('DEBUG', True)
+DEBUG = os.getenv('DEBUG', 'false').lower() == 'true'
 HOST = os.getenv('HOST', '0.0.0.0')
 PORT = int(os.getenv('PORT', 8000))
 

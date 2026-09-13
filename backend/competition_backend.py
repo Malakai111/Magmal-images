@@ -605,6 +605,78 @@ def get_user_role(discord_id):
         logging.error(f"Error getting user role: {e}")
         return 'user'
 
+
+# Add these functions to your competition_backend.py
+
+def add_bot_user(username, added_by=None):
+    """Add a Nitro Type username as a bot to the bots collection"""
+    try:
+        collection = dbclient.db.bots
+        
+        # Check if bot already exists
+        existing = collection.find_one({'username': username})
+        if existing:
+            return False, f"Bot '{username}' already exists"
+        
+        # Add bot
+        bot_data = {
+            'username': username,
+            'added_by': added_by or 'system',
+            'added_at': int(time.time()),
+            'is_active': True
+        }
+        collection.insert_one(bot_data)
+        return True, f"Bot '{username}' added successfully"
+    except Exception as e:
+        logging.error(f"Error adding bot: {e}")
+        return False, str(e)
+
+def remove_bot_user(username):
+    """Remove a bot from the bots collection"""
+    try:
+        collection = dbclient.db.bots
+        result = collection.delete_one({'username': username})
+        if result.deleted_count > 0:
+            return True, f"Bot '{username}' removed successfully"
+        return False, f"Bot '{username}' not found"
+    except Exception as e:
+        logging.error(f"Error removing bot: {e}")
+        return False, str(e)
+
+def get_all_bots():
+    """Get all bots from the bots collection"""
+    try:
+        collection = dbclient.db.bots
+        bots = list(collection.find({}))
+        
+        # Format for display
+        formatted_bots = []
+        for bot in bots:
+            formatted_bots.append({
+                'username': bot.get('username'),
+                'added_by': bot.get('added_by', 'Unknown'),
+                'added_at': bot.get('added_at'),
+                'is_active': bot.get('is_active', True)
+            })
+        
+        # Sort by username
+        formatted_bots.sort(key=lambda x: x.get('username', '').lower())
+        return formatted_bots
+    except Exception as e:
+        logging.error(f"Error getting bots: {e}")
+        return []
+
+def is_bot(username):
+    """Check if a username is a bot"""
+    try:
+        collection = dbclient.db.bots
+        return collection.find_one({'username': username}) is not None
+    except Exception as e:
+        logging.error(f"Error checking bot: {e}")
+        return False
+
+
+
 def is_admin(username):
     """Check if a user is an admin"""
     # Only malakaii11 is admin

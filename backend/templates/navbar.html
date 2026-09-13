@@ -116,8 +116,9 @@
 
                 <!-- User Profile -->
                 {% if session.discord_user %}
+                    {% set avatar_ext = 'gif' if session.discord_user.avatar and session.discord_user.avatar.startswith('a_') else 'png' %}
                     <div class="flex items-center gap-3 px-5 py-2 rounded-md border border-[#334155] bg-[#1e293b] hover:bg-[#334155] transition text-sm font-bold uppercase tracking-wide">
-                        <img src="https://cdn.discordapp.com/avatars/{{ session.discord_user.id }}/{{ session.discord_user.avatar }}.png?size=64" alt="Profile" class="w-8 h-8 rounded-full border-2 border-[#334155] object-cover">
+                        <img src="https://cdn.discordapp.com/avatars/{{ session.discord_user.id }}/{{ session.discord_user.avatar }}.{{ avatar_ext }}?size=64" alt="Profile" class="w-8 h-8 rounded-full border-2 border-[#334155] object-cover">
                         <span class="font-bold text-white">{{ session.discord_user.username }}</span>
                     </div>
                 {% else %}

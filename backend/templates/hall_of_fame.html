@@ -238,9 +238,9 @@
             width: 36px;
             height: 36px;
             border-radius: 7px;
-            border: 1px solid rgba(202, 138, 4, 0.5);   /* yellow-600 with opacity */
-            background: #ca8a04;                         /* yellow-600 */
-            color: #fef08a;                              /* yellow-200 */
+            border: 1px solid rgba(202, 138, 4, 0.5);
+            background: #ca8a04;
+            color: #fef08a;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -312,6 +312,34 @@
             color: #f8fafc;
             font-weight: 700;
         }
+
+        /* Refresh button loading state */
+        .refresh-loading {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Progress bar for refresh */
+        .refresh-progress {
+            height: 3px;
+            background: linear-gradient(90deg, #f97316, #fb923c);
+            border-radius: 2px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .refresh-progress-container {
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            width: 100%;
+            margin-top: 4px;
+        }
     </style>
 </head>
 <body>
@@ -329,13 +357,22 @@
                     <p class="text-xs text-orange-300 mt-2">Mode: all_time</p>
                     {% endif %}
                 </div>
-                <div class="flex items-center gap-3">
-                    {% if can_refresh %}
-                    <button id="refresh-cache" class="px-4 py-2 rounded-md bg-orange-500/20 border border-orange-500/40 text-orange-200 hover:bg-orange-500/30 transition text-sm font-bold uppercase tracking-wide">
-                        <i class="fa-solid fa-bolt mr-2"></i>Refresh Hall of Fame
-                    </button>
-                    {% endif %}
-                    <span class="text-xs text-slate-400">Updated: <span id="updated-at">never</span></span>
+                <div class="flex flex-col items-end gap-2">
+                    <div class="flex items-center gap-3">
+                        {% if can_refresh %}
+                        <button id="refresh-cache" class="px-4 py-2 rounded-md bg-orange-500/20 border border-orange-500/40 text-orange-200 hover:bg-orange-500/30 transition text-sm font-bold uppercase tracking-wide flex items-center gap-2">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>Refresh Hall of Fame</span>
+                        </button>
+                        {% endif %}
+                        <span class="text-xs text-slate-400">Updated: <span id="updated-at">never</span></span>
+                    </div>
+                    <div id="refresh-status-container" class="w-full hidden">
+                        <div class="text-xs text-orange-300 text-right" id="refresh-status-text">Starting refresh...</div>
+                        <div class="refresh-progress-container">
+                            <div class="refresh-progress" id="refresh-progress-bar"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </header>
@@ -436,6 +473,12 @@
         const metricTotalValue = document.getElementById('metric-total-value');
         const addUserInput = document.getElementById('add-user-input');
         const addUserBtn = document.getElementById('add-user-btn');
+        const refreshBtn = document.getElementById('refresh-cache');
+        const refreshStatusContainer = document.getElementById('refresh-status-container');
+        const refreshStatusText = document.getElementById('refresh-status-text');
+        const refreshProgressBar = document.getElementById('refresh-progress-bar');
+
+        let refreshPollingInterval = null;
 
         function fmtNumber(value) {
             return Number(value || 0).toLocaleString();
@@ -610,7 +653,7 @@
 
             if (totalRacersSpan) totalRacersSpan.innerText = racers.length.toLocaleString();
             if (metricTotalValue) {
-                metricTotalValue.innerText = category.value === 'races_per_day'
+                metricTotalValue.textContent = category.value === 'races_per_day'
                     ? (racers.length ? (totalMetric / racers.length).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '0.00')
                     : totalMetric.toLocaleString();
             }
@@ -655,24 +698,123 @@
             updatedAt.textContent = data.updated_at ? new Date(data.updated_at).toLocaleString() : 'never';
         }
 
-        const refreshBtn = document.getElementById('refresh-cache');
+        function updateRefreshStatus(statusData) {
+            if (!statusData) return;
+
+            const status = statusData.refresh_status || statusData;
+
+            if (status.in_progress) {
+                refreshStatusContainer.classList.remove('hidden');
+                refreshStatusText.textContent = status.message || 'Refresh in progress...';
+                // Calculate progress based on message (rough estimate)
+                let progress = 0;
+                if (status.message && status.message.includes('Loading tracked teams')) progress = 10;
+                else if (status.message && status.message.includes('Fetching data for')) {
+                    const match = status.message.match(/(\d+)/);
+                    if (match) {
+                        const total = parseInt(match[1]);
+                        progress = Math.min(20 + (total / 10), 60);
+                    }
+                } else if (status.message && status.message.includes('Refreshing Hall of Fame cache')) progress = 70;
+                else if (status.message && status.message.includes('Completed')) progress = 100;
+                refreshProgressBar.style.width = progress + '%';
+            } else if (status.error) {
+                refreshStatusText.textContent = `❌ Error: ${status.error}`;
+                refreshProgressBar.style.width = '100%';
+                refreshProgressBar.style.background = '#ef4444';
+                setTimeout(() => {
+                    refreshStatusContainer.classList.add('hidden');
+                    refreshProgressBar.style.background = 'linear-gradient(90deg, #f97316, #fb923c)';
+                    refreshProgressBar.style.width = '0%';
+                    if (refreshBtn) refreshBtn.disabled = false;
+                }, 5000);
+            } else if (status.completed_at) {
+                refreshStatusText.textContent = `✅ Completed! ${status.total_racers || 0} racers loaded`;
+                refreshProgressBar.style.width = '100%';
+                setTimeout(() => {
+                    refreshStatusContainer.classList.add('hidden');
+                    refreshProgressBar.style.width = '0%';
+                    if (refreshBtn) refreshBtn.disabled = false;
+                }, 3000);
+            }
+        }
+
+        async function checkRefreshStatus() {
+            try {
+                const response = await fetch('/api/hall_of_fame/refresh/status');
+                const data = await response.json();
+                if (data.status === 'OK') {
+                    updateRefreshStatus(data);
+                    if (data.refresh_status && !data.refresh_status.in_progress) {
+                        // Refresh is done, stop polling and reload data
+                        if (refreshPollingInterval) {
+                            clearInterval(refreshPollingInterval);
+                            refreshPollingInterval = null;
+                        }
+                        if (data.refresh_status.completed_at) {
+                            await loadRacers();
+                            statusEl.textContent = 'Refresh completed! Data updated.';
+                        }
+                    }
+                }
+            } catch (err) {
+                console.error('Error checking refresh status:', err);
+            }
+        }
+
+        function startRefreshPolling() {
+            if (refreshPollingInterval) {
+                clearInterval(refreshPollingInterval);
+            }
+            // Check immediately
+            checkRefreshStatus();
+            // Then check every 2 seconds
+            refreshPollingInterval = setInterval(checkRefreshStatus, 2000);
+        }
+
         if (refreshBtn) {
             refreshBtn.addEventListener('click', async () => {
                 refreshBtn.disabled = true;
-                statusEl.textContent = 'Refreshing cache... this may take a while';
+                refreshBtn.classList.add('refresh-loading');
+                refreshStatusContainer.classList.remove('hidden');
+                refreshStatusText.textContent = 'Starting refresh...';
+                refreshProgressBar.style.width = '5%';
+                statusEl.textContent = 'Starting refresh...';
+                
                 try {
                     const response = await fetch('/api/hall_of_fame/refresh', { method: 'POST' });
                     const data = await response.json();
+                    
                     if (data.status === 'OK') {
-                        statusEl.textContent = `Refresh completed: ${data.total_racers || 0} racers`;
-                        await loadRacers();
+                        statusEl.textContent = 'Refresh started in background...';
+                        refreshStatusText.textContent = 'Refresh started...';
+                        refreshProgressBar.style.width = '10%';
+                        startRefreshPolling();
                     } else {
                         statusEl.textContent = data.error || 'Refresh failed';
+                        refreshStatusText.textContent = '❌ ' + (data.error || 'Refresh failed');
+                        refreshProgressBar.style.width = '100%';
+                        refreshProgressBar.style.background = '#ef4444';
+                        setTimeout(() => {
+                            refreshStatusContainer.classList.add('hidden');
+                            refreshProgressBar.style.background = 'linear-gradient(90deg, #f97316, #fb923c)';
+                            refreshProgressBar.style.width = '0%';
+                            refreshBtn.disabled = false;
+                            refreshBtn.classList.remove('refresh-loading');
+                        }, 3000);
                     }
                 } catch (err) {
                     statusEl.textContent = 'Refresh failed';
-                } finally {
-                    refreshBtn.disabled = false;
+                    refreshStatusText.textContent = '❌ Network error';
+                    refreshProgressBar.style.width = '100%';
+                    refreshProgressBar.style.background = '#ef4444';
+                    setTimeout(() => {
+                        refreshStatusContainer.classList.add('hidden');
+                        refreshProgressBar.style.background = 'linear-gradient(90deg, #f97316, #fb923c)';
+                        refreshProgressBar.style.width = '0%';
+                        refreshBtn.disabled = false;
+                        refreshBtn.classList.remove('refresh-loading');
+                    }, 3000);
                 }
             });
         }
@@ -753,8 +895,21 @@
             window.__hofSearchTimer = setTimeout(loadRacers, 250);
         });
 
+        // Initial load
         updateMetricUI();
         loadRacers();
+
+        // Check if there's a refresh in progress on page load
+        setTimeout(() => {
+            fetch('/api/hall_of_fame/refresh/status')
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status === 'OK' && data.refresh_status && data.refresh_status.in_progress) {
+                        startRefreshPolling();
+                    }
+                })
+                .catch(err => console.error('Error checking initial refresh status:', err));
+        }, 1000);
     </script>
 </body>
 </html>
