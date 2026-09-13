@@ -1,0 +1,34 @@
+# Render.com configuration for Magmal Website
+# Documentation: https://render.com/docs/reference/render-yaml
+
+services:
+  - type: web
+    name: magmal-website
+    env: python
+    plan: free
+    buildCommand: |
+      pip install -r requirements.txt
+      npm install
+      npm run build:css
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 3 --timeout 120 root:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.7
+      - key: SECRET_KEY
+        value: your_secret_key_here
+      - key: DEBUG
+        value: false
+      - key: PORT
+        value: 8000
+      - key: HOST
+        value: 0.0.0.0
+      - key: MONGODB_URI
+        value: your_mongodb_connection_string
+      - key: DISCORD_REDIRECT_URI
+        value: https://magmal-website.onrender.com/discord/callback
+      - key: DISCORD_CLIENT_ID
+        value: 1149065234879893504
+      - key: DISCORD_CLIENT_SECRET
+        value: nocM2YbH0v49AG02rzSfsTNkft-ZR6Wc
+      - key: DISCORD_BOT_TOKEN
+        value: MTE0OTA2NTIzNDg3OTg5MzUwNA.G4H_yU.cTPTPWssacCTGwvrKz0VrC4fR2yvJl0RuAhkZY
