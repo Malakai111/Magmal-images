@@ -6425,6 +6425,153 @@
       "enterSound": "sport",
       "price": 1500000,
       "lastModified": 1785691958
+    },
+    {
+      "id": 451,
+      "assetKey": "fuji",
+      "carID": 451,
+      "name": "Fuji Ghost",
+      "shortDescription": "Carve through the dark with the spirit of the summit.",
+      "longDescription": "Carve through the dark with the spirit of the summit.",
+      "options": {
+        "rarity": "legendary",
+        "largeSrc": "fuji_large.png",
+        "smallSrc": "fuji_small.png",
+        "isAnimated": 1
+      },
+      "enterSound": "sport",
+      "price": 8000000,
+      "lastModified": 1789241878,
+      "publicKey": "d92fe424e946d4fbb17d40eb67d7da8d272d6b27"
+    },
+    {
+      "id": 452,
+      "assetKey": "neo_digital",
+      "carID": 452,
+      "name": "Pulse NEO",
+      "shortDescription": "Hardwired for pure terminal velocity.",
+      "longDescription": "Hardwired for pure terminal velocity.",
+      "options": {
+        "rarity": "legendary",
+        "largeSrc": "neo_digital_large.png",
+        "smallSrc": "neo_digital_small.png",
+        "isAnimated": 1
+      },
+      "enterSound": "sport",
+      "price": 6000000,
+      "lastModified": 1789241962,
+      "publicKey": "d4d7f74112fc68e173cc9b78e8677e2b1aabbf13"
+    },
+    {
+      "id": 453,
+      "assetKey": "bloomx1",
+      "carID": 453,
+      "name": "Hyper Bloom X",
+      "shortDescription": "A hyper-sweet explosion of neon.",
+      "longDescription": "A hyper-sweet explosion of neon.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "bloomx1_large.png",
+        "smallSrc": "bloomx1_small.png"
+      },
+      "enterSound": "sport",
+      "price": 3000000,
+      "lastModified": 1789242134
+    },
+    {
+      "id": 454,
+      "assetKey": "stickerbomb1",
+      "carID": 454,
+      "name": "The Stickerbomb",
+      "shortDescription": "Send it. Sideways.",
+      "longDescription": "Send it. Sideways.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "stickerbomb1_large.png",
+        "smallSrc": "stickerbomb1_small.png"
+      },
+      "enterSound": "sport",
+      "price": 4000000,
+      "lastModified": 1789242199
+    },
+    {
+      "id": 455,
+      "assetKey": "gtsprismav1",
+      "carID": 455,
+      "name": "Prisma GTS",
+      "shortDescription": "Leave two lines in your wake.",
+      "longDescription": "Leave two lines in your wake.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "gtsprismav1_large.png",
+        "smallSrc": "gtsprismav1_small.png"
+      },
+      "enterSound": "sport",
+      "price": 3000000,
+      "lastModified": 1789242268
+    },
+    {
+      "id": 456,
+      "assetKey": "kurov1",
+      "carID": 456,
+      "name": "Nightfall Kuro",
+      "shortDescription": "Stripped of colour, dialed for downforce.",
+      "longDescription": "Stripped of colour, dialed for downforce.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "kurov1_large.png",
+        "smallSrc": "kurov1_small.png"
+      },
+      "enterSound": "sport",
+      "price": 4000000,
+      "lastModified": 1789242318
+    },
+    {
+      "id": 457,
+      "assetKey": "nightmarez1",
+      "carID": 457,
+      "name": "Nightmare Z",
+      "shortDescription": "Tuned to haunt the tarmac.",
+      "longDescription": "Tuned to haunt the tarmac.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "nightmarez1_large.png",
+        "smallSrc": "nightmarez1_small.png"
+      },
+      "enterSound": "sport",
+      "price": 2000000,
+      "lastModified": 1789242376
+    },
+    {
+      "id": 458,
+      "assetKey": "inkspecsi1",
+      "carID": 458,
+      "name": "Ink Spec SI",
+      "shortDescription": "All legends start with an outline.",
+      "longDescription": "All legends start with an outline.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "inkspecsi1_large.png",
+        "smallSrc": "inkspecsi1_small.png"
+      },
+      "enterSound": "sport",
+      "price": 5000000,
+      "lastModified": 1789242448
+    },
+    {
+      "id": 459,
+      "assetKey": "hanamitype1v2",
+      "carID": 459,
+      "name": "Hanami タイプ",
+      "shortDescription": "Drift through the finish line in a storm of pink petals and pure JDM power.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "hanamitype1v2_large.png",
+        "smallSrc": "hanamitype1v2_small.png"
+      },
+      "enterSound": "sport",
+      "price": 6000000,
+      "lastModified": 1789504753
     }
   ],
   "LOOT": [
@@ -18493,6 +18640,247 @@
       "shortDescription": "Congrats on the new promotion!",
       "price": 30000,
       "lastModified": 1785693994
+    },
+    {
+      "lootID": 1101,
+      "type": "sticker",
+      "name": "Beginner!",
+      "options": {
+        "src": "/images/loot/sticker_1789242502.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Everybody starts somewhere!",
+      "longDescription": "Everybody starts somewhere!",
+      "price": 20000,
+      "lastModified": 1789242502
+    },
+    {
+      "lootID": 1102,
+      "type": "sticker",
+      "name": "Pit Stop BRB!",
+      "options": {
+        "src": "/images/loot/sticker_1789242554.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Give me a second!",
+      "longDescription": "Give me a second!",
+      "price": 20000,
+      "lastModified": 1789242554
+    },
+    {
+      "lootID": 1103,
+      "type": "sticker",
+      "name": "Out 4 a Ride",
+      "options": {
+        "src": "/images/loot/sticker_1789242592.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Do not disturb: ON",
+      "longDescription": "Do not disturb: ON",
+      "price": 20000,
+      "lastModified": 1789242592
+    },
+    {
+      "lootID": 1104,
+      "type": "sticker",
+      "name": "Nitro Lantern",
+      "options": {
+        "src": "/images/loot/sticker_1789242645.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Guide the way to victory!",
+      "longDescription": "Guide the way to victory!",
+      "price": 20000,
+      "lastModified": 1789242645
+    },
+    {
+      "lootID": 1105,
+      "type": "sticker",
+      "name": "Peace!",
+      "options": {
+        "src": "/images/loot/sticker_1789242683.png",
+        "type": "image",
+        "rarity": "uncommon"
+      },
+      "shortDescription": "Smile to win!",
+      "longDescription": "Smile to win!",
+      "price": 15000,
+      "lastModified": 1789242742
+    },
+    {
+      "lootID": 1106,
+      "type": "sticker",
+      "name": "Wink Wink",
+      "options": {
+        "src": "/images/loot/sticker_1789242719.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Why are you winking?",
+      "longDescription": "Why are you winking?",
+      "price": 22000,
+      "lastModified": 1789242719
+    },
+    {
+      "lootID": 1107,
+      "type": "title",
+      "name": "Redline Ronin",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "No limits!",
+      "longDescription": "No limits!",
+      "price": 30000,
+      "lastModified": 1789242824
+    },
+    {
+      "lootID": 1108,
+      "type": "title",
+      "name": "Drives Sideways",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "It's an art, really.",
+      "longDescription": "It's an art, really.",
+      "price": 30000,
+      "lastModified": 1789242857
+    },
+    {
+      "lootID": 1109,
+      "type": "title",
+      "name": "Nitro Drift",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Burn those tires!",
+      "longDescription": "Burn those tires!",
+      "price": 30000,
+      "lastModified": 1789242902
+    },
+    {
+      "lootID": 1110,
+      "type": "title",
+      "name": "TOUGE「峠」VIPER",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "So you're the legend!",
+      "longDescription": "So you're the legend!",
+      "price": 50000,
+      "lastModified": 1789242955
+    },
+    {
+      "lootID": 1111,
+      "type": "title",
+      "name": "Street Spectre",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "A title for a true racer.",
+      "longDescription": "A title for a true racer.",
+      "price": 30000,
+      "lastModified": 1789243000
+    },
+    {
+      "lootID": 1112,
+      "assetKey": "tail_lights",
+      "type": "trail",
+      "name": "Brake Streaks",
+      "options": {
+        "src": "/images/loot/tail_lights_1789243072.png",
+        "type": "image",
+        "rarity": "epic"
+      },
+      "shortDescription": "Only slow down for corners!",
+      "longDescription": "Only slow down for corners!",
+      "price": 5000000,
+      "lastModified": 1789243072,
+      "publicKey": "d9a625e7439dcedbd96cf95e661c09408314f525"
+    },
+    {
+      "lootID": 1113,
+      "assetKey": "nitro_neo",
+      "type": "nitro",
+      "name": "Neon Beam",
+      "options": {
+        "src": "/images/loot/nitro_neo_1789243127.png",
+        "type": "image",
+        "rarity": "legendary"
+      },
+      "shortDescription": "A beam of pure neon",
+      "longDescription": "A beam of pure neon",
+      "price": 6000000,
+      "lastModified": 1789243138,
+      "publicKey": "927c101fe362a45b2d2f7bbcc8b9ce8ada3aa7d5"
+    },
+    {
+      "lootID": 1114,
+      "assetKey": "neo_tag",
+      "type": "nametag",
+      "name": "HexTag",
+      "options": {
+        "src": "/images/loot/neo_tag_1789243214.png",
+        "type": "image",
+        "rarity": "legendary"
+      },
+      "shortDescription": "A hexagonal masterpiece!",
+      "longDescription": "A hexagonal masterpiece!",
+      "price": 4000000,
+      "lastModified": 1789243214,
+      "publicKey": "2239e74b3ca9ce24fa7a40d1b93ebe9846f376a8"
+    },
+    {
+      "lootID": 1115,
+      "type": "sticker",
+      "name": "Bye Bye!",
+      "options": {
+        "src": "/images/loot/sticker_1789244432.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Sayonara!",
+      "longDescription": "Sayonara!",
+      "price": 35000,
+      "lastModified": 1789244432
+    },
+    {
+      "lootID": 1116,
+      "type": "sticker",
+      "name": "Tokyo Skyline",
+      "options": {
+        "src": "/images/loot/sticker_1789506799.png",
+        "type": "image",
+        "rarity": "epic"
+      },
+      "shortDescription": "From the streets to the mountains, you're the best.",
+      "price": 70000,
+      "lastModified": 1789506800
+    },
+    {
+      "lootID": 1117,
+      "type": "title",
+      "name": "マスター・レーサー",
+      "options": {
+        "rarity": "epic"
+      },
+      "shortDescription": "\"MASTER RACER\"",
+      "price": 60000,
+      "lastModified": 1789506502
+    },
+    {
+      "lootID": 1118,
+      "type": "title",
+      "name": "Sweet Modder",
+      "options": {
+        "rarity": "epic"
+      },
+      "longDescription": "Nothing but endless mods with this one.",
+      "price": 55000,
+      "lastModified": 1789514526
     }
   ]
 }
