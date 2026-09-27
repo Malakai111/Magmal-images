@@ -6572,6 +6572,503 @@
       "enterSound": "sport",
       "price": 6000000,
       "lastModified": 1789504753
+    },
+    {
+      "id": 393,
+      "assetKey": "r2134ce4",
+      "carID": 393,
+      "name": "Kringle 5000 XL",
+      "longDescription": "Stealth shell, next-generation boosters, and a holiday payload from the secretive depths of Santa's North Pole bay.",
+      "options": {
+        "rarity": "legendary",
+        "largeSrc": "r2134ce4_large.png",
+        "smallSrc": "r2134ce4_small.png"
+      },
+      "enterSound": "sport",
+      "price": 4500000,
+      "lastModified": 1790207153
+    },
+    {
+      "id": 398,
+      "assetKey": "45423fcdsfgsfa",
+      "carID": 398,
+      "name": "The Shredder",
+      "longDescription": "Shred the competition with this guitar-powered beast that's ready to strike any chord on the track!",
+      "options": {
+        "rarity": "legendary",
+        "largeSrc": "45423fcdsfgsfa_large.png",
+        "smallSrc": "45423fcdsfgsfa_small.png"
+      },
+      "enterSound": "muscle",
+      "price": 5000000,
+      "lastModified": 1790195578
+    },
+    {
+      "id": 399,
+      "assetKey": "rgwevr551",
+      "carID": 399,
+      "name": "Liberty Beast",
+      "longDescription": "A sleek stretch limo. Clean bodywork, confident stance, and a look for any garage.",
+      "options": {
+        "rarity": "legendary",
+        "largeSrc": "rgwevr551_large.png",
+        "smallSrc": "rgwevr551_small.png"
+      },
+      "enterSound": "sport",
+      "price": 8000000,
+      "lastModified": 1790195575
+    },
+    {
+      "id": 400,
+      "assetKey": "fasdf34r1",
+      "carID": 400,
+      "name": "Liberty Enforcer '12",
+      "longDescription": "Lay down the law and dominate the track with this beast of a muscle car, ready to chase down any opponent.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "fasdf34r1_large.png",
+        "smallSrc": "fasdf34r1_small.png"
+      },
+      "enterSound": "muscle",
+      "price": 6000000,
+      "lastModified": 1790195572
+    },
+    {
+      "id": 401,
+      "assetKey": "45frscdc1",
+      "carID": 401,
+      "name": "Corsa Whiteout X",
+      "longDescription": "Freeze the competition in their tracks with this blindingly fast Italian supercar.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "45frscdc1_large.png",
+        "smallSrc": "45frscdc1_small.png"
+      },
+      "enterSound": "sport",
+      "price": 3500000,
+      "lastModified": 1790195569
+    },
+    {
+      "id": 402,
+      "assetKey": "6574dcs1",
+      "carID": 402,
+      "name": "Fonicci Principessa",
+      "longDescription": "Glide across the track with royal grace in this exquisitely designed Italian marvel, leaving competitors envious in your wake.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "6574dcs1_large.png",
+        "smallSrc": "6574dcs1_small.png"
+      },
+      "enterSound": "sport",
+      "price": 3500000,
+      "lastModified": 1790195563
+    },
+    {
+      "id": 403,
+      "assetKey": "tg7j78jh51",
+      "carID": 403,
+      "name": "Liberty Tigris '24",
+      "longDescription": "Unleash the wild with this open-top beast, leaving your opponents striped with envy in a cloud of dust!",
+      "options": {
+        "rarity": "rare",
+        "largeSrc": "tg7j78jh51_large.png",
+        "smallSrc": "tg7j78jh51_small.png"
+      },
+      "enterSound": "muscle",
+      "price": 1500000,
+      "lastModified": 1790195560
+    },
+    {
+      "id": 404,
+      "assetKey": "er3fcdscsa11",
+      "carID": 404,
+      "name": "Winson Emerald",
+      "longDescription": "Blaze through the ranks with this classic British speedster, leaving a blur of emerald envy in your wake.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "er3fcdscsa11_large.png",
+        "smallSrc": "er3fcdscsa11_small.png"
+      },
+      "enterSound": "sport",
+      "price": 2000000,
+      "lastModified": 1790195558
+    },
+    {
+      "id": 405,
+      "assetKey": "7458ugfgdfs1",
+      "carID": 405,
+      "name": "Liberty MudRunner H&T",
+      "longDescription": "Dominate any terrain with this rugged hauler, built for speed and unstoppable off-road domination.",
+      "options": {
+        "rarity": "rare",
+        "largeSrc": "7458ugfgdfs1_large.png",
+        "smallSrc": "7458ugfgdfs1_small.png"
+      },
+      "enterSound": "muscle",
+      "price": 2200000,
+      "lastModified": 1790195555
+    },
+    {
+      "id": 406,
+      "assetKey": "985fdd11",
+      "carID": 406,
+      "name": "Nitreux Asterion",
+      "longDescription": "Pilot this cosmic chariot and leave a trail of stardust in your wake as you warp-speed past the competition.",
+      "options": {
+        "rarity": "legendary",
+        "largeSrc": "985fdd11_large.png",
+        "smallSrc": "985fdd11_small.png"
+      },
+      "enterSound": "muscle",
+      "price": 6700000,
+      "lastModified": 1790195551
+    },
+    {
+      "id": 407,
+      "assetKey": "6y3tcdcd22",
+      "carID": 407,
+      "name": "Liberty Terraforce",
+      "longDescription": "Dominate any terrain with this rugged tech-infused off-roader, leaving the competition in a cloud of dust.",
+      "options": {
+        "rarity": "rare",
+        "largeSrc": "6y3tcdcd22_large.png",
+        "smallSrc": "6y3tcdcd22_small.png"
+      },
+      "enterSound": "sport",
+      "price": 1500000,
+      "lastModified": 1790195549
+    },
+    {
+      "id": 409,
+      "assetKey": "4532dc33",
+      "carID": 409,
+      "name": "Stingtec Recycler H&T",
+      "longDescription": "Haul your way to victory with this eco-friendly juggernaut, leaving nothing defeated racers in your wake.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "4532dc33_large.png",
+        "smallSrc": "4532dc33_small.png"
+      },
+      "enterSound": "muscle",
+      "price": 4000000,
+      "lastModified": 1790195589
+    },
+    {
+      "id": 410,
+      "assetKey": "5423rfcdwd",
+      "carID": 410,
+      "name": "Winson Le Mans",
+      "longDescription": "Inspired by classic British racers, this speedster is ready to dominate the circuit.",
+      "options": {
+        "rarity": "common",
+        "largeSrc": "5423rfcdwd_large.png",
+        "smallSrc": "5423rfcdwd_small.png"
+      },
+      "enterSound": "sport",
+      "price": 3350000,
+      "lastModified": 1790195546
+    },
+    {
+      "id": 411,
+      "assetKey": "43r312d1",
+      "carID": 411,
+      "name": "Blitz W8 '93",
+      "longDescription": "California-made using aerospace-grade materials and a twin-turbocharged American V8 engine.",
+      "options": {
+        "rarity": "legendary",
+        "largeSrc": "43r312d1_large.png",
+        "smallSrc": "43r312d1_small.png"
+      },
+      "enterSound": "sport",
+      "price": 5100000,
+      "lastModified": 1790195543
+    },
+    {
+      "id": 460,
+      "assetKey": "nt460",
+      "carID": 460,
+      "name": "Stingtec Falchion",
+      "longDescription": "A black project since 2547, its existence was dismissed as a \"preposterous rumor\" to keep its advanced capabilities hidden.",
+      "options": {
+        "rarity": "legendary",
+        "largeSrc": "nt460_large.png",
+        "smallSrc": "nt460_small.png"
+      },
+      "enterSound": "sport",
+      "price": 6000000,
+      "lastModified": 1790197105
+    },
+    {
+      "id": 461,
+      "assetKey": "nt461",
+      "carID": 461,
+      "name": "Fonicci Aurelia",
+      "longDescription": "Chase those blues away with its sunny coat of paint!",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "nt461_large.png",
+        "smallSrc": "nt461_small.png"
+      },
+      "enterSound": "sport",
+      "price": 5000000,
+      "lastModified": 1790197138
+    },
+    {
+      "id": 462,
+      "assetKey": "nt462",
+      "carID": 462,
+      "name": "The Peel GT",
+      "longDescription": "Is it a fruit? Is it a car? It’s a high-performance agricultural accident!",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "nt462_large.png",
+        "smallSrc": "nt462_small.png"
+      },
+      "enterSound": "muscle",
+      "price": 3000000,
+      "lastModified": 1790197143
+    },
+    {
+      "id": 463,
+      "assetKey": "nt463",
+      "carID": 463,
+      "name": "Nitreux Crystalline",
+      "longDescription": "We rebuilt a multi-million dollar track weapon with glossy, translucent body panels made from the same plastic as a 2006 computer mouse.",
+      "options": {
+        "rarity": "legendary",
+        "largeSrc": "nt463_large.png",
+        "smallSrc": "nt463_small.png"
+      },
+      "enterSound": "sport",
+      "price": 6000000,
+      "lastModified": 1790197174
+    },
+    {
+      "id": 464,
+      "assetKey": "nt464",
+      "carID": 464,
+      "name": "Maxxbilt Megahauler",
+      "longDescription": "Aerodynamics? Never heard of them.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "nt464_large.png",
+        "smallSrc": "nt464_small.png"
+      },
+      "enterSound": "muscle",
+      "price": 4000000,
+      "lastModified": 1790197224
+    },
+    {
+      "id": 465,
+      "assetKey": "nt465",
+      "carID": 465,
+      "name": "Titan Loadmaster",
+      "longDescription": "With brute strength, precise handling, and a presence that commands respect, no load is too big and no challenge too heavy.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "nt465_large.png",
+        "smallSrc": "nt465_small.png"
+      },
+      "enterSound": "muscle",
+      "price": 2000000,
+      "lastModified": 1790197259
+    },
+    {
+      "id": 466,
+      "assetKey": "nt466",
+      "carID": 466,
+      "name": "Shimura Tsuchinoko GT",
+      "longDescription": "Channeling the ancient wisdom of the serpent, this ride strikes in silence.",
+      "options": {
+        "rarity": "legendary",
+        "largeSrc": "nt466_large.png",
+        "smallSrc": "nt466_small.png"
+      },
+      "enterSound": "sport",
+      "price": 6000000,
+      "lastModified": 1790197265
+    },
+    {
+      "id": 467,
+      "assetKey": "nt467",
+      "carID": 467,
+      "name": "Nitreux Imperator",
+      "longDescription": "Draped in a scorching metallic crimson with custom digital graphics, this Italian hypercar is engineered purely to intimidate.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "nt467_large.png",
+        "smallSrc": "nt467_small.png"
+      },
+      "enterSound": "sport",
+      "price": 5000000,
+      "lastModified": 1790197271
+    },
+    {
+      "id": 468,
+      "assetKey": "nt468",
+      "carID": 468,
+      "name": "The Wild Rose",
+      "longDescription": "Every rose has its thorn, but this deadly beauty is built for pure speed on the track.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "nt468_large.png",
+        "smallSrc": "nt468_small.png"
+      },
+      "enterSound": "sport",
+      "price": 4000000,
+      "lastModified": 1790197281
+    },
+    {
+      "id": 469,
+      "assetKey": "nt469",
+      "carID": 469,
+      "name": "Liberty '72 RV",
+      "longDescription": "Kick back in vintage '70s style and bring all the comforts of home straight to the finish line.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "nt469_large.png",
+        "smallSrc": "nt469_small.png"
+      },
+      "enterSound": "muscle",
+      "price": 2000000,
+      "lastModified": 1790197287
+    },
+    {
+      "id": 470,
+      "assetKey": "nt470",
+      "carID": 470,
+      "name": "Liberty Freight King H&T",
+      "longDescription": "Haul victory across the finish line with this massive diesel-powered big rig.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "nt470_large.png",
+        "smallSrc": "nt470_small.png"
+      },
+      "enterSound": "muscle",
+      "price": 5000000,
+      "lastModified": 1790197292
+    },
+    {
+      "id": 471,
+      "assetKey": "nt471",
+      "carID": 471,
+      "name": "The Goldeye",
+      "longDescription": "Pure golden prestige carved for high speed, leaving a blinding shimmer across the finish line.",
+      "options": {
+        "rarity": "legendary",
+        "largeSrc": "nt471_large.png",
+        "smallSrc": "nt471_small.png"
+      },
+      "enterSound": "sport",
+      "price": 8000000,
+      "lastModified": 1790197297
+    },
+    {
+      "id": 472,
+      "assetKey": "nt472",
+      "carID": 472,
+      "name": "Nitreux Thermion",
+      "longDescription": "Strapped with a jet-fighter canopy and raw exposed twin-turbo power, this futuristic machine bends speed to its will.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "nt472_large.png",
+        "smallSrc": "nt472_small.png"
+      },
+      "enterSound": "sport",
+      "price": 4000000,
+      "lastModified": 1790197314
+    },
+    {
+      "id": 473,
+      "assetKey": "nt473",
+      "carID": 473,
+      "name": "The Broadcaster",
+      "longDescription": "Breaking news: this mobile broadcast studio is reporting live directly from the front of the pack!",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "nt473_large.png",
+        "smallSrc": "nt473_small.png"
+      },
+      "enterSound": "muscle",
+      "price": 3000000,
+      "lastModified": 1790197320
+    },
+    {
+      "id": 474,
+      "assetKey": "nt474",
+      "carID": 474,
+      "name": "Corsa Inferno X",
+      "longDescription": "Dominate the strip with raw American muscle wrapped in an ultra-wide, aggressive track body.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "nt474_large.png",
+        "smallSrc": "nt474_small.png"
+      },
+      "enterSound": "muscle",
+      "price": 3000000,
+      "lastModified": 1790197325
+    },
+    {
+      "id": 475,
+      "assetKey": "nt475",
+      "carID": 475,
+      "name": "Nitreux Graviton",
+      "longDescription": "Cut through the competition with futuristic glass-canopy aerodynamics and experimental hyper-drive tech.",
+      "options": {
+        "rarity": "legendary",
+        "largeSrc": "nt475_large.png",
+        "smallSrc": "nt475_small.png"
+      },
+      "enterSound": "sport",
+      "price": 6000000,
+      "lastModified": 1790197331
+    },
+    {
+      "id": 476,
+      "assetKey": "nt476",
+      "carID": 476,
+      "name": "Liberty Phoenix '57",
+      "longDescription": "Crush the competition with classic American iron draped in blazing blue flames.",
+      "options": {
+        "cache": 20260923,
+        "rarity": "epic",
+        "largeSrc": "nt476_large.png",
+        "smallSrc": "nt476_small.png"
+      },
+      "enterSound": "muscle",
+      "price": 3000000,
+      "lastModified": 1790197489
+    },
+    {
+      "id": 477,
+      "assetKey": "nt477",
+      "carID": 477,
+      "name": "Nitreux Aurus",
+      "longDescription": "Adorned with iridescent mosaic peacock panels and textured gold, this ornate masterpiece turns every race into a royal procession.",
+      "options": {
+        "cache": 20260923,
+        "rarity": "legendary",
+        "largeSrc": "nt477_large.png",
+        "smallSrc": "nt477_small.png"
+      },
+      "enterSound": "sport",
+      "price": 8000000,
+      "lastModified": 1790197491
+    },
+    {
+      "id": 478,
+      "assetKey": "nt478",
+      "carID": 478,
+      "name": "Nitreux Solarium",
+      "longDescription": "Draped in shimmering rose gold, this Italian masterpiece combines pure elegance with relentless track velocity.",
+      "options": {
+        "rarity": "legendary",
+        "largeSrc": "nt478_large.png",
+        "smallSrc": "nt478_small.png"
+      },
+      "enterSound": "sport",
+      "price": 6000000,
+      "lastModified": 1790197355
     }
   ],
   "LOOT": [
@@ -18881,6 +19378,17 @@
       "longDescription": "Nothing but endless mods with this one.",
       "price": 55000,
       "lastModified": 1789514526
+    },
+    {
+      "lootID": 1119,
+      "type": "title",
+      "name": "2027 Grad",
+      "options": {
+        "rarity": "uncommon"
+      },
+      "longDescription": "Congrats to the graduating class of 2027!",
+      "price": 27000,
+      "lastModified": 1789594425
     }
   ]
 }
