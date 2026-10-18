@@ -7069,6 +7069,100 @@
       "enterSound": "sport",
       "price": 6000000,
       "lastModified": 1790197355
+    },
+    {
+      "id": 479,
+      "assetKey": "spirit_racers_final_seal",
+      "carID": 479,
+      "name": "Final Seal",
+      "shortDescription": "Enter a whole new world of racing.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "spirit_racers_final_seal_large.png",
+        "smallSrc": "spirit_racers_final_seal_small.png"
+      },
+      "enterSound": "sport",
+      "price": 3000000,
+      "lastModified": 1792285702
+    },
+    {
+      "id": 480,
+      "assetKey": "spirit_koi",
+      "carID": 480,
+      "name": "Magic Koi",
+      "shortDescription": "Everybody wishes for more fishes!",
+      "options": {
+        "rarity": "legendary",
+        "largeSrc": "spirit_koi_large.png",
+        "smallSrc": "spirit_koi_small.png",
+        "isAnimated": 1
+      },
+      "enterSound": "sport",
+      "price": 7000000,
+      "lastModified": 1792285964,
+      "publicKey": "8ad82dd4404dd1d87f4e8434ec5169f089aa9d6a"
+    },
+    {
+      "id": 481,
+      "assetKey": "spirit_racers_paper_crane",
+      "carID": 481,
+      "name": "Spirit Crane",
+      "shortDescription": "Folded for flight. Built for the finish.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "spirit_racers_paper_crane_large.png",
+        "smallSrc": "spirit_racers_paper_crane_small.png"
+      },
+      "enterSound": "sport",
+      "price": 2000000,
+      "lastModified": 1792285902
+    },
+    {
+      "id": 482,
+      "assetKey": "spirit_racers_ink_fox",
+      "carID": 482,
+      "name": "Ink Fox",
+      "shortDescription": "A sly streak of spectral ink.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "spirit_racers_ink_fox_large.png",
+        "smallSrc": "spirit_racers_ink_fox_small.png"
+      },
+      "enterSound": "sport",
+      "price": 2500000,
+      "lastModified": 1792285953
+    },
+    {
+      "id": 483,
+      "assetKey": "spirit_racers_night_moth",
+      "carID": 483,
+      "name": "Night Moth",
+      "shortDescription": "Drawn to the glow of the finish line.",
+      "options": {
+        "rarity": "rare",
+        "largeSrc": "spirit_racers_night_moth_large.png",
+        "smallSrc": "spirit_racers_night_moth_small.png"
+      },
+      "enterSound": "sport",
+      "price": 2000000,
+      "lastModified": 1792286015
+    },
+    {
+      "id": 484,
+      "assetKey": "shadow_dragon",
+      "carID": 484,
+      "name": "Shadow Dragon",
+      "shortDescription": "Don't forget his tail!",
+      "options": {
+        "rarity": "legendary",
+        "largeSrc": "shadow_dragon_large.png",
+        "smallSrc": "shadow_dragon_small.png",
+        "isAnimated": 1
+      },
+      "enterSound": "sport",
+      "price": 8000000,
+      "lastModified": 1792286123,
+      "publicKey": "0476b9a5800247a5ec56c1461194fc9c9f7ea2bc"
     }
   ],
   "LOOT": [
@@ -19389,6 +19483,97 @@
       "longDescription": "Congrats to the graduating class of 2027!",
       "price": 27000,
       "lastModified": 1789594425
+    },
+    {
+      "lootID": 1120,
+      "type": "sticker",
+      "name": "Green Light!",
+      "options": {
+        "src": "/images/loot/sticker_1792286394.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Let's go!",
+      "price": 30000,
+      "lastModified": 1792286394
+    },
+    {
+      "lootID": 1121,
+      "type": "sticker",
+      "name": "Lucky Coin",
+      "options": {
+        "src": "/images/loot/sticker_1792286484.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Wish others good luck!",
+      "price": 20000,
+      "lastModified": 1792286484
+    },
+    {
+      "lootID": 1122,
+      "type": "sticker",
+      "name": "Behind you",
+      "options": {
+        "src": "/images/loot/sticker_1792286597.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "He's right behind me, isn't he?",
+      "price": 30000,
+      "lastModified": 1792286597
+    },
+    {
+      "lootID": 1123,
+      "type": "sticker",
+      "name": "Stage Fright!",
+      "options": {
+        "src": "/images/loot/sticker_1792286637.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "It's okay! You got it.",
+      "price": 30000,
+      "lastModified": 1792286637
+    },
+    {
+      "lootID": 1124,
+      "type": "sticker",
+      "name": "Time for a break!",
+      "options": {
+        "src": "/images/loot/sticker_1792286689.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Tell others you need a break.",
+      "price": 20000,
+      "lastModified": 1792286689
+    },
+    {
+      "lootID": 1125,
+      "type": "sticker",
+      "name": "Encore?",
+      "options": {
+        "src": "/images/loot/sticker_1792286731.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Just one more race after this!",
+      "price": 30000,
+      "lastModified": 1792286732
+    },
+    {
+      "lootID": 1126,
+      "type": "sticker",
+      "name": "Trick or Turbo!",
+      "options": {
+        "src": "/images/loot/sticker_1792286789.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "I choose turbo!",
+      "price": 20000,
+      "lastModified": 1792286789
     }
   ]
 }
