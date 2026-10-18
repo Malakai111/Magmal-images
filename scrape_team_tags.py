@@ -1,11 +1,13 @@
-import itertools
 import string
 import json
 import subprocess
 import os
-import concurrent.futures
+import sys
 import time
 from typing import Tuple, Optional
+
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
 
 class Colors:
     RED = '\033[91m'
@@ -29,9 +31,6 @@ BROWSER_HEADERS = {
 def print_success(message: str):
     print(f"{Colors.GREEN}{Colors.BOLD}[+] {message}{Colors.RESET}")
 
-def print_error(message: str):
-    print(f"{Colors.RED}{Colors.BOLD}[-] {message}{Colors.RESET}")
-
 def print_info(message: str):
     print(f"{Colors.CYAN}[i] {message}{Colors.RESET}")
 
@@ -41,31 +40,25 @@ def print_step(message: str):
 def generate_two_letter_tags() -> list:
     """Generate all 2-letter uppercase tag combinations (AA to ZZ)."""
     letters = string.ascii_uppercase
-    tags = [a + b for a in letters for b in letters]
-    return tags
+    return [a + b for a in letters for b in letters]
 
-def check_tag(tag: str, max_retries: int = 2) -> Tuple[str, bool, str]:
+def fetch_tag_info(tag: str) -> Tuple[str, Optional[bool]]:
     """
-    Check if a 2-letter team tag is available on Nitrotype.
-    Returns (tag, is_available, detail).
-    A tag is available if the team does not exist.
+    Fetch team info for a tag from Nitrotype API.
+    Returns (tag, is_available) where True=available, False=taken, None=failed.
     """
     url = f"https://www.nitrotype.com/api/v2/teams/{tag}"
+    max_retries = 3
 
     for attempt in range(max_retries + 1):
         try:
-            cmd = ['curl', '-s',
-                   '-w', '\n%{http_code}',
-                   '--max-time', '15',
-                   '--connect-timeout', '10']
-
+            cmd = ['curl', '-s', '-w', '\n%{http_code}',
+                   '--max-time', '15', '--connect-timeout', '10']
             for key, value in BROWSER_HEADERS.items():
                 cmd.extend(['-H', f'{key}: {value}'])
-
             cmd.append(url)
 
             result = subprocess.run(cmd, capture_output=True, text=True, check=True)
-
             parts = result.stdout.rsplit('\n', 1)
             if len(parts) == 2:
                 body, status = parts
@@ -74,33 +67,49 @@ def check_tag(tag: str, max_retries: int = 2) -> Tuple[str, bool, str]:
                 status = '000'
 
             if status == '000':
-                detail = 'Request timed out or failed to connect'
-                continue
+                if attempt < max_retries:
+                    time.sleep(2)
+                    continue
+                return tag, None
 
-            if status == '200':
-                try:
-                    data = json.loads(body)
-                    if isinstance(data, dict):
-                        success = data.get('success', False)
-                        if success:
-                            if data.get('data') and data['data'].get('team'):
-                                return tag, False, f"Team exists (HTTP {status})"
-                            else:
-                                return tag, True, f"No team found (HTTP {status})"
-                    return tag, False, f"HTTP {status}"
-                except json.JSONDecodeError:
-                    return tag, False, f"HTTP {status} (non-JSON response)"
+            if status == '429':
+                if attempt < max_retries:
+                    print(f"  {Colors.YELLOW}Rate limited on {tag}, retrying in 5s...{Colors.RESET}")
+                    time.sleep(5)
+                    continue
+                return tag, None
+
+            try:
+                data = json.loads(body)
+            except json.JSONDecodeError:
+                if attempt < max_retries:
+                    time.sleep(2)
+                    continue
+                return tag, None
+
+            if not isinstance(data, dict):
+                return tag, None
+
+            api_status = data.get('status', '')
+            results = data.get('results', {})
+
+            if api_status == 'OK':
+                if results.get('info'):
+                    return tag, False
+                else:
+                    return tag, True
+            elif api_status == 'INVALID_REQUEST' or results.get('noTeam'):
+                return tag, True
             else:
-                return tag, True, f"Not found (HTTP {status})"
+                return tag, None
 
-        except subprocess.CalledProcessError as e:
-            detail = f"curl error: {e}"
-            continue
-        except Exception as e:
-            detail = f"Error: {e}"
-            continue
+        except Exception:
+            if attempt < max_retries:
+                time.sleep(2)
+                continue
+            return tag, None
 
-    return tag, None, detail
+    return tag, None
 
 def main():
     os.system('cls' if os.name == 'nt' else 'clear')
@@ -119,39 +128,31 @@ def main():
     failed_tags = []
 
     start_time = time.time()
+    print_step("Scanning tags sequentially (rate-limited to avoid HTTP 429)...")
 
-    print_step(f"Starting scan with 15 parallel workers...")
+    for i, tag in enumerate(tags):
+        tag_result, is_available = fetch_tag_info(tag)
 
-    batch_size = 50
-    completed = 0
+        if is_available:
+            available_tags.append(tag_result)
+        elif is_available is False:
+            taken_tags.append(tag_result)
+        else:
+            failed_tags.append(tag_result)
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=15) as executor:
-        future_to_tag = {executor.submit(check_tag, tag): tag for tag in tags}
+        if (i + 1) % 50 == 0 or (i + 1) == total:
+            elapsed = time.time() - start_time
+            print(f"\r{Colors.CYAN}[{i+1}/{total}] {Colors.GRAY}{elapsed:.1f}s elapsed{Colors.RESET}", end="")
 
-        for future in concurrent.futures.as_completed(future_to_tag):
-            tag, is_available, detail = future.result()
-            completed += 1
-
-            if completed % 50 == 0 or completed == total:
-                elapsed = time.time() - start_time
-                rate = completed / elapsed if elapsed > 0 else 0
-                remaining = (total - completed) / rate if rate > 0 else 0
-                print(f"\r{Colors.CYAN}[{completed}/{total}] {Colors.GRAY}{elapsed:.1f}s elapsed, ~{remaining:.1f}s remaining{Colors.RESET}", end="")
-
-            if is_available:
-                available_tags.append(tag)
-            elif is_available is False:
-                taken_tags.append(tag)
-            else:
-                failed_tags.append((tag, detail))
+        time.sleep(0.8)
 
     print()
 
     elapsed = time.time() - start_time
 
-    print(f"\n{Colors.BOLD}{Colors.MAGENTA}{'─' * 60}{Colors.RESET}")
+    print(f"\n{Colors.BOLD}{Colors.MAGENTA}{'-' * 60}{Colors.RESET}")
     print(f"{Colors.BOLD}SCAN COMPLETE{Colors.RESET}")
-    print(f"{Colors.BOLD}{Colors.MAGENTA}{'─' * 60}{Colors.RESET}")
+    print(f"{Colors.BOLD}{Colors.MAGENTA}{'-' * 60}{Colors.RESET}")
     print(f"  {Colors.GREEN}Available: {len(available_tags)}{Colors.RESET}")
     print(f"  {Colors.RED}Taken:     {len(taken_tags)}{Colors.RESET}")
     print(f"  {Colors.YELLOW}Failed:    {len(failed_tags)}{Colors.RESET}")
@@ -172,13 +173,12 @@ def main():
     print_success(f"Saved {len(available_tags)} available tags to {output_file}")
 
     if failed_tags:
-        print_warning_msg = f"{Colors.YELLOW}{len(failed_tags)} tags could not be checked:{Colors.RESET}"
-        print(print_warning_msg)
-        for tag, detail in failed_tags:
-            print(f"  {Colors.GRAY}{tag}: {detail}{Colors.RESET}")
+        print(f"{Colors.YELLOW}{len(failed_tags)} tags could not be checked:{Colors.RESET}")
+        for tag in failed_tags:
+            print(f"  {Colors.GRAY}{tag}{Colors.RESET}")
 
     if available_tags:
-        print(f"\n{Colors.BOLD}{Colors.CYAN}Sample available tags:{Colors.RESET}")
+        print(f"\n{Colors.BOLD}{Colors.CYAN}Available tags:{Colors.RESET}")
         sample = available_tags[:20]
         for i in range(0, len(sample), 5):
             row = sample[i:i+5]
