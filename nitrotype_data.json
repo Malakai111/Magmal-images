@@ -19574,6 +19574,132 @@
       "shortDescription": "I choose turbo!",
       "price": 20000,
       "lastModified": 1792286789
+    },
+    {
+      "lootID": 1127,
+      "type": "sticker",
+      "name": "Key Solo!",
+      "options": {
+        "src": "/images/loot/sticker_1792286993.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Let's rock!",
+      "price": 30000,
+      "lastModified": 1792286993
+    },
+    {
+      "lootID": 1128,
+      "type": "sticker",
+      "name": "Let's Roll!",
+      "options": {
+        "src": "/images/loot/sticker_1792287036.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Time to start moving!",
+      "price": 30000,
+      "lastModified": 1792287036
+    },
+    {
+      "lootID": 1129,
+      "type": "title",
+      "name": "Not So Koi",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Not shy about winning.",
+      "price": 50000,
+      "lastModified": 1792287163
+    },
+    {
+      "lootID": 1130,
+      "type": "title",
+      "name": "Quicker Than the Fox",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Jumped right over the lazy dog.",
+      "price": 30000,
+      "lastModified": 1792287217
+    },
+    {
+      "lootID": 1131,
+      "type": "title",
+      "name": "Night Patrol",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Someone has to keep watch.",
+      "price": 20000,
+      "lastModified": 1792287268
+    },
+    {
+      "lootID": 1132,
+      "type": "title",
+      "name": "Ghost Lap",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "We've already won.",
+      "price": 30000,
+      "lastModified": 1792287352
+    },
+    {
+      "lootID": 1133,
+      "type": "title",
+      "name": "Keeper of the Keys",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Every key answers to me.",
+      "price": 30000,
+      "lastModified": 1792287454
+    },
+    {
+      "lootID": 1134,
+      "assetKey": "shadow_dragon_tail",
+      "type": "trail",
+      "name": "Dragon Tail",
+      "options": {
+        "src": "/images/loot/shadow_dragon_tail_1792287533.png",
+        "type": "image",
+        "rarity": "legendary"
+      },
+      "shortDescription": "Best used with Shadow Dragon!",
+      "price": 4000000,
+      "lastModified": 1792287533,
+      "publicKey": "6137e40843e1e439dacb6a878bee20784e4abee1"
+    },
+    {
+      "lootID": 1135,
+      "assetKey": "nitro_ink",
+      "type": "nitro",
+      "name": "Nitro Ink",
+      "options": {
+        "src": "/images/loot/nitro_ink_1792287635.png",
+        "type": "image",
+        "rarity": "legendary"
+      },
+      "shortDescription": "Leave a paranormal ink blast in your wake.",
+      "price": 5000000,
+      "lastModified": 1792287635,
+      "publicKey": "2136aaf4e7d33a34c7d19220828507470ed97756"
+    },
+    {
+      "lootID": 1136,
+      "assetKey": "haunted_house_tag",
+      "type": "nametag",
+      "name": "Spooky Adventure",
+      "options": {
+        "src": "/images/loot/haunted_house_tag_1792287743.png",
+        "type": "image",
+        "rarity": "legendary"
+      },
+      "shortDescription": "Aren't you afraid?",
+      "price": 3000000,
+      "lastModified": 1792287758,
+      "publicKey": "f26ee7f32698755f9f18b15c64ce4011429fd4f3"
     }
   ]
 }

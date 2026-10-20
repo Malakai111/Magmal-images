@@ -24,19 +24,15 @@ BROWSER_HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
     'Accept': 'application/json, text/plain, */*',
     'Accept-Language': 'en-US,en;q=0.9',
-    'Accept-Encoding': 'gzip, deflate',
     'Referer': 'https://www.nitrotype.com/teams',
-    'Sec-Fetch-Dest': 'empty',
-    'Sec-Fetch-Mode': 'cors',
-    'Sec-Fetch-Site': 'same-origin',
-    'DNT': '1',
 }
 
-SESSION = requests.Session()
-SESSION.headers.update(BROWSER_HEADERS)
+session = requests.Session()
+session.headers.update(BROWSER_HEADERS)
 
 REQUEST_DELAY = 1.0
-RATE_LIMIT_BACKOFF = 30
+BATCH_WAIT = 300
+MAX_RETRY_PASSES = 300
 
 def print_success(message: str):
     print(f"{Colors.GREEN}{Colors.BOLD}[+] {message}{Colors.RESET}")
@@ -52,34 +48,38 @@ def generate_two_letter_tags() -> list:
     letters = string.ascii_uppercase
     return [a + b for a in letters for b in letters]
 
-def fetch_tag(tag: str) -> Tuple[str, bool]:
+def check_tag(tag: str) -> int:
     """
-    Check if a 2-letter team tag is available on Nitrotype.
-    Returns (tag, is_available) where True=available, False=taken.
+    Check if a 2-letter team tag is available via Nitrotype API.
+    Returns 1=available, 0=taken, -1=failed/rate-limited.
     """
     url = f"https://www.nitrotype.com/api/v2/teams/{tag}"
-    resp = SESSION.get(url, timeout=15)
+
+    try:
+        resp = session.get(url, timeout=15)
+    except requests.RequestException:
+        return -1
 
     if resp.status_code == 429:
-        return tag, "rate_limited"
+        return -1
 
     try:
         data = resp.json()
     except Exception:
-        return tag, None
+        return -1
 
     api_status = data.get('status', '')
     results = data.get('results', {})
 
     if api_status == 'OK':
         if results.get('info'):
-            return tag, False
+            return 0
         else:
-            return tag, True
+            return 1
     elif api_status == 'INVALID_REQUEST' or results.get('noTeam'):
-        return tag, True
+        return 1
     else:
-        return tag, None
+        return -1
 
 def load_progress():
     """Load previously saved progress."""
@@ -113,6 +113,8 @@ def save_results(available, taken, failed, total):
             f.write(f"{tag}\n")
 
 def main():
+    global session
+
     os.system('cls' if os.name == 'nt' else 'clear')
 
     print(f"\n{Colors.BOLD}{Colors.MAGENTA}{'=' * 60}{Colors.RESET}")
@@ -125,77 +127,81 @@ def main():
     print_info(f"API endpoint: https://www.nitrotype.com/api/v2/teams/<tag>")
 
     progress = load_progress()
-    available_tags = progress["available"]
-    taken_tags = progress["taken"]
-    failed_tags = progress["failed"]
-    completed = len(available_tags) + len(taken_tags) + len(failed_tags)
+    available_tags = set(progress.get("available", []))
+    taken_tags = set(progress.get("taken", []))
+    failed_tags = list(progress.get("failed", []))
 
-    if completed > 0:
-        print_info(f"Resuming from saved progress: {completed}/{total} already checked")
+    processed = available_tags | taken_tags
+    if processed:
+        print_info(f"Resuming from progress: {len(processed)}/{total} already checked")
+        print_info(f"  Available: {len(available_tags)}, Taken: {len(taken_tags)}, Failed: {len(failed_tags)}")
+        remaining = [t for t in tags if t not in processed]
+    else:
+        print_info(f"Starting fresh scan of {total} tags")
+        remaining = tags
 
     start_time = time.time()
+    print_step(f"First pass: checking {len(remaining)} remaining tags...")
 
-    remaining_tags = tags[completed:]
-    print_step(f"Processing {len(remaining_tags)} remaining tags...")
+    pass_num = 1
+    while remaining and pass_num <= MAX_RETRY_PASSES:
+        new_remaining = []
+        checked_this_pass = 0
 
-    last_save = time.time()
-    rate_limited = False
+        for tag in remaining:
+            result = check_tag(tag)
 
-    for tag in remaining_tags:
-        tag_result, is_available = fetch_tag(tag)
+            if result == 1:
+                available_tags.add(tag)
+                checked_this_pass += 1
+            elif result == 0:
+                taken_tags.add(tag)
+                checked_this_pass += 1
+            else:
+                new_remaining.append(tag)
 
-        if is_available == "rate_limited":
-            rate_limited = True
-            failed_tags.append(tag_result)
-            print(f"  {Colors.YELLOW}Rate limited on {tag}, waiting {RATE_LIMIT_BACKOFF}s...{Colors.RESET}")
-            time.sleep(RATE_LIMIT_BACKOFF)
-            rate_limited = False
-            continue
+            total_checked = len(available_tags) + len(taken_tags)
+            if total_checked % 25 == 0 or total_checked == total:
+                elapsed = time.time() - start_time
+                print(f"\r{Colors.CYAN}[{total_checked}/{total}] {Colors.GRAY}{elapsed:.1f}s - avail:{len(available_tags)} taken:{len(taken_tags)} failed:{len(new_remaining)}{Colors.RESET}", end="")
+                save_progress(list(available_tags), list(taken_tags), new_remaining)
 
-        if is_available:
-            available_tags.append(tag_result)
-        elif is_available is False:
-            taken_tags.append(tag_result)
-        else:
-            failed_tags.append(tag_result)
+            time.sleep(REQUEST_DELAY)
 
-        completed += 1
-        time.sleep(REQUEST_DELAY)
+        remaining = new_remaining
 
-        if completed % 25 == 0 or completed == total:
-            elapsed = time.time() - start_time
-            print(f"\r{Colors.CYAN}[{completed}/{total}] {Colors.GRAY}{elapsed:.1f}s - avail:{len(available_tags)} taken:{len(taken_tags)} failed:{len(failed_tags)}{Colors.RESET}", end="")
-            save_progress(available_tags, taken_tags, failed_tags)
-            last_save = time.time()
+        if remaining:
+            print(f"\n\n  {Colors.YELLOW}Pass {pass_num} complete: {checked_this_pass} checked, {len(remaining)} failed (rate-limited){Colors.RESET}")
+            print(f"  {Colors.YELLOW}Waiting {BATCH_WAIT}s before retry pass...{Colors.RESET}")
+            print(f"  {Colors.GRAY}Progress saved to tag_scan_progress.json{Colors.RESET}")
+            time.sleep(BATCH_WAIT)
+            pass_num += 1
 
-    print()
+    save_progress(list(available_tags), list(taken_tags), remaining)
+    save_results(list(available_tags), list(taken_tags), remaining, total)
 
     elapsed = time.time() - start_time
 
-    save_progress(available_tags, taken_tags, failed_tags)
-    save_results(available_tags, taken_tags, failed_tags, total)
-
+    print()
     print(f"\n{Colors.BOLD}{Colors.MAGENTA}{'-' * 60}{Colors.RESET}")
     print(f"{Colors.BOLD}SCAN COMPLETE{Colors.RESET}")
     print(f"{Colors.BOLD}{Colors.MAGENTA}{'-' * 60}{Colors.RESET}")
     print(f"  {Colors.GREEN}Available: {len(available_tags)}{Colors.RESET}")
     print(f"  {Colors.RED}Taken:     {len(taken_tags)}{Colors.RESET}")
-    print(f"  {Colors.YELLOW}Failed:    {len(failed_tags)}{Colors.RESET}")
+    print(f"  {Colors.YELLOW}Failed:    {len(remaining)}{Colors.RESET}")
     print(f"  {Colors.GRAY}Time:      {elapsed:.1f}s{Colors.RESET}")
+    print(f"  {Colors.GRAY}Passes:    {pass_num}{Colors.RESET}")
     print_success(f"Saved {len(available_tags)} available tags to available_team_tags.txt")
 
-    if failed_tags:
-        print(f"{Colors.YELLOW}{len(failed_tags)} tags could not be checked:{Colors.RESET}")
-        for tag in failed_tags[:20]:
-            print(f"  {Colors.GRAY}{tag}{Colors.RESET}")
-        if len(failed_tags) > 20:
-            print(f"  {Colors.GRAY}... and {len(failed_tags) - 20} more{Colors.RESET}")
+    if remaining:
+        print(f"{Colors.YELLOW}{len(remaining)} tags could not be checked (rate-limited).{Colors.RESET}")
+        print(f"  {Colors.YELLOW}Re-run the script to retry failed tags.{Colors.RESET}")
 
     if available_tags:
         print(f"\n{Colors.BOLD}{Colors.CYAN}Available tags:{Colors.RESET}")
-        sample = available_tags[:20]
-        for i in range(0, len(sample), 5):
-            row = sample[i:i+5]
+        sorted_avail = sorted(available_tags)
+        for i in range(0, len(sorted_avail), 5):
+            row = sorted_avail[i:i+5]
             print(f"  {Colors.MAGENTA}{'  '.join(row)}{Colors.RESET}")
 
 if __name__ == "__main__":
