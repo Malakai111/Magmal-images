@@ -44,6 +44,8 @@ global_leaderboard.log
 !nitrotype_data.json
 !hall_of_fame_*.json
 !global_leaderboard_data.json
+!static/images/cars/anim/car-data.json
+!static/images/cars/anim/car-ids.json
 
 # Misc
 .qodo/
