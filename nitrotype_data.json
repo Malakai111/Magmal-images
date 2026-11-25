@@ -7163,6 +7163,21 @@
       "price": 8000000,
       "lastModified": 1792286123,
       "publicKey": "0476b9a5800247a5ec56c1461194fc9c9f7ea2bc"
+    },
+    {
+      "id": 485,
+      "assetKey": "nw123awd",
+      "carID": 485,
+      "name": "Night Warden",
+      "shortDescription": "Black paint. Gold trim. Midnight speed.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "nw123awd_large.png",
+        "smallSrc": "nw123awd_small.png"
+      },
+      "enterSound": "sport",
+      "price": 3000000,
+      "lastModified": 1792726965
     }
   ],
   "LOOT": [
@@ -19700,6 +19715,41 @@
       "price": 3000000,
       "lastModified": 1792287758,
       "publicKey": "f26ee7f32698755f9f18b15c64ce4011429fd4f3"
+    },
+    {
+      "lootID": 1137,
+      "type": "sticker",
+      "name": "What Stop Sign?",
+      "options": {
+        "src": "/images/loot/sticker_1792726642.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Must’ve missed it.",
+      "price": 30000,
+      "lastModified": 1792726642
+    },
+    {
+      "lootID": 1138,
+      "type": "title",
+      "name": "Ink & Ignition",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Brush down. Pedal down.",
+      "price": 20000,
+      "lastModified": 1792726703
+    },
+    {
+      "lootID": 1139,
+      "type": "title",
+      "name": "Branlings",
+      "options": {
+        "rarity": "uncommon"
+      },
+      "longDescription": "Nice one!",
+      "price": 50000,
+      "lastModified": 1793216882
     }
   ]
 }
