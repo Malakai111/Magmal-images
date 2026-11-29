@@ -7178,6 +7178,22 @@
       "enterSound": "sport",
       "price": 3000000,
       "lastModified": 1792726965
+    },
+    {
+      "id": 486,
+      "assetKey": "ognitro",
+      "carID": 486,
+      "name": "Nitro's Ride",
+      "options": {
+        "rarity": "mythic",
+        "largeSrc": "ognitro_large.png",
+        "smallSrc": "ognitro_small.png",
+        "isAnimated": 1
+      },
+      "enterSound": "sport",
+      "price": 4500000,
+      "lastModified": 1795884662,
+      "publicKey": "95864f29ec0d147f3d4d22b067edd46c0ffd4691"
     }
   ],
   "LOOT": [
@@ -19750,6 +19766,93 @@
       "longDescription": "Nice one!",
       "price": 50000,
       "lastModified": 1793216882
+    },
+    {
+      "lootID": 1140,
+      "type": "sticker",
+      "name": "Golden Paw Print",
+      "options": {
+        "src": "/images/loot/sticker_1795884811.png",
+        "type": "image",
+        "rarity": "uncommon"
+      },
+      "price": 20000,
+      "lastModified": 1795884812
+    },
+    {
+      "lootID": 1141,
+      "type": "sticker",
+      "name": "Nitro's Bone",
+      "options": {
+        "src": "/images/loot/sticker_1795884951.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "A good boy's reward.",
+      "price": 80000,
+      "lastModified": 1795884951
+    },
+    {
+      "lootID": 1142,
+      "type": "title",
+      "name": "Forever in First",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Nitro always saved you a spot up front.",
+      "price": 30000,
+      "lastModified": 1795885052
+    },
+    {
+      "lootID": 1143,
+      "type": "title",
+      "name": "Racer's Best Friend",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Riding shotgun, every race.",
+      "price": 30000,
+      "lastModified": 1795885084
+    },
+    {
+      "lootID": 1144,
+      "type": "title",
+      "name": "Impawsive",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Fast paws. Faster fingers.",
+      "price": 50000,
+      "lastModified": 1795885123
+    },
+    {
+      "lootID": 1145,
+      "assetKey": "golden_paws",
+      "type": "trail",
+      "name": "Golden Paws",
+      "options": {
+        "src": "/images/loot/golden_paws_1795885208.png",
+        "type": "image",
+        "rarity": "epic"
+      },
+      "shortDescription": "Leave a trail of gold.",
+      "price": 2000000,
+      "lastModified": 1795885209,
+      "publicKey": "8d7f9836d649920789b23e31ef74addcd3e4caac"
+    },
+    {
+      "lootID": 1146,
+      "type": "sticker",
+      "name": "Nitro Pupper",
+      "options": {
+        "src": "/images/loot/sticker_1795886186.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "A little puppy power for race chat.",
+      "longDescription": "Bring Nitro along for the race with the Nitro Pupper sticker.",
+      "price": 55000,
+      "lastModified": 1795886186
     }
   ]
 }
