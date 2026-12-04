@@ -7194,6 +7194,106 @@
       "price": 4500000,
       "lastModified": 1795884662,
       "publicKey": "95864f29ec0d147f3d4d22b067edd46c0ffd4691"
+    },
+    {
+      "id": 487,
+      "assetKey": "ginger_rocket",
+      "carID": 487,
+      "name": "Gingerbread Booster",
+      "shortDescription": "Fresh from the oven!",
+      "longDescription": "Handle with care, it might still be warm.",
+      "options": {
+        "rarity": "legendary",
+        "largeSrc": "ginger_rocket_large.png",
+        "smallSrc": "ginger_rocket_small.png",
+        "isAnimated": 1
+      },
+      "enterSound": "sport",
+      "price": 5000000,
+      "lastModified": 1796414321,
+      "publicKey": "eb52a3bf6e1c2b898050cd176b248230acf359db"
+    },
+    {
+      "id": 488,
+      "assetKey": "iceblock",
+      "carID": 488,
+      "name": "IceBlock",
+      "shortDescription": "Keep it out of the sun.",
+      "longDescription": "Nothing but ice cold!",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "iceblock_large.png",
+        "smallSrc": "iceblock_small.png",
+        "isAnimated": 1
+      },
+      "enterSound": "sport",
+      "price": 4000000,
+      "lastModified": 1796414440,
+      "publicKey": "152f548d83a260cce72b8d3a1105bdab8765f6c5"
+    },
+    {
+      "id": 489,
+      "assetKey": "xmaxx_white_knight",
+      "carID": 489,
+      "name": "The White Knight",
+      "shortDescription": "Patrols the North Pole after dark.",
+      "longDescription": "Cold-blooded and carved from ice.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "xmaxx_white_knight_large.png",
+        "smallSrc": "xmaxx_white_knight_small.png"
+      },
+      "enterSound": "sport",
+      "price": 3000000,
+      "lastModified": 1796414334
+    },
+    {
+      "id": 490,
+      "assetKey": "xmaxx_sweater_jeep",
+      "carID": 490,
+      "name": "Xmaxx Past",
+      "shortDescription": "Wrapped up and ready to roll.",
+      "longDescription": "Dressed in the ugliest sweater it could find.",
+      "options": {
+        "rarity": "rare",
+        "largeSrc": "xmaxx_sweater_jeep_large.png",
+        "smallSrc": "xmaxx_sweater_jeep_small.png"
+      },
+      "enterSound": "sport",
+      "price": 1450000,
+      "lastModified": 1796414497
+    },
+    {
+      "id": 491,
+      "assetKey": "xmaxx_jingle_jet",
+      "carID": 491,
+      "name": "Jingle Jet",
+      "shortDescription": "Cleared for takeoff!",
+      "longDescription": "Santa's fastest delivery yet.",
+      "options": {
+        "rarity": "legendary",
+        "largeSrc": "xmaxx_jingle_jet_large.png",
+        "smallSrc": "xmaxx_jingle_jet_small.png"
+      },
+      "enterSound": "sport",
+      "price": 5000000,
+      "lastModified": 1796414334
+    },
+    {
+      "id": 492,
+      "assetKey": "xmaxx_peppermint_hyper",
+      "carID": 492,
+      "name": "Peppermint Streak",
+      "shortDescription": "Cool, crisp and impossibly fast.",
+      "longDescription": "Blink and you'll miss the minty finish.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "xmaxx_peppermint_hyper_large.png",
+        "smallSrc": "xmaxx_peppermint_hyper_small.png"
+      },
+      "enterSound": "sport",
+      "price": 3000000,
+      "lastModified": 1796414334
     }
   ],
   "LOOT": [
@@ -19853,6 +19953,392 @@
       "longDescription": "Bring Nitro along for the race with the Nitro Pupper sticker.",
       "price": 55000,
       "lastModified": 1795886186
+    },
+    {
+      "lootID": 1147,
+      "type": "title",
+      "name": "Present Tense",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Can't wait to unwrap!",
+      "longDescription": "Patience isn't your strong suit this time of year.",
+      "price": 30000,
+      "lastModified": 1796414321
+    },
+    {
+      "lootID": 1148,
+      "type": "title",
+      "name": "Yule Be Sorry",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Consider yourself warned.",
+      "longDescription": "Line up next to me at your own risk.",
+      "price": 30000,
+      "lastModified": 1796414334
+    },
+    {
+      "lootID": 1149,
+      "type": "title",
+      "name": "Regifted",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Passed along with love.",
+      "longDescription": "Just like that fruitcake, it keeps coming back.",
+      "price": 30000,
+      "lastModified": 1796414332
+    },
+    {
+      "lootID": 1150,
+      "type": "title",
+      "name": "Lump of Coal Collector",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Naughty and proud of it.",
+      "longDescription": "Who needs presents when you've got coal?",
+      "price": 30000,
+      "lastModified": 1796414331
+    },
+    {
+      "lootID": 1151,
+      "type": "title",
+      "name": "Nice List Certified",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Checked twice.",
+      "longDescription": "Santa checked twice. You made it!",
+      "price": 30000,
+      "lastModified": 1796414332
+    },
+    {
+      "lootID": 1152,
+      "type": "title",
+      "name": "Naughty List Speedrunner",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Naughty in record time.",
+      "longDescription": "Some take all year. You did it in one race.",
+      "price": 30000,
+      "lastModified": 1796414332
+    },
+    {
+      "lootID": 1153,
+      "type": "title",
+      "name": "Left the Milk Out",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Santa never stood a chance.",
+      "longDescription": "Cookies on the plate, milk on the table.",
+      "price": 30000,
+      "lastModified": 1796414331
+    },
+    {
+      "lootID": 1154,
+      "type": "title",
+      "name": "Tangled in Lights",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Some assembly required.",
+      "longDescription": "Still untangling from last year.",
+      "price": 30000,
+      "lastModified": 1796414333
+    },
+    {
+      "lootID": 1155,
+      "type": "title",
+      "name": "Batteries Not Included",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Powered by pure speed.",
+      "longDescription": "Your fingers do all the work.",
+      "price": 30000,
+      "lastModified": 1796414330
+    },
+    {
+      "lootID": 1156,
+      "type": "title",
+      "name": "Last-Minute Shopper",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Fast fingers, faster checkout.",
+      "longDescription": "Waits until the last second, then wins anyway.",
+      "price": 30000,
+      "lastModified": 1796414331
+    },
+    {
+      "lootID": 1157,
+      "type": "title",
+      "name": "Ugly Sweater Champion",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Wearing it proudly.",
+      "longDescription": "Ugliest sweater, fastest racer.",
+      "price": 30000,
+      "lastModified": 1796414333
+    },
+    {
+      "lootID": 1158,
+      "type": "title",
+      "name": "Chimney Cleared",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Down and back in record time.",
+      "longDescription": "Santa's got nothing on your speed.",
+      "price": 30000,
+      "lastModified": 1796414330
+    },
+    {
+      "lootID": 1159,
+      "type": "title",
+      "name": "Ho Ho Hold On",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Don't let go of that lead!",
+      "longDescription": "Hang on tight, this one's about to get fast.",
+      "price": 30000,
+      "lastModified": 1796414330
+    },
+    {
+      "lootID": 1160,
+      "type": "title",
+      "name": "Snowed In",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "More time to race.",
+      "longDescription": "The snow piles up, the races heat up.",
+      "price": 30000,
+      "lastModified": 1796414333
+    },
+    {
+      "lootID": 1161,
+      "type": "title",
+      "name": "Gift Receipt",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "No returns on this win.",
+      "longDescription": "This victory is yours to keep.",
+      "price": 30000,
+      "lastModified": 1796413599
+    },
+    {
+      "lootID": 1162,
+      "type": "title",
+      "name": "Advent-urous",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "A new door every day.",
+      "longDescription": "Never misses a day of the calendar, or a race.",
+      "price": 30000,
+      "lastModified": 1796414329
+    },
+    {
+      "lootID": 1163,
+      "type": "title",
+      "name": "Resolution: Win",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "New year, same goal.",
+      "longDescription": "This year's resolution: finish first.",
+      "price": 30000,
+      "lastModified": 1796414332
+    },
+    {
+      "lootID": 1164,
+      "type": "title",
+      "name": "Yeti, Set, Go",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Fresh from the frozen north.",
+      "longDescription": "Big feet, fast fingers!",
+      "price": 30000,
+      "lastModified": 1796414333
+    },
+    {
+      "lootID": 1165,
+      "type": "title",
+      "name": "Tusk Force",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Built for the ice age.",
+      "longDescription": "Charging ahead, mammoth style.",
+      "price": 30000,
+      "lastModified": 1796414333
+    },
+    {
+      "lootID": 1166,
+      "type": "title",
+      "name": "Mammoth Lead",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Big, woolly and way ahead.",
+      "longDescription": "A lead so big it looks prehistoric.",
+      "price": 30000,
+      "lastModified": 1796414331
+    },
+    {
+      "lootID": 1167,
+      "assetKey": "gingerbread",
+      "type": "trail",
+      "name": "Cookie Crumbs",
+      "options": {
+        "src": "/images/loot/gingerbread_1796411720.png",
+        "type": "image",
+        "rarity": "epic"
+      },
+      "shortDescription": "Fresh from the oven.",
+      "longDescription": "Leave a sweet trail of gingerbread stars.",
+      "price": 2500000,
+      "lastModified": 1796414330,
+      "publicKey": "ae3d9d84a818287394fd434a90b36d0df1ed6c1a"
+    },
+    {
+      "lootID": 1168,
+      "assetKey": "nitro_peppermint",
+      "type": "nitro",
+      "name": "Peppermint Pulse",
+      "options": {
+        "src": "/images/loot/nitro_peppermint_1796411724.png",
+        "type": "image",
+        "rarity": "legendary"
+      },
+      "shortDescription": "Minty fresh boost!",
+      "longDescription": "A spicy, minty blast of flames and snowflakes.",
+      "price": 3000000,
+      "lastModified": 1796414332,
+      "publicKey": "d86d8b9410b7ce1d04ca447f698f151f780b9471"
+    },
+    {
+      "lootID": 1169,
+      "assetKey": "sleigh_tag",
+      "type": "nametag",
+      "name": "Midnight Gift",
+      "options": {
+        "src": "/images/loot/sleigh_tag_1796411727.png",
+        "type": "image",
+        "rarity": "legendary"
+      },
+      "shortDescription": "A gift under the moonlight.",
+      "longDescription": "Your name under the Xmaxx night sky.",
+      "price": 3000000,
+      "lastModified": 1796414331,
+      "publicKey": "2a83fb03e2dafffa814c0d5215c059d04573a640"
+    },
+    {
+      "lootID": 1170,
+      "type": "sticker",
+      "name": "Holiday Shaka",
+      "options": {
+        "src": "/images/loot/sticker_1796413296.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Hang loose!",
+      "longDescription": "Hang loose, it's the holidays!",
+      "price": 50000,
+      "lastModified": 1796414331
+    },
+    {
+      "lootID": 1171,
+      "type": "sticker",
+      "name": "Snowy GG!",
+      "options": {
+        "src": "/images/loot/sticker_1796413300.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Good game, good friends.",
+      "longDescription": "Win or lose, be a good sport.",
+      "price": 50000,
+      "lastModified": 1796414153
+    },
+    {
+      "lootID": 1172,
+      "type": "sticker",
+      "name": "Cocoa Wampus",
+      "options": {
+        "src": "/images/loot/sticker_1796413303.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Cocoa break!",
+      "longDescription": "Warming up for the next race.",
+      "price": 50000,
+      "lastModified": 1796414330
+    },
+    {
+      "lootID": 1173,
+      "type": "sticker",
+      "name": "Incoming Snowball",
+      "options": {
+        "src": "/images/loot/sticker_1796413307.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Incoming!",
+      "longDescription": "Duck! It's headed for the leader.",
+      "price": 50000,
+      "lastModified": 1796414331
+    },
+    {
+      "lootID": 1174,
+      "type": "sticker",
+      "name": "Pole Position",
+      "options": {
+        "src": "/images/loot/sticker_1796413310.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "First place, no question.",
+      "longDescription": "Claim the top spot!",
+      "price": 50000,
+      "lastModified": 1796414332
+    },
+    {
+      "lootID": 1175,
+      "type": "sticker",
+      "name": "Santa Approved",
+      "options": {
+        "src": "/images/loot/sticker_1796413314.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Seal of approval!",
+      "longDescription": "Santa approves this race.",
+      "price": 50000,
+      "lastModified": 1796414333
+    },
+    {
+      "lootID": 1176,
+      "type": "sticker",
+      "name": "Cat on the Shelf",
+      "options": {
+        "src": "/images/loot/sticker_1796413317.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "shortDescription": "Watching from the shelf...",
+      "longDescription": "Better stay on the nice list.",
+      "price": 50000,
+      "lastModified": 1796414330
     }
   ]
 }
