@@ -31,6 +31,9 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Install headless Chromium
+        run: python -m playwright install --with-deps chromium
+
       - name: Verify curl is available
         run: curl --version
 
@@ -39,6 +42,9 @@ jobs:
 
       - name: Mirror animation assets
         run: python update_anim.py
+
+      - name: Render animated car GIFs
+        run: python render_car_gifs.py
 
       - name: Commit and push changes
         run: |

@@ -2,6 +2,9 @@
 .env
 .env.local
 
+# Animation render temp file
+static/images/cars/anim/_render_tmp.html
+
 # Python
 __pycache__/
 *.pyc
