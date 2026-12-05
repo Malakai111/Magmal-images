@@ -46,6 +46,7 @@ global_leaderboard.log
 !global_leaderboard_data.json
 !static/images/cars/anim/car-data.json
 !static/images/cars/anim/car-ids.json
+!static/images/cars/anim/car-names.json
 
 # Misc
 .qodo/
