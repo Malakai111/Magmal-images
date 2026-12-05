@@ -40,14 +40,15 @@ def print_step(message: str, prefix: str = "→"):
     print(f"{Colors.BOLD}{Colors.CYAN}{prefix} {message}{Colors.RESET}")
 
 
-# Maintained build source (correct car-data.json / car-ids.json format).
-# The engine (nt-animator.js) originates from teachingcom/nt-animator and is
-# bundled here already built.
+# Car DATA (compositions, id map, names, spritesheets) — correct build format.
 SOURCE_BASE = "https://raw.githubusercontent.com/Malakai111/NT-animations/main/ntrack/vendor"
+# Engine (the renderer) — pulled straight from the original upstream source.
+ENGINE_URL = "https://raw.githubusercontent.com/teachingcom/nt-animator/master/dist/index.js"
 ANIM_DIR = os.path.join("static", "images", "cars", "anim")
 CARS_DIR = os.path.join(ANIM_DIR, "cars")
 
-CORE_FILES = ["nt-animator.js", "car-data.json", "car-ids.json", "car-names.json"]
+# Data manifests mirrored from SOURCE_BASE (engine handled separately above).
+CORE_FILES = ["car-data.json", "car-ids.json", "car-names.json"]
 
 
 def download(url: str, dest: str, timeout: int = 60) -> bool:
@@ -65,8 +66,18 @@ def download(url: str, dest: str, timeout: int = 60) -> bool:
 
 
 def download_core() -> bool:
-    print_step("Downloading core manifests + animator")
+    print_step("Downloading engine (teachingcom/nt-animator) + data manifests", "🌐")
     ok = True
+
+    # Engine straight from the original upstream source.
+    engine_dest = os.path.join(ANIM_DIR, "nt-animator.js")
+    if download(ENGINE_URL, engine_dest):
+        print_success("nt-animator.js (upstream)")
+    else:
+        print_error("Failed: nt-animator.js (upstream)")
+        ok = False
+
+    # Data manifests from the maintained build.
     for name in CORE_FILES:
         url = f"{SOURCE_BASE}/{name}"
         dest = os.path.join(ANIM_DIR, name)
