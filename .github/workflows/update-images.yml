@@ -28,11 +28,17 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
       - name: Verify curl is available
         run: curl --version
 
       - name: Run scraper
         run: python scrape_loots.py
+
+      - name: Mirror animation assets
+        run: python update_anim.py
 
       - name: Commit and push changes
         run: |
