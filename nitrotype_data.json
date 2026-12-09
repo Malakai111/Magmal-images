@@ -7294,6 +7294,98 @@
       "enterSound": "sport",
       "price": 3000000,
       "lastModified": 1796414334
+    },
+    {
+      "id": 493,
+      "assetKey": "winson_garland",
+      "carID": 493,
+      "name": "Winson Garland",
+      "shortDescription": "Keep it lit in this classic XMaxx racer, decked out with a fresh string of lights.",
+      "longDescription": "A maroon holiday racer with a front wreath and multicolor lights.",
+      "options": {
+        "rarity": "rare",
+        "largeSrc": "winson_garland_large.png",
+        "smallSrc": "winson_garland_small.png"
+      },
+      "enterSound": "sport",
+      "price": 2000000,
+      "lastModified": 1796848167
+    },
+    {
+      "id": 494,
+      "assetKey": "mint_condition",
+      "carID": 494,
+      "name": "Mint Condition",
+      "shortDescription": "Leave a sweet trail of dust with this vintage candy-coated cruiser.",
+      "options": {
+        "rarity": "rare",
+        "largeSrc": "mint_condition_large.png",
+        "smallSrc": "mint_condition_small.png"
+      },
+      "enterSound": "sport",
+      "price": 2000000,
+      "lastModified": 1796848163
+    },
+    {
+      "id": 495,
+      "assetKey": "midnight_delivery",
+      "carID": 495,
+      "name": "Midnight Delivery",
+      "shortDescription": "Santa’s got one lap to make every delivery before midnight.",
+      "longDescription": "Santa’s navy-and-gold buggy, loaded with gifts for a midnight delivery.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "midnight_delivery_large.png",
+        "smallSrc": "midnight_delivery_small.png"
+      },
+      "enterSound": "sport",
+      "price": 3000000,
+      "lastModified": 1796848160
+    },
+    {
+      "id": 496,
+      "assetKey": "the_drag_sicle",
+      "carID": 496,
+      "name": "The Drag-sicle",
+      "shortDescription": "Warning: Extremely slick.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "the_drag_sicle_large.png",
+        "smallSrc": "the_drag_sicle_small.png"
+      },
+      "enterSound": "sport",
+      "price": 3000000,
+      "lastModified": 1796848156
+    },
+    {
+      "id": 497,
+      "assetKey": "subzero_slr",
+      "carID": 497,
+      "name": "Subzero SLR",
+      "shortDescription": "Engineered to handle the deepest freezes and the fastest straights.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "subzero_slr_large.png",
+        "smallSrc": "subzero_slr_small.png"
+      },
+      "enterSound": "sport",
+      "price": 3000000,
+      "lastModified": 1796848152
+    },
+    {
+      "id": 498,
+      "assetKey": "darrano_gt",
+      "carID": 498,
+      "name": "Darrano GT",
+      "shortDescription": "This frosty white three-wheeler tracks down first place with cold precision.",
+      "options": {
+        "rarity": "legendary",
+        "largeSrc": "darrano_gt_large.png",
+        "smallSrc": "darrano_gt_small.png"
+      },
+      "enterSound": "sport",
+      "price": 5000000,
+      "lastModified": 1796848148
     }
   ],
   "LOOT": [
@@ -20339,6 +20431,52 @@
       "longDescription": "Better stay on the nice list.",
       "price": 50000,
       "lastModified": 1796414330
+    },
+    {
+      "lootID": 1177,
+      "type": "sticker",
+      "name": "Gift Wrapped Kart",
+      "options": {
+        "src": "/images/loot/sticker_1796752250.png",
+        "type": "image",
+        "rarity": "uncommon"
+      },
+      "shortDescription": "Somebody wrapped the whole kart.",
+      "price": 50000,
+      "lastModified": 1796848152
+    },
+    {
+      "lootID": 1178,
+      "type": "title",
+      "name": "Secret Santa",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Your gift is waiting in the next lane.",
+      "price": 30000,
+      "lastModified": 1796848126
+    },
+    {
+      "lootID": 1179,
+      "type": "title",
+      "name": "Blizzard Wizard",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Forecast calls for a flurry of personal bests.",
+      "price": 30000,
+      "lastModified": 1796848123
+    },
+    {
+      "lootID": 1180,
+      "type": "title",
+      "name": "Ho-ho-homerow!",
+      "options": {
+        "rarity": "rare"
+      },
+      "shortDescription": "Santa keeps his fingers on ASDF.",
+      "price": 30000,
+      "lastModified": 1796848120
     }
   ]
 }
