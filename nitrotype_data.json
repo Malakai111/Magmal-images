@@ -20477,6 +20477,19 @@
       "shortDescription": "Santa keeps his fingers on ASDF.",
       "price": 30000,
       "lastModified": 1796848120
+    },
+    {
+      "lootID": 1181,
+      "assetKey": "default_tag",
+      "type": "nametag",
+      "name": "Default Name Tag",
+      "options": {
+        "src": "/images/loot/default_tag_1797277463.png",
+        "type": "image",
+        "rarity": "common"
+      },
+      "lastModified": 1797277463,
+      "publicKey": "8f139b87b24ce16ace75383db10e92304e1225ea"
     }
   ]
 }
