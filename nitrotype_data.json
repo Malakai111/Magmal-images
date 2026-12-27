@@ -7386,6 +7386,38 @@
       "enterSound": "sport",
       "price": 5000000,
       "lastModified": 1796848148
+    },
+    {
+      "id": 499,
+      "assetKey": "234534543sdgg",
+      "carID": 499,
+      "name": "Liberty Enforcer K-9",
+      "longDescription": "Equipped with a heavy-duty push bar and flashing sirens, this tactical SUV is ready to hunt down speeders.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "234534543sdgg_large.png",
+        "smallSrc": "234534543sdgg_small.png",
+        "isAnimated": 1
+      },
+      "enterSound": "muscle",
+      "price": 6000000,
+      "lastModified": 1798333269,
+      "publicKey": "bed0294c9ebf3d398be5668eaaaae515575e8304"
+    },
+    {
+      "id": 500,
+      "assetKey": "the_sweet_slice",
+      "carID": 500,
+      "name": "The Sweet Slice",
+      "longDescription": "Serve up warm victory on the track with a slice of pure pumpkin power and a dollop of speed.",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "the_sweet_slice_large.png",
+        "smallSrc": "the_sweet_slice_small.png"
+      },
+      "enterSound": "sport",
+      "price": 3141592,
+      "lastModified": 1798348059
     }
   ],
   "LOOT": [
