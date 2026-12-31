@@ -7418,6 +7418,84 @@
       "enterSound": "sport",
       "price": 3141592,
       "lastModified": 1798348059
+    },
+    {
+      "id": 501,
+      "assetKey": "snowday27powderstage",
+      "carID": 501,
+      "name": "Powder Stage",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "snowday27powderstage_large.png",
+        "smallSrc": "snowday27powderstage_small.png"
+      },
+      "enterSound": "sport",
+      "lastModified": 1798668820
+    },
+    {
+      "id": 502,
+      "assetKey": "snowday27yukidrift",
+      "carID": 502,
+      "name": "Yuki Drift",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "snowday27yukidrift_large.png",
+        "smallSrc": "snowday27yukidrift_small.png"
+      },
+      "enterSound": "sport",
+      "lastModified": 1798668844
+    },
+    {
+      "id": 503,
+      "assetKey": "snowday27blizzardchaser",
+      "carID": 503,
+      "name": "Blizzard Chaser",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "snowday27blizzardchaser_large.png",
+        "smallSrc": "snowday27blizzardchaser_small.png"
+      },
+      "enterSound": "sport",
+      "lastModified": 1798668850
+    },
+    {
+      "id": 504,
+      "assetKey": "snowday27liondancegt",
+      "carID": 504,
+      "name": "Lion Dance GT",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "snowday27liondancegt_large.png",
+        "smallSrc": "snowday27liondancegt_small.png"
+      },
+      "enterSound": "sport",
+      "lastModified": 1798668854
+    },
+    {
+      "id": 505,
+      "assetKey": "snowday27gridiron",
+      "carID": 505,
+      "name": "Gridiron",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "snowday27gridiron_large.png",
+        "smallSrc": "snowday27gridiron_small.png"
+      },
+      "enterSound": "sport",
+      "lastModified": 1798668858
+    },
+    {
+      "id": 506,
+      "assetKey": "weekly27cg5712",
+      "carID": 506,
+      "name": "Ice Shack Trophy Pike",
+      "options": {
+        "rarity": "epic",
+        "largeSrc": "weekly27cg5712_large.png",
+        "smallSrc": "weekly27cg5712_small.png"
+      },
+      "enterSound": "sport",
+      "lastModified": 1798668862
     }
   ],
   "LOOT": [
@@ -20522,6 +20600,126 @@
       },
       "lastModified": 1797277463,
       "publicKey": "8f139b87b24ce16ace75383db10e92304e1225ea"
+    },
+    {
+      "lootID": 1182,
+      "type": "sticker",
+      "name": "High Beams",
+      "options": {
+        "src": "/images/loot/sticker_1798668877.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "lastModified": 1798668877
+    },
+    {
+      "lootID": 1183,
+      "type": "sticker",
+      "name": "Bobber Down",
+      "options": {
+        "src": "/images/loot/sticker_1798668894.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "lastModified": 1798668894
+    },
+    {
+      "lootID": 1184,
+      "type": "sticker",
+      "name": "Across the Line",
+      "options": {
+        "src": "/images/loot/sticker_1798668899.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "lastModified": 1798668899
+    },
+    {
+      "lootID": 1185,
+      "type": "sticker",
+      "name": "Drum Roll",
+      "options": {
+        "src": "/images/loot/sticker_1798668904.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "lastModified": 1798668904
+    },
+    {
+      "lootID": 1186,
+      "type": "sticker",
+      "name": "Radar Ping",
+      "options": {
+        "src": "/images/loot/sticker_1798668909.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "lastModified": 1798668909
+    },
+    {
+      "lootID": 1187,
+      "type": "sticker",
+      "name": "Koi Flick",
+      "options": {
+        "src": "/images/loot/sticker_1798668913.png",
+        "type": "image",
+        "rarity": "rare"
+      },
+      "lastModified": 1798668914
+    },
+    {
+      "lootID": 1188,
+      "type": "title",
+      "name": "Catch of the Day",
+      "options": {
+        "rarity": "rare"
+      },
+      "lastModified": 1798668920
+    },
+    {
+      "lootID": 1189,
+      "type": "title",
+      "name": "Laces Out",
+      "options": {
+        "rarity": "rare"
+      },
+      "lastModified": 1798668925
+    },
+    {
+      "lootID": 1190,
+      "type": "title",
+      "name": "Parade Pacesetter",
+      "options": {
+        "rarity": "rare"
+      },
+      "lastModified": 1798668929
+    },
+    {
+      "lootID": 1191,
+      "type": "title",
+      "name": "Eye on the Storm",
+      "options": {
+        "rarity": "rare"
+      },
+      "lastModified": 1798668934
+    },
+    {
+      "lootID": 1192,
+      "type": "title",
+      "name": "Swimming Sideways",
+      "options": {
+        "rarity": "rare"
+      },
+      "lastModified": 1798668938
+    },
+    {
+      "lootID": 1193,
+      "type": "title",
+      "name": "Pace Note Pilot",
+      "options": {
+        "rarity": "rare"
+      },
+      "lastModified": 1798668942
     }
   ]
 }
