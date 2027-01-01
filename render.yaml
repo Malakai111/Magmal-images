@@ -26,9 +26,4 @@ services:
         value: your_mongodb_connection_string
       - key: DISCORD_REDIRECT_URI
         value: https://magmal-website.onrender.com/discord/callback
-      - key: DISCORD_CLIENT_ID
-        value: 1149065234879893504
-      - key: DISCORD_CLIENT_SECRET
-        value: nocM2YbH0v49AG02rzSfsTNkft-ZR6Wc
-      - key: DISCORD_BOT_TOKEN
-        value: MTE0OTA2NTIzNDg3OTg5MzUwNA.G4H_yU.cTPTPWssacCTGwvrKz0VrC4fR2yvJl0RuAhkZY
+ 
