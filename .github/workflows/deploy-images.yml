@@ -1,1 +1,43 @@
 
+name: Deploy image assets to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "static/images/**"
+      - ".github/workflows/deploy-images.yml"
+  workflow_run:
+    workflows: ["Update NitroType images"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Stage images
+        run: |
+          mkdir -p _site/static
+          cp -R static/images _site/static/images
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+      - id: deployment
+        uses: actions/deploy-pages@v4
